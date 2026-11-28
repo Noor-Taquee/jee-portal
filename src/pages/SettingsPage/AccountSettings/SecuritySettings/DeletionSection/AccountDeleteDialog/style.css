@@ -1,6 +1,8 @@
 #account-delete-dialog {
   inset: 0;
 
+  max-width: min(400px, 90vw);
+
   margin: auto;
   padding: 12px 16px;
 
