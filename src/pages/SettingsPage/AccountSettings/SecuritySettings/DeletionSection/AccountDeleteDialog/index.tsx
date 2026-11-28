@@ -51,7 +51,7 @@ const AccountDeleteDialog = ({
       <div className="action">
         <button
           type="button"
-          className="cta-1 fill"
+          className="cta-1 fill danger"
         >
           <p>Confirm Delete</p>
         </button>
