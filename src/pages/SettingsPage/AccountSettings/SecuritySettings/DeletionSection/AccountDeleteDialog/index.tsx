@@ -45,7 +45,7 @@ const AccountDeleteDialog = ({
   return (
     <dialog
       ref={dialogRef}
-      id="account-delete-popover"
+      id="account-delete-dialog"
     >
       <DeletionDisclaimer />
       <div className="action">

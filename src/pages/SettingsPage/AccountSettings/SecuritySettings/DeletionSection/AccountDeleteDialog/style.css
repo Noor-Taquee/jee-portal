@@ -1,4 +1,4 @@
-#account-delete-popover {
+#account-delete-dialog {
   inset: 0;
 
   margin: auto;
@@ -17,6 +17,6 @@
   }
 }
 
-#account-delete-popover:open {
+#account-delete-dialog:open {
   display: flex;
 }
