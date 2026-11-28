@@ -10,4 +10,8 @@
     flex-direction: column;
     gap: 6px;
   }
+
+  li {
+    font: var(--text-1);
+  }
 }
