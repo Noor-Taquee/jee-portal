@@ -61,7 +61,9 @@
 
     background-color: transparent;
 
-    font: var(--text-2);
+    span {
+      font: var(--text-2);
+    }
 
     &:hover {
       border-color: var(--color-1);
@@ -70,7 +72,9 @@
     &.selected {
       border: 1px solid var(--accent-1);
       background-color: var(--bg-s-1);
-      color: var(--accent-1);
+      span {
+        color: var(--accent-1);
+      }
     }
   }
 

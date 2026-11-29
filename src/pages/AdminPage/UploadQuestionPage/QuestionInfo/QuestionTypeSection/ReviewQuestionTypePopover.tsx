@@ -41,7 +41,7 @@ export default function ReviewQuestionTypePopover({
             );
           }}
         >
-          <p>MCQ (Single Correct Answer)</p>
+          <span>MCQ (Single Correct Answer)</span>
           {question.type === 1 && <CheckIcon className="check" />}
         </button>
         <button
@@ -62,7 +62,7 @@ export default function ReviewQuestionTypePopover({
             );
           }}
         >
-          <p>Numerical</p>
+          <span>Numerical</span>
           {question.type === 6 && <CheckIcon className="check" />}
         </button>
       </div>

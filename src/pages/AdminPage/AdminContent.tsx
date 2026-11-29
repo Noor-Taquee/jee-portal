@@ -25,7 +25,7 @@ export default function AdminContent() {
         className="cta cta-1"
       >
         <PlusIcon />
-        <p>Add Question</p>
+        <span>Add Question</span>
       </Link>
     </div>
   );

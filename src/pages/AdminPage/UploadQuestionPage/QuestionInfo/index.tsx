@@ -61,7 +61,7 @@ export default function QuestionInfo({
         }}
       >
         <CloudUploadIcon />
-        <p>Upload</p>
+        <span>Upload</span>
       </button>
     </div>
   );

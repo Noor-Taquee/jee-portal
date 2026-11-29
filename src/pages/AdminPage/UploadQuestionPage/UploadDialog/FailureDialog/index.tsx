@@ -39,7 +39,7 @@ export default function FailureDialog({
           className="cta cta-1"
           onClick={discard}
         >
-          <p>Discard</p>
+          <span>Discard</span>
         </button>
 
         {failure.message === "network" && (
@@ -47,7 +47,7 @@ export default function FailureDialog({
             className="cta cta-1"
             onClick={handleUpload}
           >
-            <p>Retry</p>
+            <span>Retry</span>
           </button>
         )}
       </div>
