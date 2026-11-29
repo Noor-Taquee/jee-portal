@@ -33,7 +33,7 @@ export default function HomeContent() {
       <AnalyticsPanel />
       <div>
         <Link
-          className="cta-1"
+          className="cta cta-1"
           to={"/practice"}
         >
           <p>Start practicing</p>
