@@ -1,0 +1,21 @@
+#deletion-pass-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  > label {
+    font: var(--text-1);
+  }
+
+  input {
+    height: 40px;
+    width: 100%;
+
+    padding: 0px 10px;
+
+    border: var(--border-1);
+    border-radius: 8px;
+
+    font: var(--text-1);
+  }
+}
