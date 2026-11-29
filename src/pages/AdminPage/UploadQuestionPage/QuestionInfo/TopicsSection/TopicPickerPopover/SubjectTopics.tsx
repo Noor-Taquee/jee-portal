@@ -29,7 +29,7 @@ export default function SubjectTopics({
           }}
           key={`${topic.subject}-${topic.name}`}
         >
-          {topic.name}
+          <span>{topic.name}</span>
         </button>
       ))}
     </div>

@@ -66,7 +66,7 @@ export default function ReviewDialog({ discard, handleUpload }: Props) {
           className="cta cta-1"
           onClick={discard}
         >
-          <p>Discard</p>
+          <span>Discard</span>
         </button>
         <button
           className="cta cta-1"
@@ -75,7 +75,7 @@ export default function ReviewDialog({ discard, handleUpload }: Props) {
             !reviewChecklist.originality || !reviewChecklist.correctness
           }
         >
-          <p>Upload</p>
+          <span>Upload</span>
         </button>
       </div>
     </div>

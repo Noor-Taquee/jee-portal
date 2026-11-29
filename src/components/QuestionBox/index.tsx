@@ -31,7 +31,7 @@ export default function QuestionBox({
       inert={ariaHidden ?? false}
     >
       {className === "ans-marked-for-review" && <SquareText />}
-      <p>{number}</p>
+      <span>{number}</span>
     </button>
   );
 }

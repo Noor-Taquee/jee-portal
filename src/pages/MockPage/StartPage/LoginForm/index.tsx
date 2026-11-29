@@ -39,7 +39,7 @@ export default function LoginForm() {
             navigate("/exam/questions");
           }}
         >
-          <p>Start Test</p>
+          <span>Start Test</span>
         </button>
 
         <p id="test-time">00:00:00</p>

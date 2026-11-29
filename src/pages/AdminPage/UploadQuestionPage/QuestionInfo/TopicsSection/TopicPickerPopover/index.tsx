@@ -82,7 +82,7 @@ export default function TopicPickerPopover({
           className="cta cta-1"
           popoverTarget="review-topic-picker-popover"
         >
-          <p>Save</p>
+          <span>Save</span>
         </button>
       </div>
     </div>

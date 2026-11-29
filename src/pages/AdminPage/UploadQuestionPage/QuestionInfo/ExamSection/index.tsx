@@ -179,7 +179,7 @@ export default function ExamSection({ question, setQuestion }: Props) {
                       selectExam(exam);
                     }}
                   >
-                    <p>{exam.name}</p>
+                    <span>{exam.name}</span>
                     <small>
                       {exam.exam_type}
                       {exam.date ? ` · ${exam.date}` : ""}

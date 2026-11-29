@@ -27,7 +27,7 @@ export default function SettingsThemePopover() {
             }
           }}
         >
-          <p>Light</p>
+          <span>Light</span>
           {settings.theme === "light" && <CheckIcon className="check" />}
         </button>
         <button
@@ -41,7 +41,7 @@ export default function SettingsThemePopover() {
             }
           }}
         >
-          <p>Dark</p>
+          <span>Dark</span>
           {settings.theme === "dark" && <CheckIcon className="check" />}
         </button>
       </div>
