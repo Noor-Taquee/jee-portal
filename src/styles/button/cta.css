@@ -5,7 +5,25 @@
   height: fit-content;
   width: fit-content;
 
+  padding: 10px 12px;
+
+  border: none;
+  border-radius: 10px;
+
   transition: background-color 150ms ease-in;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  span {
+    font: var(--text-2);
+  }
+
+  &.fill {
+    width: 100%;
+  }
 
   &:active {
     transform: scale(0.97);
@@ -13,30 +31,15 @@
 }
 
 .cta-1 {
-  padding: 10px 12px;
-
-  border: none;
-  border-radius: 8px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
   background-color: var(--color-1);
 
   span {
-    font: var(--text-2);
     color: var(--bg-p-1);
   }
 
   .lucide {
     --size: 16px;
     stroke: var(--bg-p-1);
-  }
-
-  &.fill {
-    width: 100%;
   }
 
   &:hover {
@@ -46,40 +49,25 @@
 
 .cta-1.danger {
   background-color: var(--inc-color-2);
-  p {
+
+  span {
     color: var(--inc-color-1);
   }
 
   &:hover {
     background-color: var(--inc-color-1);
 
-    p {
+    span {
       color: var(--bg-p-1);
     }
   }
 }
 
 .cta-2 {
-  padding: 6px 8px;
-
-  border: none;
-  border-radius: 8px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-
   background-color: var(--bg-s-1);
 
   span {
-    font: var(--text-2);
     color: var(--color-1);
-    text-transform: capitalize;
-  }
-
-  .lucide {
-    --size: 18px;
   }
 
   &:hover {
