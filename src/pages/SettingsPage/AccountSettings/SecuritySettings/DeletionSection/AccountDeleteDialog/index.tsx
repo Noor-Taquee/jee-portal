@@ -1,13 +1,15 @@
 import "./style.css";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import DeletionDisclaimer from "./DeletionDisclaimer";
+import PasswordBox from "./PasswordBox";
+import Task from "../../../../../../components/Task";
 
 interface Props {
   dialogOpen: boolean;
   setDialogOpen: React.Dispatch<React.SetStateAction<boolean>>;
   isDeleting: boolean;
-  setIsDeleteing: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsDeleting: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const AccountDeleteDialog = ({
@@ -15,6 +17,10 @@ const AccountDeleteDialog = ({
   setDialogOpen,
   isDeleting,
 }: Props) => {
+  const [password, setPassword] = useState<string>("");
+  const [error, setError] = useState<string | null>(null);
+  const [agreement, setAgreement] = useState(false);
+
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
@@ -40,8 +46,10 @@ const AccountDeleteDialog = ({
       }
     };
 
-    dialog.addEventListener("close", handleClose);
-    return () => dialog.removeEventListener("close", handleClose);
+    dialog.addEventListener("cancel", handleClose)
+    return () => {
+      dialog.removeEventListener("cancel", handleClose);
+    }
   }, [isDeleting, setDialogOpen]);
 
   return (
@@ -50,10 +58,30 @@ const AccountDeleteDialog = ({
       id="account-delete-dialog"
     >
       <DeletionDisclaimer />
+
+      <PasswordBox
+        password={password}
+        setPassword={setPassword}
+        setError={setError}
+      />
+
+      {error && <p>{error}</p>}
+
+      <div>
+        <Task
+          checked={agreement}
+          header=""
+          description="I understand the consequences and want to proceed"
+          onCheck={() => setAgreement(true)}
+          onUncheck={() => setAgreement(false)}
+        />
+      </div>
+
       <div className="action">
         <button
           type="button"
           className="cta cta-1 fill danger"
+          disabled={isDeleting || !agreement || !password}
         >
           <span>Confirm Delete</span>
         </button>
@@ -61,6 +89,7 @@ const AccountDeleteDialog = ({
           type="button"
           className="cta cta-2 fill"
           onClick={() => setDialogOpen(false)}
+          disabled={isDeleting}
         >
           <span>Cancel</span>
         </button>

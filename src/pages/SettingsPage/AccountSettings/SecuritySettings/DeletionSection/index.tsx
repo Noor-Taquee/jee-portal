@@ -3,7 +3,7 @@ import AccountDeleteDialog from "./AccountDeleteDialog";
 
 const DeletionSection = () => {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [isDeleteing, setIsDeleting] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   return (
     <section className="settings-section value-based">
@@ -25,8 +25,8 @@ const DeletionSection = () => {
       <AccountDeleteDialog
         dialogOpen={dialogOpen}
         setDialogOpen={setDialogOpen}
-        isDeleting={isDeleteing}
-        setIsDeleteing={setIsDeleting}
+        isDeleting={isDeleting}
+        setIsDeleting={setIsDeleting}
       />
     </section>
   );
