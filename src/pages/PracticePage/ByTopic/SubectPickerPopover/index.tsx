@@ -27,7 +27,7 @@ const SubjectPickerPopover = ({ filter, setFilter }: Props) => {
             setFilter("all");
           }}
         >
-          <p>All</p>
+          <span>All</span>
           {filter === "all" && <CheckIcon className="check" />}
         </button>
         <hr className="divider" />
@@ -41,7 +41,7 @@ const SubjectPickerPopover = ({ filter, setFilter }: Props) => {
             setFilter("Physics");
           }}
         >
-          <p>Physics</p>
+          <span>Physics</span>
           {filter === "Physics" && <CheckIcon className="check" />}
         </button>
         <button
@@ -54,7 +54,7 @@ const SubjectPickerPopover = ({ filter, setFilter }: Props) => {
             setFilter("Chemistry");
           }}
         >
-          <p>Chemsitry</p>
+          <span>Chemsitry</span>
           {filter === "Chemistry" && <CheckIcon className="check" />}
         </button>
         <button
@@ -67,7 +67,7 @@ const SubjectPickerPopover = ({ filter, setFilter }: Props) => {
             setFilter("Mathematics");
           }}
         >
-          <p>Mathematics</p>
+          <span>Mathematics</span>
           {filter === "Mathematics" && <CheckIcon className="check" />}
         </button>
       </div>
