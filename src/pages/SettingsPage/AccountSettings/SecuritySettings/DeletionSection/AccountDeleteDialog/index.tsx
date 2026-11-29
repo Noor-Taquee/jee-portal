@@ -51,16 +51,16 @@ const AccountDeleteDialog = ({
       <div className="action">
         <button
           type="button"
-          className="cta-1 fill danger"
+          className="cta cta-1 fill danger"
         >
-          <p>Confirm Delete</p>
+          <span>Confirm Delete</span>
         </button>
         <button
           type="button"
-          className="cta-1 fill"
+          className="cta cta-2 fill"
           onClick={() => setDialogOpen(false)}
         >
-          <p>Cancel</p>
+          <span>Cancel</span>
         </button>
       </div>
     </dialog>
