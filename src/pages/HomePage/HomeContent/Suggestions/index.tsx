@@ -51,7 +51,7 @@ export default function Suggestions() {
               void navigate("/exam/login");
             }}
           >
-            <p>{format(data)}</p>
+            <span>{format(data)}</span>
           </button>
         ))}
       </div>
