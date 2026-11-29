@@ -1,14 +1,26 @@
 #account-deletion-disclaimer {
+  padding: 10px;
+
+  border: none;
+  border-radius: 10px;
+
   display: flex;
   flex-direction: column;
   gap: 12px;
 
-  > ul {
-    padding: 10px 16px;
+  background-color: var(--inc-color-2);
+
+  ul {
+    padding: 10px 14px;
 
     display: flex;
     flex-direction: column;
     gap: 6px;
+  }
+
+  .inner-list {
+    margin-left: 10px;
+    padding: 6px 14px;
   }
 
   li {
