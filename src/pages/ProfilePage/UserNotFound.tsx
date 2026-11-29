@@ -23,7 +23,7 @@ export default function UserNotFound({ username }: Props) {
         <p>Enter a valid username</p>
       )}
       <Link
-        className="cta-1"
+        className="cta cta-1"
         to="/"
       >
         <p>Go to home</p>

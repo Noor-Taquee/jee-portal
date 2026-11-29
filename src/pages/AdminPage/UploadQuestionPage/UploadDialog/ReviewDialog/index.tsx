@@ -63,13 +63,13 @@ export default function ReviewDialog({ discard, handleUpload }: Props) {
 
       <div className="button-container">
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={discard}
         >
           <p>Discard</p>
         </button>
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={handleUpload}
           disabled={
             !reviewChecklist.originality || !reviewChecklist.correctness

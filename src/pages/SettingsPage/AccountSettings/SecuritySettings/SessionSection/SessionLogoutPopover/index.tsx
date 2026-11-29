@@ -70,7 +70,7 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
         </button>
         <button
           aria-label="Logout"
-          className="cta-1"
+          className="cta cta-1"
           onClick={revokeSession}
         >
           {loading ? <Loader2Icon className="spin" /> : <p>Logout</p>}

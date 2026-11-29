@@ -55,7 +55,7 @@ export default function QuestionInfo({
 
       <button
         id="upload-button"
-        className="cta-1 fill"
+        className="cta cta-1 fill"
         onClick={() => {
           setUploadDialoge(true);
         }}
