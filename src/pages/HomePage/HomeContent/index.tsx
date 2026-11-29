@@ -36,7 +36,7 @@ export default function HomeContent() {
           className="cta cta-1"
           to={"/practice"}
         >
-          <p>Start practicing</p>
+          <span>Start practicing</span>
         </Link>
       </div>
     </div>
