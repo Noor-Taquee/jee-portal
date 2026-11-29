@@ -22,7 +22,7 @@ export default function PageNotFound404() {
         <p>Page not found</p>
       </div>
       <Link
-        className="cta-1"
+        className="cta cta-1"
         to={"/"}
       >
         <p>Go back home</p>
