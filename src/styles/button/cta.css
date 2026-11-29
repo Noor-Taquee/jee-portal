@@ -21,6 +21,10 @@
     font: var(--text-2);
   }
 
+  .lucide {
+    --size: 16px;
+  }
+
   &.fill {
     width: 100%;
   }
@@ -38,7 +42,6 @@
   }
 
   .lucide {
-    --size: 16px;
     stroke: var(--bg-p-1);
   }
 
