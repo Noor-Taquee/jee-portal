@@ -35,7 +35,7 @@ export default function Numpad({ answer, setAnswer }: NumpadProps) {
                 setAnswer((p) => (p ? p + key : key));
               }}
             >
-              <p>{key}</p>
+              <span>{key}</span>
             </button>
           ));
         })}

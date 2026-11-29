@@ -36,18 +36,18 @@ export default function FailureDialog({
 
       <div className="button-container">
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={discard}
         >
-          <p>Discard</p>
+          <span>Discard</span>
         </button>
 
         {failure.message === "network" && (
           <button
-            className="cta-1"
+            className="cta cta-1"
             onClick={handleUpload}
           >
-            <p>Retry</p>
+            <span>Retry</span>
           </button>
         )}
       </div>

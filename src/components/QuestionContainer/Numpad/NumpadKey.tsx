@@ -11,7 +11,7 @@ export default function NumpadKey({ text, icon, onClick }: NumpadKeyProps) {
       onClick={onClick}
     >
       {icon && <i className={text}></i>}
-      {!icon && <p>{text}</p>}
+      {!icon && <span>{text}</span>}
     </button>
   );
 }

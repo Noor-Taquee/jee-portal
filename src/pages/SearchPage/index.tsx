@@ -27,7 +27,7 @@ export default function SearchPage() {
           popoverTarget="search-filter-popover"
           style={{ anchorName: "--search-filter-popover-anchor" }}
         >
-          <p>{searchType}</p>
+          <span>{searchType}</span>
           <ChevronsUpDownIcon />
         </button>
         <SearchFilterPopover />

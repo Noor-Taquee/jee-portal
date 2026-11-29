@@ -44,7 +44,7 @@ export default function ByTopic() {
           popoverTarget="byTopic-subject-picker-popover"
           style={{ anchorName: "--byTopic-subject-picker-popover-anchor" }}
         >
-          <p>{filter}</p>
+          <span>{filter}</span>
           <ChevronsUpDownIcon />
         </button>
 

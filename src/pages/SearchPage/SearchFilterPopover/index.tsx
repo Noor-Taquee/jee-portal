@@ -32,7 +32,7 @@ export default function SearchFilterPopover() {
           onClick={() => selectType("question")}
         >
           <BookSearchIcon />
-          <p>Question</p>
+          <span>Question</span>
           {selectedType === "question" && <CheckIcon className="check" />}
         </button>
         <button
@@ -43,7 +43,7 @@ export default function SearchFilterPopover() {
           onClick={() => selectType("users")}
         >
           <UserSearchIcon />
-          <p>Users</p>
+          <span>Users</span>
           {selectedType === "users" && <CheckIcon className="check" />}
         </button>
       </div>

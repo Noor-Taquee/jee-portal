@@ -50,7 +50,7 @@
     }
   }
 
-  p.role {
+  span.role {
     font: var(--text-3);
     text-transform: capitalize;
     color: var(--color-2);
