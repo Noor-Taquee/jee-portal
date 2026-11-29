@@ -32,7 +32,9 @@ const AccountDeleteDialog = ({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    const handleClose = () => {
+    const handleClose = (e: Event) => {
+      e.preventDefault();
+
       if (!isDeleting) {
         setDialogOpen(false);
       }
