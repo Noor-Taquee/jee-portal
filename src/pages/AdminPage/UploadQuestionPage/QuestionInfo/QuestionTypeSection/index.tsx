@@ -20,9 +20,9 @@ export default function QuestionTypeSection({ question, setQuestion }: Props) {
         popoverTarget="review-question-type-popover"
         style={{ anchorName: "--review-question-popover-anchor" }}
       >
-        <p>
+        <span>
           {question.type === 1 ? "MCQ (Single Correct Answer)" : "Numerical"}
-        </p>
+        </span>
         <ChevronsUpDownIcon />
       </button>
       <ReviewQuestionTypePopover
