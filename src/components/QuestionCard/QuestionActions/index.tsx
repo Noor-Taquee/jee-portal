@@ -53,7 +53,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
           }}
         >
           <Share2Icon />
-          <p>Share</p>
+          <span>Share</span>
         </button>
         <button
           aria-label="Share"
@@ -75,7 +75,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
           }}
         >
           <BookmarkPlusIcon />
-          <p>Save</p>
+          <span>Save</span>
         </button>
       </div>
 
@@ -89,7 +89,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
           }}
         >
           {rawText ? <SigmaIcon /> : <TextInitialIcon />}
-          <p>Show {rawText ? "formatted" : "raw"} text</p>
+          <span>Show {rawText ? "formatted" : "raw"} text</span>
         </button>
 
         <hr />
@@ -100,7 +100,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
           onClick={(e) => e.stopPropagation()}
         >
           <BugIcon />
-          <p>Report</p>
+          <span>Report</span>
         </button>
       </div>
     </div>

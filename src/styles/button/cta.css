@@ -1,38 +1,79 @@
-.cta-1 {
+.cta {
   cursor: pointer;
   touch-action: manipulation;
 
   height: fit-content;
   width: fit-content;
 
-  padding: 8px 12px;
+  padding: 10px 12px;
 
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
+
+  transition: background-color 150ms ease-in;
 
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  background-color: var(--color-1);
-
-  transition: background-color 150ms ease-in;
-
-  p {
+  span {
     font: var(--text-2);
-    color: var(--bg-p-1);
   }
+
   .lucide {
     --size: 16px;
-    stroke: var(--bg-p-1);
   }
 
   &.fill {
     width: 100%;
   }
 
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.cta-1 {
+  background-color: var(--color-1);
+
+  span {
+    color: var(--bg-p-1);
+  }
+
+  .lucide {
+    stroke: var(--bg-p-1);
+  }
+
   &:hover {
     background-color: var(--color-2);
+  }
+}
+
+.cta-1.danger {
+  background-color: var(--inc-color-2);
+
+  span {
+    color: var(--inc-color-1);
+  }
+
+  &:hover {
+    background-color: var(--inc-color-1);
+
+    span {
+      color: var(--bg-p-1);
+    }
+  }
+}
+
+.cta-2 {
+  background-color: var(--bg-s-1);
+
+  span {
+    color: var(--color-1);
+  }
+
+  &:hover {
+    background-color: var(--bg-s-3);
   }
 }

@@ -22,10 +22,10 @@ export default function AdminContent() {
 
       <Link
         to={"/admin/new/question"}
-        className="cta-1"
+        className="cta cta-1"
       >
         <PlusIcon />
-        <p>Add Question</p>
+        <span>Add Question</span>
       </Link>
     </div>
   );

@@ -2,7 +2,7 @@ export default function Keyboard() {
   return (
     <div id="keyboard">
       <button>
-        <p>a</p>
+        <span>a</span>
       </button>
     </div>
   );

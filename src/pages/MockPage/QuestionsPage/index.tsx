@@ -131,7 +131,7 @@ export default function QuestionsPage() {
             }}
             className="action-btn"
           >
-            <p>Back</p>
+            <span>Back</span>
           </button>
         </div>
       </div>
