@@ -75,8 +75,10 @@ button.help-button {
 
     padding: 0px 10px;
 
-    border: var(--border-1);
+    border: 1.5px solid var(--color-2);
     border-radius: 8px;
+
+    background-color: var(--bg-h-1);
 
     font: var(--text-1);
   }
