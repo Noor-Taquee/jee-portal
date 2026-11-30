@@ -1,3 +1,4 @@
+import { CircleQuestionMarkIcon } from "lucide-react";
 import "./style.css";
 
 interface Props {
@@ -7,18 +8,31 @@ interface Props {
 }
 
 const PasswordBox = ({ password, setPassword, setError }: Props) => {
+  const stmt = "To prevent unauthorized actions and accidental data loss, you are required to enter your password.";
+
   return (
     <div id="deletion-pass-container">
-      <label>Enter your account password:</label>
+      <div className="header">
+        <label htmlFor="deletion-pass-input">Enter your account password:</label>
+        <button
+          className="help-button leftt right"
+          type="button"
+          aria-label={stmt}
+          data-tooltip={stmt}
+        >
+          <CircleQuestionMarkIcon />
+        </button>
+      </div>
       <input
-        name="username"
-        type="text"
-        autoComplete="off"
+        id="deletion-pass-input"
+        name="password"
+        type="password"
+        autoComplete="current-password"
         value={password}
         onChange={(e) => {
           setError(null);
           const value = e.target.value;
-          setPassword(value ?? "");
+          setPassword(value);
         }}
       />
     </div>
