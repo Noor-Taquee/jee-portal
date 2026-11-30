@@ -59,12 +59,18 @@
   span {
     color: var(--inc-color-1);
   }
+  .lucide {
+    stroke: var(--inc-color-1);
+  }
 
   &:hover {
     background-color: var(--inc-color-1);
 
     span {
       color: var(--bg-p-1);
+    }
+    .lucide {
+      stroke: var(--bg-p-1);
     }
   }
 }
