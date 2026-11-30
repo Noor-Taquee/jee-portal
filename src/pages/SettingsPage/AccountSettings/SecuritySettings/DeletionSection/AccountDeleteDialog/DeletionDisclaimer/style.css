@@ -11,7 +11,7 @@
   background-color: var(--bg-s-2);
 
   ul {
-    padding: 10px 14px;
+    padding: 0px 14px;
 
     display: flex;
     flex-direction: column;
