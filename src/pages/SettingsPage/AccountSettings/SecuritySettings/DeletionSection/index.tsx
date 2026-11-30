@@ -15,7 +15,7 @@ const DeletionSection = () => {
       <div className="settings-value">
         <button
           aria-label="Delete"
-          className="cta cta-1 danger"
+          className="cta cta-2 danger"
           onClick={() => setDialogOpen(true)}
         >
           <span>Delete</span>
