@@ -20,6 +20,15 @@
   > div.action {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 6px;
+  }
+
+  p.deletion-error {
+    width: 100%;
+    margin: 0px auto;
+
+    text-align: center;
+    font: var(--text-2);
+    color: var(--inc-color-1);
   }
 }
