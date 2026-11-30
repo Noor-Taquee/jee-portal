@@ -54,13 +54,13 @@
 }
 
 .cta-1.danger {
-  background-color: var(--inc-color-2);
+  background-color: var(--inc-color-1);
 
   span {
-    color: var(--inc-color-1);
+    color: var(--bg-p-1);
   }
   .lucide {
-    stroke: var(--inc-color-1);
+    stroke: var(--bg-p-1);
   }
 
   &:hover {
