@@ -8,12 +8,15 @@ interface Props {
 }
 
 const PasswordBox = ({ password, setPassword, setError }: Props) => {
-  const stmt = "To prevent unauthorized actions and accidental data loss, you are required to enter your password.";
+  const stmt =
+    "To prevent unauthorized actions and accidental data loss, you are required to enter your password.";
 
   return (
     <div id="deletion-pass-container">
       <div className="header">
-        <label htmlFor="deletion-pass-input">Enter your account password:</label>
+        <label htmlFor="deletion-pass-input">
+          Enter your account password:
+        </label>
         <button
           className="help-button leftt right"
           type="button"
@@ -37,6 +40,6 @@ const PasswordBox = ({ password, setPassword, setError }: Props) => {
       />
     </div>
   );
-}
+};
 
 export default PasswordBox;

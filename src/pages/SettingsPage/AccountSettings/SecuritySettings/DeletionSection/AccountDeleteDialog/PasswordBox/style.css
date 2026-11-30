@@ -25,7 +25,8 @@ button.help-button {
     right: anchor(left);
   }
 
-  &:hover, &:focus-visible {
+  &:hover,
+  &:focus-visible {
     &::before {
       content: attr(data-tooltip);
 
@@ -67,7 +68,6 @@ button.help-button {
       font: var(--text-1);
     }
   }
-
 
   input {
     height: 40px;

@@ -46,10 +46,10 @@ const AccountDeleteDialog = ({
       }
     };
 
-    dialog.addEventListener("cancel", handleClose)
+    dialog.addEventListener("cancel", handleClose);
     return () => {
       dialog.removeEventListener("cancel", handleClose);
-    }
+    };
   }, [isDeleting, setDialogOpen]);
 
   return (
@@ -57,43 +57,45 @@ const AccountDeleteDialog = ({
       ref={dialogRef}
       id="account-delete-dialog"
     >
-      <DeletionDisclaimer />
+      <form>
+        <DeletionDisclaimer />
 
-      <PasswordBox
-        password={password}
-        setPassword={setPassword}
-        setError={setError}
-      />
-
-      {error && <p>{error}</p>}
-
-      <div>
-        <Task
-          checked={agreement}
-          header=""
-          description="I understand the consequences and want to proceed"
-          onCheck={() => setAgreement(true)}
-          onUncheck={() => setAgreement(false)}
+        <PasswordBox
+          password={password}
+          setPassword={setPassword}
+          setError={setError}
         />
-      </div>
 
-      <div className="action">
-        <button
-          type="submit"
-          className="cta cta-1 fill danger"
-          disabled={isDeleting || !agreement || !password}
-        >
-          <span>Confirm Delete</span>
-        </button>
-        <button
-          type="reset"
-          className="cta cta-2 fill"
-          onClick={() => setDialogOpen(false)}
-          disabled={isDeleting}
-        >
-          <span>Cancel</span>
-        </button>
-      </div>
+        {error && <p>{error}</p>}
+
+        <div>
+          <Task
+            checked={agreement}
+            header=""
+            description="I understand the consequences and want to proceed"
+            onCheck={() => setAgreement(true)}
+            onUncheck={() => setAgreement(false)}
+          />
+        </div>
+
+        <div className="action">
+          <button
+            type="submit"
+            className="cta cta-1 fill danger"
+            disabled={isDeleting || !agreement || !password}
+          >
+            <span>Confirm Delete</span>
+          </button>
+          <button
+            type="reset"
+            className="cta cta-2 fill"
+            onClick={() => setDialogOpen(false)}
+            disabled={isDeleting}
+          >
+            <span>Cancel</span>
+          </button>
+        </div>
+      </form>
     </dialog>
   );
 };
