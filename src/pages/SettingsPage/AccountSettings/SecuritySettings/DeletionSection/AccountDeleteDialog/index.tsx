@@ -1,6 +1,7 @@
 import "./style.css";
 
 import { useEffect, useRef, useState } from "react";
+import { LoaderIcon } from "lucide-react";
 import DeletionDisclaimer from "./DeletionDisclaimer";
 import PasswordBox from "./PasswordBox";
 import Task from "../../../../../../components/Task";
@@ -16,6 +17,7 @@ const AccountDeleteDialog = ({
   dialogOpen,
   setDialogOpen,
   isDeleting,
+  setIsDeleting,
 }: Props) => {
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
@@ -52,12 +54,26 @@ const AccountDeleteDialog = ({
     };
   }, [isDeleting, setDialogOpen]);
 
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isDeleting) return;
+
+    setIsDeleting(true);
+    setTimeout(() => {
+      setError("An error occurred while");
+      setIsDeleting(false);
+    }, 1000);
+  }
+
   return (
     <dialog
       ref={dialogRef}
       id="account-delete-dialog"
     >
-      <form>
+      <form
+        id="account-deletion-form"
+        onSubmit={handleSubmit}
+      >
         <DeletionDisclaimer />
 
         <PasswordBox
@@ -82,9 +98,9 @@ const AccountDeleteDialog = ({
           <button
             type="submit"
             className="cta cta-1 fill danger"
-            disabled={isDeleting || !agreement || !password}
+            disabled={!agreement || !password}
           >
-            <span>Confirm Delete</span>
+            {isDeleting ? <LoaderIcon className="spin" /> : <span>Confirm Delete</span>}
           </button>
           <button
             type="reset"
