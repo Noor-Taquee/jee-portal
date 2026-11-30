@@ -8,6 +8,9 @@
   outline: 0px;
   border: var(--border-1);
   border-radius: 16px;
+
+  background-color: var(--bg-h-1);
+  box-shadow: 0px 0px 10px 10px var(--shadow);
 }
 
 #account-deletion-form {
