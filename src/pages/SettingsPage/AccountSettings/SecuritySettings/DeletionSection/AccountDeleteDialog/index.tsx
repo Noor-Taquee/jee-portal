@@ -74,6 +74,8 @@ const AccountDeleteDialog = ({
         id="account-deletion-form"
         onSubmit={handleSubmit}
       >
+        <h1>Account Deletion</h1>
+
         <DeletionDisclaimer />
 
         <PasswordBox
