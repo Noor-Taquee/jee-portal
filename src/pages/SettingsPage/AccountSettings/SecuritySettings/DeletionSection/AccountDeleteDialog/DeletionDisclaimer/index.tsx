@@ -3,7 +3,7 @@ import "./style.css";
 const DeletionDisclaimer = () => {
   return (
     <article id="account-deletion-disclaimer">
-      <strong>Please read this before continuing:</strong>
+      <h2>Please read this before continuing:</h2>
       <ul className="main-list">
         <li>
           All of your data and history will be permanently deleted, which
