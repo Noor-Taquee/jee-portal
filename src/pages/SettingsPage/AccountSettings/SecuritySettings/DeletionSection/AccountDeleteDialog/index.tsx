@@ -79,14 +79,14 @@ const AccountDeleteDialog = ({
 
       <div className="action">
         <button
-          type="button"
+          type="submit"
           className="cta cta-1 fill danger"
           disabled={isDeleting || !agreement || !password}
         >
           <span>Confirm Delete</span>
         </button>
         <button
-          type="button"
+          type="reset"
           className="cta cta-2 fill"
           onClick={() => setDialogOpen(false)}
           disabled={isDeleting}
