@@ -63,7 +63,7 @@ const AccountDeleteDialog = ({
       setError("An error occurred while processing your request");
       setIsDeleting(false);
     }, 1000);
-  }
+  };
 
   return (
     <dialog
@@ -102,12 +102,20 @@ const AccountDeleteDialog = ({
             className="cta cta-1 fill danger"
             disabled={!agreement || !password}
           >
-            {isDeleting ? <LoaderIcon className="spin" /> : <span>Confirm Delete</span>}
+            {isDeleting ? (
+              <LoaderIcon className="spin" />
+            ) : (
+              <span>Confirm Delete</span>
+            )}
           </button>
           <button
             type="reset"
             className="cta cta-2 fill"
-            onClick={() => setDialogOpen(false)}
+            onClick={() => {
+              setAgreement(false);
+              setPassword("");
+              setDialogOpen(false);
+            }}
             disabled={isDeleting}
           >
             <span>Cancel</span>
