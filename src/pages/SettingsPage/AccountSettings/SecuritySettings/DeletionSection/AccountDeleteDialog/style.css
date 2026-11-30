@@ -4,12 +4,16 @@
   max-width: min(400px, 90vw);
 
   margin: auto;
-  padding: 16px;
 
   outline: 0px;
   border: var(--border-1);
   border-radius: 16px;
+}
 
+#account-deletion-form {
+  padding: 16px;
+
+  display: flex;
   flex-direction: column;
   gap: 12px;
 
@@ -18,8 +22,4 @@
     flex-direction: column;
     gap: 4px;
   }
-}
-
-#account-delete-dialog:open {
-  display: flex;
 }
