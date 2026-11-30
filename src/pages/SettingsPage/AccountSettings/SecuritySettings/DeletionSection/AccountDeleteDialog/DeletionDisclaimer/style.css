@@ -8,7 +8,7 @@
   flex-direction: column;
   gap: 12px;
 
-  background-color: var(--inc-color-2);
+  background-color: var(--bg-s-2);
 
   ul {
     padding: 10px 14px;
