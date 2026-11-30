@@ -60,7 +60,7 @@ const AccountDeleteDialog = ({
 
     setIsDeleting(true);
     setTimeout(() => {
-      setError("An error occurred while");
+      setError("An error occurred while processing your request");
       setIsDeleting(false);
     }, 1000);
   }
@@ -84,8 +84,6 @@ const AccountDeleteDialog = ({
           setError={setError}
         />
 
-        {error && <p>{error}</p>}
-
         <div>
           <Task
             checked={agreement}
@@ -95,6 +93,8 @@ const AccountDeleteDialog = ({
             onUncheck={() => setAgreement(false)}
           />
         </div>
+
+        {error && <p className="deletion-error">{error}</p>}
 
         <div className="action">
           <button
