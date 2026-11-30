@@ -6,7 +6,7 @@
   border-radius: 8px;
 
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
 
   button.checkbox {
@@ -16,6 +16,7 @@
     flex-shrink: 0;
     width: 20px;
     height: 20px;
+    margin: 4px 0px;
 
     border: 2px solid var(--color-2);
 
