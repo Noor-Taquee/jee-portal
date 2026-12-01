@@ -3,7 +3,7 @@
   max-width: 50%;
   min-width: 0;
 
-  padding: 32px;
+  padding: 40px;
 
   display: flex;
   flex-direction: column;
@@ -12,7 +12,7 @@
   background-color: var(--accent-1);
 }
 
-header {
+#signup-side-panel header {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -26,5 +26,51 @@ header {
     margin-bottom: -2px;
     font: 600 20px "Inter";
     color: var(--bg-p-1);
+  }
+}
+
+#side-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+
+  h2 {
+    font: 600 32px "Inter";
+    color: var(--bg-p-1);
+  }
+
+  > p {
+    color: var(--bg-p-1);
+    line-height: 1.618;
+  }
+
+  ul {
+    margin: 16px 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .lucide {
+      --size: 16px;
+      stroke: var(--bg-p-1);
+    }
+
+    p {
+      font: var(--text-1);
+      color: var(--bg-p-1);
+    }
+  }
+}
+
+#signup-side-panel footer {
+  small {
+    color: var(--bg-s-1);
   }
 }
