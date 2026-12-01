@@ -1,0 +1,5 @@
+#signup-side-panel {
+  flex-grow: 1;
+
+  background-color: var(--accent-1);
+}
