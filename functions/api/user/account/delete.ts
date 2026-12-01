@@ -15,23 +15,45 @@ export const onRequestDelete: PagesFunction<D1Env> = async (context) => {
       );
     }
 
-    // Extract password
-    const { password: rawPass } = await context.request.json<{
-      password?: string;
-    }>();
-
-    if (typeof rawPass !== "string" || !rawPass) {
-      return Response.json({});
+    // Parse request body safely
+    let body: { password?: unknown };
+    try {
+      body = await context.request.json<{ password?: unknown }>();
+    } catch {
+      return Response.json(
+        { success: false, error: "Invalid request body" },
+        { status: 400 }
+      );
     }
 
-    const storedHash = await context.env.DB.prepare(
+    const rawPass = body?.password;
+    if (typeof rawPass !== "string" || !rawPass) {
+      return Response.json(
+        { success: false, error: "Password is required" },
+        { status: 400 }
+      );
+    }
+
+    // Fetch stored password hash
+    const userRow = await context.env.DB.prepare(
       `SELECT password FROM users WHERE id = ?`
-    ).bind(res.user.id).first<string>();
+    )
+      .bind(res.user.id)
+      .first<{ password: string | null }>();
 
-    const isValidPassword = await verifyPassword(rawPass, storedHash);
+    if (!userRow?.password) {
+      return Response.json(
+        { success: false, error: "Incorrect password" },
+        { status: 401 }
+      );
+    }
 
+    const isValidPassword = await verifyPassword(rawPass, userRow.password);
     if (!isValidPassword) {
-      return Response.json({});
+      return Response.json(
+        { success: false, error: "Incorrect password" },
+        { status: 401 }
+      );
     }
 
     // Delete the user
@@ -59,7 +81,7 @@ export const onRequestDelete: PagesFunction<D1Env> = async (context) => {
       success: true,
     });
   } catch (err) {
-    console.log(err);
+    console.error("Error deleting account:", err);
 
     return Response.json(
       {
