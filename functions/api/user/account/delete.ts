@@ -1,4 +1,5 @@
 import { verifyRequest } from "../../../lib/auth";
+import { verifyPassword } from "../../../lib/crypto";
 import { D1Env } from "../../../lib/d1";
 
 export const onRequestDelete: PagesFunction<D1Env> = async (context) => {
@@ -12,6 +13,25 @@ export const onRequestDelete: PagesFunction<D1Env> = async (context) => {
         { success: false, error: res?.error || "Invalid session" },
         { status: 401 }
       );
+    }
+
+    // Extract password
+    const { password: rawPass } = await context.request.json<{
+      password?: string;
+    }>();
+
+    if (typeof rawPass !== "string" || !rawPass) {
+      return Response.json({});
+    }
+
+    const storedHash = await context.env.DB.prepare(
+      `SELECT password FROM users WHERE id = ?`
+    ).bind(res.user.id).first<string>();
+
+    const isValidPassword = await verifyPassword(rawPass, storedHash);
+
+    if (!isValidPassword) {
+      return Response.json({});
     }
 
     // Delete the user
