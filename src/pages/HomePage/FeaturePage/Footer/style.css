@@ -44,12 +44,9 @@
   }
 }
 
-[data-orientation="portrait"] .link-scroll {
-  flex-direction: column;
-  gap: 14px;
-}
-
 .copyright-div {
+  margin-top: auto;
+
   display: flex;
   flex-direction: column;
 
