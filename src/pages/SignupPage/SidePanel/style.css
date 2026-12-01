@@ -5,6 +5,10 @@
 
   padding: 32px;
 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
   background-color: var(--accent-1);
 }
 
