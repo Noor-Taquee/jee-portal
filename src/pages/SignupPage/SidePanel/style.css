@@ -3,12 +3,12 @@
   max-width: 50%;
   min-width: 0;
 
+  padding: 32px;
+
   background-color: var(--accent-1);
 }
 
 header {
-  margin: 32px;
-
   display: flex;
   align-items: center;
   gap: 16px;
