@@ -16,7 +16,14 @@ const SidePanel = () => {
           Question banks and full-length mock tests, with metrics that show
           where your next marks are hiding.
         </p>
+
+        <div>
+        </div>
       </div>
+
+      <footer>
+        <small>Personal, non-commercial exam preparation</small>
+      </footer>
     </div>
   );
 };
