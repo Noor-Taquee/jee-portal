@@ -2,4 +2,23 @@
   flex-grow: 1;
 
   background-color: var(--accent-1);
+
+}
+
+header {
+  margin: 32px;
+
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+
+  > .app-mark {
+    --size: 26px;
+    background-color: var(--bg-p-1);
+  }
+
+  h1 {
+    font: 600 32px "Inter";
+    color: var(--bg-p-1);
+  }
 }

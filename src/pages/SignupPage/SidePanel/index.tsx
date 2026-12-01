@@ -1,8 +1,14 @@
+import AppLogo from "../../../components/AppLogo";
 import "./style.css";
 
 const SidePanel = () => {
   return (
-    <div id="signup-side-panel"></div>
+    <div id="signup-side-panel">
+      <header>
+        <AppLogo />
+        <h1>JEE Portal</h1>
+      </header>
+    </div>
   );
 }
 
