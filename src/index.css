@@ -4,7 +4,7 @@
 
 @import "./styles/table.css";
 
-@import "./styles/button.css";
+@import "./styles/button/cta.css";
 @import "./styles/button/toggle-button.css";
 @import "./styles/button/select-button.css";
 
