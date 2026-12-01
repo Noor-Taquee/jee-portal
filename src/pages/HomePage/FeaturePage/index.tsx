@@ -1,12 +1,41 @@
 import "./style.css";
 
-import { Link } from "react-router-dom";
+import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
+import { Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowUpRight, BookOpen, CheckCircle2, Timer } from "lucide-react";
 import ExamCountdown from "../../../components/ExamCountdown";
 import Footer from "./Footer";
 
 export default function FeaturePage() {
+  const navigate = useNavigate();
+
+  const handleSuccess = async (credentialResponse: CredentialResponse) => {
+    const googleToken = credentialResponse.credential;
+    console.warn("Google Token:", googleToken);
+
+    if (!googleToken) return;
+
+    try {
+      // Send the Google token to your backend API to handle session creation
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: googleToken }),
+      });
+
+      if (!response.ok) throw new Error("Authentication failed");
+
+      navigate("/", { replace: true });
+    } catch (error) {
+      console.error("Login error:", error);
+    }
+  };
+
+  const handleError = () => {
+    console.error("Google Login Failed");
+  };
+
   return (
     <div id="feature-page">
       <Helmet>
@@ -81,6 +110,15 @@ export default function FeaturePage() {
                 A focused space to practice for JEE Main and Advanced.
               </p>
             </header>
+
+            <div>
+              <h2>Sign in to JEE Portal</h2>
+              <GoogleLogin
+                onSuccess={handleSuccess}
+                onError={handleError}
+                useOneTap
+              />
+            </div>
 
             <Link
               to="/registration/signup"
