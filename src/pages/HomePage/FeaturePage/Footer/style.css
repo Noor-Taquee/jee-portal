@@ -64,12 +64,12 @@
 
   &::before {
     content: "";
-    --height: 4px;
+    --height: 2px;
 
     position: absolute;
     top: 100%;
 
-    width: 0;
+    width: 100%;
     height: var(--height);
 
     border: none;
@@ -77,13 +77,13 @@
 
     background-color: var(--color-2);
 
-    transition: width 250ms ease-out;
+    transform: scaleX(0);
+    transition: transform 250ms ease-out;
   }
-  &:is(:hover, :focus-visible) {
-    outline: none;
 
+  &:hover {
     &::before {
-      width: 100%;
+      transform: scaleX(1);
     }
   }
 }
