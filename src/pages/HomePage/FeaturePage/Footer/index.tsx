@@ -13,7 +13,7 @@ export default function Footer() {
         <p id="copyright">&copy; 2026 JEE Portal. All rights reserved.</p>
       </div>
 
-      <div>
+      <div id="link-box-wrapper">
         <div className="link-container">
           <strong>Terms and Policies</strong>
           <div className="link-scroll">
@@ -40,12 +40,12 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-      </div>
 
-      <div className="link-container">
-        <strong>Updates</strong>
-        <div className="link-scroll">
-          <Link to="/changelog">Changelog</Link>
+        <div className="link-container">
+          <strong>Updates</strong>
+          <div className="link-scroll">
+            <Link to="/changelog">Changelog</Link>
+          </div>
         </div>
       </div>
     </footer>
