@@ -35,7 +35,8 @@
 
 .link-scroll {
   display: flex;
-  gap: 24px;
+  flex-direction: column;
+  gap: 14px;
 
   &:hover {
     a:not(:hover) {
