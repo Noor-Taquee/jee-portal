@@ -10,10 +10,7 @@ const SignupPage = () => {
       className="app-panel"
     >
       <SidePanel />
-      <div>
-        <h1>Sign up for JEE Portal</h1>
-        <SignupForm />
-      </div>
+      <SignupForm />
     </div>
   );
 };
