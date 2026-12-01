@@ -23,6 +23,9 @@
 
   small {
     color: var(--color-2);
+  }
 
+  .signup-btn {
+    background-color: var(--accent-1);
   }
 }
