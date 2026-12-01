@@ -1,5 +1,6 @@
-import AppLogo from "../../../components/AppLogo";
 import "./style.css";
+
+import AppLogo from "../../../components/AppLogo";
 
 const SidePanel = () => {
   return (
