@@ -29,3 +29,14 @@
     background-color: var(--accent-1);
   }
 }
+
+.row-input-holder {
+  flex-wrap: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  input {
+    padding: 0 6px;
+  }
+}
