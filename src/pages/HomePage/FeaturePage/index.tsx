@@ -84,10 +84,10 @@ export default function FeaturePage() {
 
             <Link
               to="/registration/signup"
-              className="cta-1"
+              className="cta cta-1"
               id="register-button"
             >
-              <p>Start practicing</p>
+              <span>Start practicing</span>
               <ArrowUpRight />
             </Link>
 
