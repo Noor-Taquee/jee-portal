@@ -1,6 +1,7 @@
 import "./style.css";
 
 import AppLogo from "../../../components/AppLogo";
+import { CheckCircleIcon } from "lucide-react";
 
 const SidePanel = () => {
   return (
@@ -10,15 +11,27 @@ const SidePanel = () => {
         <h1>JEE Portal</h1>
       </header>
 
-      <div>
+      <div id="side-panel-body">
         <h2>{"Practice like it's exam day."}</h2>
         <p>
           Question banks and full-length mock tests, with metrics that show
           where your next marks are hiding.
         </p>
 
-        <div>
-        </div>
+        <ul>
+          <li>
+            <CheckCircleIcon />
+            <p>Topic-wise question banks</p>
+          </li>
+          <li>
+            <CheckCircleIcon />
+            <p>Timed mock test suites</p>
+          </li>
+          <li>
+            <CheckCircleIcon />
+            <p>Practice metrics for every attempt</p>
+          </li>
+        </ul>
       </div>
 
       <footer>
