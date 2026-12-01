@@ -54,8 +54,37 @@
     color: var(--color-2);
   }
 
-  a {
-    font: var(--text-1);
+}
+
+.link-scroll > a {
+  width: fit-content;
+
+  position: relative;
+  font: var(--text-1);
+
+  &::before {
+    content: "";
+    --height: 4px;
+
+    position: absolute;
+    top: 100%;
+
+    width: 0;
+    height: var(--height);
+
+    border: none;
+    border-radius: calc(var(--height) / 2);
+
+    background-color: var(--color-2);
+
+    transition: width 250ms ease-out;
+  }
+  &:is(:hover, :focus-visible) {
+    outline: none;
+
+    &::before {
+      width: 100%;
+    }
   }
 }
 
