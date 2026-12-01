@@ -1,5 +1,6 @@
 import "./style.css";
 
+import { useUser } from "../../../../../../hooks/useUser";
 import { useEffect, useRef, useState } from "react";
 import { LoaderIcon } from "lucide-react";
 import DeletionDisclaimer from "./DeletionDisclaimer";
@@ -19,6 +20,7 @@ const AccountDeleteDialog = ({
   isDeleting,
   setIsDeleting,
 }: Props) => {
+  const user = useUser();
   const [password, setPassword] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
   const [agreement, setAgreement] = useState(false);
@@ -59,10 +61,43 @@ const AccountDeleteDialog = ({
     if (isDeleting) return;
 
     setIsDeleting(true);
-    setTimeout(() => {
-      setError("An error occurred while processing your request");
-      setIsDeleting(false);
-    }, 1000);
+
+    fetch("/api/user/account/delete", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        password: password,
+      }),
+    })
+      .then(async (response) => {
+        const data: {
+          success?: boolean;
+          error?: string;
+        } = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.error ?? "An error occurred while processing your request"
+          );
+        }
+
+        setDialogOpen(false);
+        user.logout(false);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof Error) {
+          setError(
+            err.message ?? "An error occurred while processing your request"
+          );
+        } else {
+          setError("An error occurred while processing your request");
+        }
+      })
+      .finally(() => {
+        setIsDeleting(false);
+      });
   };
 
   return (
