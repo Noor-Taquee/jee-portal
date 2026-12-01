@@ -78,6 +78,8 @@
     background-color: var(--color-2);
 
     transform: scaleX(0);
+    transform-origin: left;
+
     transition: transform 250ms ease-out;
   }
 
