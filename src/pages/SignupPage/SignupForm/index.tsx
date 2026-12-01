@@ -228,7 +228,7 @@ export default function SignupForm() {
 
       <button
         type="submit"
-        className="cta cta-1 fill"
+        className="cta cta-1 fill signup-btn"
         disabled={loading}
       >
         {loading ? (
