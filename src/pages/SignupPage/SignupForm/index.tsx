@@ -3,12 +3,7 @@ import "./style.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUser } from "../../../hooks/useUser";
-
-import {
-  EyeIcon,
-  EyeOffIcon,
-  LoaderIcon,
-} from "lucide-react";
+import { EyeIcon, EyeOffIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
 
 const MIN_USERNAME_LENGTH = 2;
@@ -135,7 +130,9 @@ export default function SignupForm() {
     >
       <h1>Create your account</h1>
 
-      <p>Already have an account? <Link to={"/signin"}>Sign in</Link></p>
+      <p>
+        Already have an account? <Link to={"/signin"}>Sign in</Link>
+      </p>
 
       <div className="row-input-holder">
         <InputArea

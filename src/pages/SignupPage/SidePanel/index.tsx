@@ -9,8 +9,16 @@ const SidePanel = () => {
         <AppLogo />
         <h1>JEE Portal</h1>
       </header>
+
+      <div>
+        <h2>{"Practice like it's exam day."}</h2>
+        <p>
+          Question banks and full-length mock tests, with metrics that show
+          where your next marks are hiding.
+        </p>
+      </div>
     </div>
   );
-}
+};
 
 export default SidePanel;
