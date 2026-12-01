@@ -1,7 +1,8 @@
 #signup-form {
   width: fit-content;
 
-  padding: 40px;
+  margin: 0px auto;
+  padding: 40px auto;
 
   display: flex;
   flex-direction: column;
