@@ -6,6 +6,7 @@ import { LoaderIcon } from "lucide-react";
 import DeletionDisclaimer from "./DeletionDisclaimer";
 import PasswordBox from "./PasswordBox";
 import Task from "../../../../../../components/Task";
+import { USER_SESSION_TOKEN_KEY } from "../../../../../../context/UserContext/Provider";
 
 interface Props {
   dialogOpen: boolean;
@@ -65,6 +66,7 @@ const AccountDeleteDialog = ({
     fetch("/api/user/account/delete", {
       method: "DELETE",
       headers: {
+        Authorization: `Bearer ${localStorage.getItem(USER_SESSION_TOKEN_KEY)}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
