@@ -17,6 +17,8 @@
 
   > p {
     margin: -8px 0px 12px;
+    color: var(--color-2);
+    font: var(--text-2);
   }
 
   a {
