@@ -20,16 +20,16 @@
 .link-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 
   strong {
-    font: var(--text-1);
+    font: var(--text-2);
     font-weight: 500;
     color: var(--color-2);
   }
 
   a {
-    font: var(--text-2);
+    font: var(--text-1);
   }
 }
 
