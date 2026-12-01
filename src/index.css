@@ -85,5 +85,6 @@ button {
   &:focus-visible {
     z-index: 1;
     outline: 2px solid var(--color-1);
+    outline-offset: 1px;
   }
 }
