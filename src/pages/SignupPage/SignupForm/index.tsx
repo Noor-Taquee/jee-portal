@@ -231,7 +231,7 @@ export default function SignupForm() {
         {loading ? (
           <LoaderIcon className="spin" />
         ) : (
-          <span>Complete Registration</span>
+          <span>Create account</span>
         )}
       </button>
 
