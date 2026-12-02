@@ -30,6 +30,23 @@ h1#feat-main-heading {
   }
 }
 
+p.feature-description {
+  margin: 26px 0;
+  font: var(--text-1);
+  color: var(--color-2);
+}
+
+#start-practice-button {
+  --height: 44px;
+
+  width: fit-content;
+  height: var(--height);
+
+  margin: 12px 0;
+
+  border: none;
+  border-radius: calc(var(--height) / 2);
+}
 
 small#feat-explore {
   margin: 44px 0 26px;
