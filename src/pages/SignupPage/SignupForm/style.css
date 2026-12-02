@@ -1,6 +1,6 @@
 #signup-form {
   width: fit-content;
-  max-width: 400px;
+  max-width: min(400px, 90dvw);
 
   margin: 0px auto;
   padding: 40px auto;
