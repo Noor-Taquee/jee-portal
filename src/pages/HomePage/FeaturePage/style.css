@@ -18,6 +18,19 @@
   background-size: 72px 72px;
 }
 
+h1#feat-main-heading {
+  font: 600 64px/1.06 "Inter";
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--color-1);
+
+  em {
+    color: var(--accent-1);
+    font-style: normal;
+  }
+}
+
+
 .feature-brand {
   display: inline-flex;
   align-items: center;
@@ -65,17 +78,6 @@
 
 .feature-copy {
   max-width: 610px;
-}
-
-.feature-copy h1 {
-  font: 600 64px/1.06 "Inter";
-  letter-spacing: 0;
-  color: var(--color-1);
-}
-
-.feature-copy h1 em {
-  color: var(--accent-1);
-  font-style: normal;
 }
 
 .feature-description {
