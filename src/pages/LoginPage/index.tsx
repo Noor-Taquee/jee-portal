@@ -1,7 +1,7 @@
 import "./style.css";
 
 import AppLogo from "../../components/AppLogo";
-import LoginForm from "./SigninForm";
+import LoginForm from "./LoginForm";
 
 const LoginPage = () => {
   return (
