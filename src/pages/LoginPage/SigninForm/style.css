@@ -1,0 +1,36 @@
+#login-form {
+  height: 100%;
+  width: fit-content;
+  max-width: min(400px, 90dvw);
+
+  margin: 0px auto;
+  padding: 40px auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+
+  h1 {
+    margin: 0;
+    font: 600 28px "Inter";
+  }
+
+  > p {
+    margin: -8px 0px 12px;
+    color: var(--color-2);
+    font: var(--text-2);
+  }
+
+  a {
+    color: var(--accent-1);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  small {
+    color: var(--color-2);
+  }
+}
