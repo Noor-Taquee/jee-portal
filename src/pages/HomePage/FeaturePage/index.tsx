@@ -74,6 +74,8 @@ export default function FeaturePage() {
         <ArrowRightIcon />
       </Link>
 
+      <small id="feat-explore">explore the interface <ArrowDownIcon /> </small>
+
       <div className="feature-main">
         <div
           className="feature-points"
