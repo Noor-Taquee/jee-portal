@@ -148,7 +148,9 @@ export default function LoginForm() {
         {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
       </button>
 
-      <p>New to JEE Portal? <Link to={"/signup"}>Create an account</Link></p>
+      <p>
+        New to JEE Portal? <Link to={"/signup"}>Create an account</Link>
+      </p>
     </form>
   );
 }
