@@ -142,7 +142,7 @@ export default function SigninForm() {
 
       <button
         type="submit"
-        className="cta cta-1 fill"
+        className="cta cta-1 fill login-btn"
         disabled={loading}
       >
         {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
