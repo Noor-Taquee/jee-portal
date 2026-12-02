@@ -3,7 +3,7 @@ import "./style.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUser } from "../../../hooks/useUser";
-import { EyeIcon, EyeOffIcon, LoaderIcon } from "lucide-react";
+import { EyeClosedIcon, EyeIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
 
 export default function LoginForm() {
@@ -136,7 +136,7 @@ export default function LoginForm() {
             setShowPassword((p) => !p);
           }}
         >
-          {showPassword ? <EyeIcon /> : <EyeOffIcon />}
+          {showPassword ? <EyeIcon /> : <EyeClosedIcon />}
         </button>
       </InputArea>
 
