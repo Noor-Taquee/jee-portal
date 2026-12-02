@@ -23,6 +23,11 @@
     display: grid;
     place-items: center;
 
+    span {
+      font: var(--text-2);
+      color: var(--color-2);
+    }
+
     .lucide {
       --size: 22px;
     }
@@ -68,6 +73,16 @@
 
     display: grid;
     place-items: center;
+
+    span {
+      font: var(--text-2);
+      color: var(--color-2);
+    }
+
+    .lucide {
+      --size: 18px;
+      stroke: var(--color-2);
+    }
 
     &:focus,
     &:hover {

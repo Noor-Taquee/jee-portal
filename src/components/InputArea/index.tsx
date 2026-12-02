@@ -16,7 +16,7 @@ interface props {
 export default function InputArea({ label, children, error }: props) {
   return (
     <div className="input-area">
-      <p className="label">{label}</p>
+      <label>{label}</label>
       <InputBox>{children}</InputBox>
       {error && <span className="error-text">{error}</span>}
     </div>
