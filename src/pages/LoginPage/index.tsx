@@ -13,6 +13,7 @@ const LoginPage = () => {
         <AppLogo />
         <h1>JEE Portal</h1>
       </header>
+
       <LoginForm />
     </div>
   );
