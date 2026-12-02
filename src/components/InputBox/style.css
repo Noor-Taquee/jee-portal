@@ -69,6 +69,16 @@
     display: grid;
     place-items: center;
 
+    span {
+      font: var(--text-2);
+      color: var(--color-2);
+    }
+
+    .lucide {
+      --size: 18px;
+      stroke: var(--color-2);
+    }
+
     &:focus,
     &:hover {
       background-color: var(--bg-p-2);
