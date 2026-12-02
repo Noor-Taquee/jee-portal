@@ -83,23 +83,30 @@ export default function FeaturePage() {
             <BookOpenIcon />
             <span>Exam-style practice</span>
           </div>
-
-          <aside
-            className="countdown-panel"
-            aria-label="JEE Main countdown"
-          >
-            <div className="countdown-heading">
-              <span>UNTIL EXAM DAY</span>
-              <span className="countdown-year">2027</span>
-            </div>
-            <ExamCountdown />
-            <p className="countdown-note">
-              A little progress every day adds up.
-            </p>
-          </aside>
-        </section>
+          <div>
+            <CheckCircle2 />
+            <span>Review as you go</span>
+          </div>
+          <div>
+            <Timer />
+            <span>Find your pace</span>
+          </div>
+        </div>
       </div>
 
+      <aside
+        className="countdown-panel"
+        aria-label="JEE Main countdown"
+      >
+        <div className="countdown-heading">
+          <span>UNTIL EXAM DAY</span>
+          <span className="countdown-year">2027</span>
+        </div>
+        <ExamCountdown />
+        <p className="countdown-note">
+          A little progress every day adds up.
+        </p>
+      </aside>
       <Footer />
     </div>
   );
