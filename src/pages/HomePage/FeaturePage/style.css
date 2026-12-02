@@ -86,22 +86,41 @@ small#feat-explore {
 
 .feature-points {
   margin: 38px 0px;
+
+  width: 100%;
+
+  border-top: var(--border-1);
+  border-bottom: var(--border-1);
+
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 14px 22px;
+
+  background-color: var(--bg-p-1);
 }
 
 .feature-points div {
-  display: inline-flex;
-  align-items: center;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
   gap: 8px;
+
+  border-left: var(--border-1);
+  border-right: var(--border-1);
+
   color: var(--color-2);
   font: var(--text-2);
-}
 
-.feature-points .lucide {
-  --size: 16px;
-  stroke: var(--accent-1);
+  .lucide {
+    --size: 16px;
+    stroke: var(--color-1);
+  }
+
+  span {
+    font: var(--text-2);
+    color: var(--color-2);
+  }
 }
 
 .countdown-panel {
