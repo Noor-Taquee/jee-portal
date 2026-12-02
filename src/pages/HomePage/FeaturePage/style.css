@@ -11,6 +11,10 @@
   flex-direction: column;
 
   background-color: var(--bg-p-1);
+  background-image:
+    linear-gradient(var(--bg-s-2) 1px,transparent 1px),
+    linear-gradient(90deg, var(--bg-s-2) 1px,transparent 1px);
+  background-size: 72px 72px;
 }
 
 .feature-brand {
