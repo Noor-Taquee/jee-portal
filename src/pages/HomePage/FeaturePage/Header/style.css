@@ -1,17 +1,6 @@
-@keyframes shrink-nav {
-  to {
-    padding: 8px;
-
-    border-radius: 30px;
-
-    background-color: rgba(255, 255, 255, 0.95);
-
-    box-shadow: 0 4px 20px var(--shadow);
-  }
-}
-
 .feature-nav {
   position: fixed;
+  z-index: 99;
   top: 0;
   left: 0;
 
@@ -21,21 +10,16 @@
   margin: 0px auto;
   padding: 16px;
 
-  border: var(--border-1);
-
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  animation: shrink-nav ease-out;
-  animation-duration: auto;
-  animation-timeline: scroll(--feature-scroll);
-  animation-range: 0px 150px;
+  background-color: var(--bg-p-1);
 
   div.button-container {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 4px;
   }
 }
 
