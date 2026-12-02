@@ -2,7 +2,7 @@ import "./style.css";
 
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowUpRight, BookOpen, CheckCircle2, Timer } from "lucide-react";
+import { ArrowRightIcon, BookOpenIcon, CheckCircle2, Timer } from "lucide-react";
 import ExamCountdown from "../../../components/ExamCountdown";
 import Footer from "./Footer";
 import Header from "./Header";
@@ -75,45 +75,13 @@ export default function FeaturePage() {
       </Link>
 
       <div className="feature-main">
-        <section className="feature-hero">
-          <div className="feature-copy">
-            <header>
-              <h1>
-                JEE Main &amp; Advanced
-                <br />
-                <em>exam practice.</em>
-              </h1>
-              <p className="feature-description">
-                A focused space to practice for JEE Main and Advanced.
-              </p>
-            </header>
-
-            <Link
-              to="/signup"
-              className="cta cta-1"
-              id="register-button"
-            >
-              <span>Start practicing</span>
-              <ArrowUpRight />
-            </Link>
-
-            <div
-              className="feature-points"
-              aria-label="Practice features"
-            >
-              <div>
-                <BookOpen />
-                <span>Exam-style practice</span>
-              </div>
-              <div>
-                <CheckCircle2 />
-                <span>Review as you go</span>
-              </div>
-              <div>
-                <Timer />
-                <span>Find your pace</span>
-              </div>
-            </div>
+        <div
+          className="feature-points"
+          aria-label="Practice features"
+        >
+          <div>
+            <BookOpenIcon />
+            <span>Exam-style practice</span>
           </div>
 
           <aside
