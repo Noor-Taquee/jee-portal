@@ -62,7 +62,7 @@ export default function NumericalAnswerSection({
           });
         }}
       >
-        <p>Save</p>
+        <span>Save</span>
       </button>
     </div>
   );

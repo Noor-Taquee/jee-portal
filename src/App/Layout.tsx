@@ -6,6 +6,9 @@ import ProtectedRoute from "./ProtectedRoute";
 import PageLoader from "../components/PageLoader";
 import PageNotFound404 from "../pages/404";
 
+const SignupPage = lazy(() => import("../pages/SignupPage"));
+const LoginPage = lazy(() => import("../pages/LoginPage"));
+
 const HomePage = lazy(() => import("../pages/HomePage"));
 
 const PracticePage = lazy(() => import("../pages/PracticePage"));
@@ -17,8 +20,6 @@ const TopicQuestions = lazy(
 const QuestionPage = lazy(() => import("../pages/QuestionPage"));
 
 const ChangelogPage = lazy(() => import("../pages/ChangelogPage"));
-
-const RegistrationPage = lazy(() => import("../pages/RegistrationPage"));
 
 const SearchPage = lazy(() => import("../pages/SearchPage"));
 
@@ -64,6 +65,15 @@ export default function Layout() {
           />
 
           <Route
+            path="/signup"
+            element={<SignupPage />}
+          />
+          <Route
+            path="/login"
+            element={<LoginPage />}
+          />
+
+          <Route
             path="/practice"
             element={<PracticePage />}
           >
@@ -102,11 +112,6 @@ export default function Layout() {
           <Route
             path="/changelog"
             element={<ChangelogPage />}
-          />
-
-          <Route
-            path="/registration/*"
-            element={<RegistrationPage />}
           />
 
           <Route

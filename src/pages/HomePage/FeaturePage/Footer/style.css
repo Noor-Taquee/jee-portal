@@ -17,39 +17,9 @@
   flex-direction: column-reverse;
 }
 
-.link-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-
-  strong {
-    font: var(--text-1);
-    font-weight: 500;
-    color: var(--color-2);
-  }
-
-  a {
-    font: var(--text-2);
-  }
-}
-
-.link-scroll {
-  display: flex;
-  gap: 24px;
-
-  &:hover {
-    a:not(:hover) {
-      color: var(--color-3);
-    }
-  }
-}
-
-[data-orientation="portrait"] .link-scroll {
-  flex-direction: column;
-  gap: 14px;
-}
-
 .copyright-div {
+  margin-top: auto;
+
   display: flex;
   flex-direction: column;
 
@@ -66,4 +36,61 @@
 
 [data-orientation="landscape"] .copyright-div {
   margin-right: auto;
+}
+
+#link-box-wrapper {
+  display: flex;
+  gap: 26px;
+}
+
+.link-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  strong {
+    font: var(--text-2);
+    font-weight: 500;
+    color: var(--color-2);
+  }
+}
+
+.link-scroll > a {
+  width: fit-content;
+
+  position: relative;
+  font: var(--text-1);
+
+  &::before {
+    content: "";
+    --height: 2px;
+
+    position: absolute;
+    top: 100%;
+
+    width: 100%;
+    height: var(--height);
+
+    border: none;
+    border-radius: calc(var(--height) / 2);
+
+    background-color: var(--color-2);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 250ms ease-out;
+  }
+
+  &:hover {
+    &::before {
+      transform: scaleX(1);
+    }
+  }
+}
+
+.link-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }

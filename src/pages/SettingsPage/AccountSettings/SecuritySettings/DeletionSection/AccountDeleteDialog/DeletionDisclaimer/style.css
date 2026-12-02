@@ -1,0 +1,36 @@
+#account-deletion-disclaimer {
+  padding: 16px 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  border-left: 2px solid var(--inc-color-1);
+  background-color: var(--inc-color-2);
+
+  > h2 {
+    margin: 0px;
+    font: var(--text-1);
+    font-weight: 600;
+  }
+
+  ul {
+    padding: 0px 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .inner-list {
+    margin-left: 10px;
+    padding: 6px 14px;
+  }
+
+  li {
+    font: var(--text-1);
+  }
+}

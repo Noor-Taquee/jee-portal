@@ -1,17 +1,12 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useUser } from "../../../hooks/useUser";
+import "./style.css";
 
-import {
-  EyeIcon,
-  EyeOffIcon,
-  KeyRoundIcon,
-  LoaderIcon,
-  User2Icon,
-} from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useUser } from "../../../hooks/useUser";
+import { EyeClosedIcon, EyeIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
 
-export default function SigninForm() {
+export default function LoginForm() {
   const { login } = useUser();
 
   const navigate = useNavigate();
@@ -94,73 +89,68 @@ export default function SigninForm() {
   }
 
   return (
-    <div className="registration-form-card">
-      <div className="form-header">
-        <p>Login</p>
-      </div>
+    <form
+      id="login-form"
+      onSubmit={handleRegister}
+    >
+      <h1>Welcome back</h1>
+      <p>Sign in to pick up where you left off.</p>
 
-      <form
-        className="form-body"
-        onSubmit={handleRegister}
+      <InputArea
+        label="Username"
+        error={usernameError}
       >
-        <InputArea
-          label="Username"
-          error={usernameError}
-        >
-          <span className="icon-holder">
-            <User2Icon />
-          </span>
-          <input
-            type="text"
-            name="username"
-            autoComplete="username"
-            value={username}
-            onChange={(val) => {
-              setUsername(val.target.value);
-              if (usernameError) setUsernameError("");
-            }}
-            readOnly={loading}
-          />
-        </InputArea>
+        <input
+          type="text"
+          name="username"
+          autoComplete="username"
+          value={username}
+          onChange={(val) => {
+            setUsername(val.target.value);
+            if (usernameError) setUsernameError("");
+          }}
+          readOnly={loading}
+        />
+      </InputArea>
 
-        <InputArea
-          label="Password"
-          error={passwordError}
-        >
-          <span className="icon-holder">
-            <KeyRoundIcon />
-          </span>
-          <input
-            type={showPassword ? "text" : "password"}
-            name="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(val) => {
-              setPassword(val.target.value);
-              if (passwordError !== null && passwordError.length > 0)
-                setPasswordError("");
-            }}
-            readOnly={loading}
-          />
-          <button
-            type="button"
-            className="in-input-btn"
-            onClick={() => {
-              setShowPassword((p) => !p);
-            }}
-          >
-            {showPassword ? <EyeIcon /> : <EyeOffIcon />}
-          </button>
-        </InputArea>
-
+      <InputArea
+        label="Password"
+        error={passwordError}
+      >
+        <input
+          type={showPassword ? "text" : "password"}
+          name="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(val) => {
+            setPassword(val.target.value);
+            if (passwordError !== null && passwordError.length > 0)
+              setPasswordError("");
+          }}
+          readOnly={loading}
+        />
         <button
-          type="submit"
-          className="register-submit-btn"
-          disabled={loading}
+          type="button"
+          className="in-input-btn"
+          onClick={() => {
+            setShowPassword((p) => !p);
+          }}
         >
-          {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
+          {showPassword ? <EyeIcon /> : <EyeClosedIcon />}
         </button>
-      </form>
-    </div>
+      </InputArea>
+
+      <button
+        type="submit"
+        className="cta cta-1 fill login-btn"
+        disabled={loading}
+      >
+        {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
+      </button>
+
+      <p>
+        New to JEE Portal? <Link to={"/signup"}>Create an account</Link>
+      </p>
+    </form>
   );
 }

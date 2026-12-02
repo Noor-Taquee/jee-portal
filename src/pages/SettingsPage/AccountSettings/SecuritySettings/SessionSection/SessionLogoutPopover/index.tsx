@@ -54,6 +54,7 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
       ref={popoverRef}
       role="alert"
       popover="auto"
+      className="popover-card"
       id="session-logout-popover"
     >
       <p className="message">{message}</p>
@@ -65,14 +66,14 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
           popoverTargetAction="hide"
           className="select-button"
         >
-          <p>Cancel</p>
+          <span>Cancel</span>
         </button>
         <button
           aria-label="Logout"
-          className="cta-1"
+          className="cta cta-1"
           onClick={revokeSession}
         >
-          {loading ? <Loader2Icon className="spin" /> : <p>Logout</p>}
+          {loading ? <Loader2Icon className="spin" /> : <span>Logout</span>}
         </button>
       </div>
     </div>

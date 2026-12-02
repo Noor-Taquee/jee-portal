@@ -79,10 +79,10 @@ export default function TopicPickerPopover({
               topics: selectedTopics,
             });
           }}
-          className="cta-1"
+          className="cta cta-1"
           popoverTarget="review-topic-picker-popover"
         >
-          <p>Save</p>
+          <span>Save</span>
         </button>
       </div>
     </div>

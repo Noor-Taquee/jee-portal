@@ -1,5 +1,5 @@
-import { useClosePopover } from "../../../../../hooks/useClosePopover";
 import type { ReviewQuestion, SetQuestion } from "../../index";
+import { useAutoClosePopover } from "../../../../../hooks/useAutoClosePopover";
 import { CheckIcon } from "lucide-react";
 
 interface Props {
@@ -11,7 +11,7 @@ export default function ReviewQuestionTypePopover({
   question,
   setQuestion,
 }: Props) {
-  useClosePopover("review-question-type-popover");
+  useAutoClosePopover("review-question-type-popover");
 
   return (
     <div
@@ -21,49 +21,51 @@ export default function ReviewQuestionTypePopover({
       className="popover-card down left-level"
       style={{ positionAnchor: "--review-question-popover-anchor" }}
     >
-      <button
-        aria-label="MCQ (Single Correct Answer)"
-        role="menuitemradio"
-        aria-checked={question.type === 1 ? "true" : "false"}
-        className="popover-entry"
-        onClick={() => {
-          setQuestion((current) =>
-            current
-              ? {
-                  ...current,
-                  type: 1,
-                  options: question.options || ["", "", "", ""],
-                  correct_answer: "A",
-                  numerical_tolerance: 0,
-                }
-              : current
-          );
-        }}
-      >
-        <p>MCQ (Single Correct Answer)</p>
-        {question.type === 1 && <CheckIcon className="check" />}
-      </button>
-      <button
-        aria-label="Numerical"
-        role="menuitemradio"
-        aria-checked={question.type === 1 ? "true" : "false"}
-        className="popover-entry"
-        onClick={() => {
-          setQuestion((current) =>
-            current
-              ? {
-                  ...current,
-                  type: 6,
-                  options: null,
-                  correct_answer: 0,
-                }
-              : current
-          );
-        }}
-      >
-        <p>Numerical</p>
-        {question.type === 6 && <CheckIcon className="check" />}
-      </button>
+      <div className="vertical-container">
+        <button
+          aria-label="MCQ (Single Correct Answer)"
+          role="menuitemradio"
+          aria-checked={question.type === 1 ? "true" : "false"}
+          className="popover-entry"
+          onClick={() => {
+            setQuestion((current) =>
+              current
+                ? {
+                    ...current,
+                    type: 1,
+                    options: question.options || ["", "", "", ""],
+                    correct_answer: "A",
+                    numerical_tolerance: 0,
+                  }
+                : current
+            );
+          }}
+        >
+          <span>MCQ (Single Correct Answer)</span>
+          {question.type === 1 && <CheckIcon className="check" />}
+        </button>
+        <button
+          aria-label="Numerical"
+          role="menuitemradio"
+          aria-checked={question.type === 1 ? "true" : "false"}
+          className="popover-entry"
+          onClick={() => {
+            setQuestion((current) =>
+              current
+                ? {
+                    ...current,
+                    type: 6,
+                    options: null,
+                    correct_answer: 0,
+                  }
+                : current
+            );
+          }}
+        >
+          <span>Numerical</span>
+          {question.type === 6 && <CheckIcon className="check" />}
+        </button>
+      </div>
     </div>
   );
 }

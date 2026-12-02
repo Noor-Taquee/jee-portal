@@ -28,7 +28,7 @@ export default function AccountButton() {
             </div>
           )}
         </div>
-        <p className="role">{user?.role}</p>
+        <span className="role">{user?.role}</span>
       </div>
       <ChevronDownIcon />
     </button>

@@ -1,14 +1,9 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useUser } from "../../../hooks/useUser";
+import "./style.css";
 
-import {
-  EyeIcon,
-  EyeOffIcon,
-  KeyRoundIcon,
-  LoaderIcon,
-  User2Icon,
-} from "lucide-react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useUser } from "../../../hooks/useUser";
+import { EyeIcon, EyeClosedIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
 
 const MIN_USERNAME_LENGTH = 2;
@@ -128,117 +123,124 @@ export default function SignupForm() {
   }
 
   return (
-    <div className="registration-form-card">
-      <div className="form-header">
-        <p>Create Account</p>
-      </div>
+    <form
+      className="form-body"
+      id="signup-form"
+      onSubmit={handleRegister}
+    >
+      <h1>Create your account</h1>
 
-      <form
-        className="form-body"
-        onSubmit={handleRegister}
-      >
-        <div className="row-input-holder">
-          <InputArea
-            label="First name"
-            error={firstNameError}
-          >
-            <input
-              type="text"
-              name="first-name"
-              autoComplete="given-name"
-              onChange={(val) => {
-                setFirstName(val.target.value);
-                if (firstNameError) setFirstNameError("");
-              }}
-              readOnly={loading}
-            />
-          </InputArea>
-          <InputArea
-            label="Last name"
-            error={null}
-          >
-            <input
-              type="text"
-              name="last-name"
-              autoComplete="family-name"
-              onChange={(val) => {
-                setLastName(val.target.value);
-              }}
-              readOnly={loading}
-            />
-          </InputArea>
-        </div>
+      <p>
+        Already have an account? <Link to={"/login"}>Log in</Link>
+      </p>
+
+      <div className="row-input-holder">
         <InputArea
-          label="Username"
-          error={usernameError}
+          label="First name"
+          error={firstNameError}
         >
-          <span className="icon-holder">
-            <User2Icon />
-          </span>
           <input
             type="text"
-            name="username"
-            autoComplete="off"
-            value={username}
+            name="first-name"
+            autoComplete="given-name"
+            placeholder="John"
             onChange={(val) => {
-              const value = val.target.value.trim();
-
-              if (value.length > MAX_USERNAME_LENGTH) {
-                setUsername(value.slice(0, MAX_USERNAME_LENGTH));
-              } else {
-                setUsername(value);
-              }
-              if (usernameError) setUsernameError("");
+              setFirstName(val.target.value);
+              if (firstNameError) setFirstNameError("");
             }}
             readOnly={loading}
           />
-          <span className="icon-holder">
-            <span id="username-length">
-              {username.length}/{MAX_USERNAME_LENGTH}
-            </span>
-          </span>
         </InputArea>
-
         <InputArea
-          label="Create Password"
-          error={passwordError}
+          label="Last name"
+          error={null}
         >
-          <span className="icon-holder">
-            <KeyRoundIcon />
-          </span>
           <input
-            type={showPassword ? "text" : "password"}
-            value={password}
-            autoComplete="new-password"
+            type="text"
+            name="last-name"
+            autoComplete="family-name"
+            placeholder="Doe"
             onChange={(val) => {
-              setPassword(val.target.value);
-              if (passwordError) setPasswordError("");
+              setLastName(val.target.value);
             }}
             readOnly={loading}
           />
-          <button
-            type="button"
-            className="in-input-btn"
-            onClick={() => {
-              setShowPassword((p) => !p);
-            }}
-          >
-            {showPassword ? <EyeIcon /> : <EyeOffIcon />}
-          </button>
         </InputArea>
+      </div>
 
+      <InputArea
+        label="Username"
+        error={usernameError}
+      >
+        <input
+          type="text"
+          name="username"
+          autoComplete="off"
+          placeholder="john_doe"
+          value={username}
+          onChange={(val) => {
+            const value = val.target.value.trim();
+
+            if (value.length > MAX_USERNAME_LENGTH) {
+              setUsername(value.slice(0, MAX_USERNAME_LENGTH));
+            } else {
+              setUsername(value);
+            }
+            if (usernameError) setUsernameError("");
+          }}
+          readOnly={loading}
+        />
+        <span className="icon-holder">
+          <span id="username-length">
+            {username.length}/{MAX_USERNAME_LENGTH}
+          </span>
+        </span>
+      </InputArea>
+
+      <InputArea
+        label="Create Password"
+        error={passwordError}
+      >
+        <input
+          name="password"
+          type={showPassword ? "text" : "password"}
+          value={password}
+          autoComplete="new-password"
+          placeholder="At least 8 characters"
+          onChange={(val) => {
+            setPassword(val.target.value);
+            if (passwordError) setPasswordError("");
+          }}
+          readOnly={loading}
+        />
         <button
-          type="submit"
-          className="register-submit-btn"
-          disabled={loading}
+          type="button"
+          className="in-input-btn"
+          onClick={() => {
+            setShowPassword((p) => !p);
+          }}
         >
-          {loading ? (
-            <LoaderIcon className="spin" />
-          ) : (
-            <span>Complete Registration</span>
-          )}
+          {showPassword ? <EyeIcon /> : <EyeClosedIcon />}
         </button>
-      </form>
-    </div>
+      </InputArea>
+
+      <button
+        type="submit"
+        className="cta cta-1 fill signup-btn"
+        disabled={loading}
+      >
+        {loading ? (
+          <LoaderIcon className="spin" />
+        ) : (
+          <span>Create account</span>
+        )}
+      </button>
+
+      <small>
+        By continuing, you agree to our {""}
+        <a href="/legal/terms-of-service">Terms of Service</a> and {""}
+        <a href="/legal/privacy-policy">Privacy Policy</a>.
+      </small>
+    </form>
   );
 }

@@ -30,7 +30,7 @@ export default function MCQAnswerSection({ question, setQuestion }: Props) {
             }}
             key={`option-${answer}`}
           >
-            <p>{answer}</p>
+            <span>{answer}</span>
           </button>
         ))}
       </div>

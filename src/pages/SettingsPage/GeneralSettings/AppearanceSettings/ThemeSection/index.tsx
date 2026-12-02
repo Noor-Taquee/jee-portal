@@ -19,7 +19,7 @@ export default function ThemeSection() {
           popoverTarget="settings-theme-popover"
           style={{ anchorName: "--settings-theme-popover-anchor" }}
         >
-          <p>{settings.theme}</p>
+          <span>{settings.theme}</span>
           <ChevronsUpDownIcon />
         </button>
         <SettingsThemePopover />

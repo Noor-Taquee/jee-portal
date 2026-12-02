@@ -8,8 +8,8 @@
   flex-direction: column;
   gap: 4px;
 
-  > .label {
-    margin: 4px;
+  > label {
+    margin: 4px 0px 0px;
     font: var(--text-1);
   }
 

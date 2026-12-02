@@ -121,11 +121,11 @@ export default function FeaturePage() {
             </div>
 
             <Link
-              to="/registration/signup"
-              className="cta-1"
+              to="/signup"
+              className="cta cta-1"
               id="register-button"
             >
-              <p>Start practicing</p>
+              <span>Start practicing</span>
               <ArrowUpRight />
             </Link>
 

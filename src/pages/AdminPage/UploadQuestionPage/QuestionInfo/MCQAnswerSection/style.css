@@ -19,7 +19,7 @@
 
     background-color: var(--bg-p-1);
 
-    p {
+    span {
       font: var(--text-1);
     }
 

@@ -1,4 +1,9 @@
 .select-button {
+  touch-action: manipulation;
+
+  user-select: none;
+  -webkit-user-select: none;
+
   padding: 6px 8px;
 
   border: none;
@@ -15,7 +20,7 @@
     background-color: var(--bg-s-3);
   }
 
-  p {
+  span {
     font: var(--text-2);
     color: var(--color-1);
     text-transform: capitalize;

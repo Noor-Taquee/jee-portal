@@ -29,7 +29,7 @@ export default function EditableText({ text, onSave }: Props) {
       )}
       <div className="button-container">
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={() => {
             if (editMode) {
               onSave(newText);
@@ -38,7 +38,7 @@ export default function EditableText({ text, onSave }: Props) {
           }}
         >
           {editMode ? <SaveIcon /> : <PenLineIcon />}
-          {editMode ? <p>Save</p> : <p>Edit</p>}
+          {editMode ? <span>Save</span> : <span>Edit</span>}
         </button>
       </div>
     </div>

@@ -18,10 +18,10 @@ export default function SuccessDialog({ discard }: Props) {
 
       <div className="button-container">
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={discard}
         >
-          <p>Close</p>
+          <span>Close</span>
         </button>
       </div>
     </div>

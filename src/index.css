@@ -1,10 +1,10 @@
 @import "./styles/animations.css";
 
-@import "./styles/popover.css";
+@import "./styles/popover/popover.css";
 
 @import "./styles/table.css";
 
-@import "./styles/button.css";
+@import "./styles/button/cta.css";
 @import "./styles/button/toggle-button.css";
 @import "./styles/button/select-button.css";
 
@@ -65,11 +65,6 @@ button {
   border-radius: 4px;
   background-color: transparent;
 
-  &:focus-visible {
-    outline: 2px solid var(--accent-1);
-    outline-offset: 2px;
-  }
-
   &:disabled {
     cursor: not-allowed;
     touch-action: none;
@@ -83,17 +78,13 @@ a {
   border: none;
   border-radius: 4px;
   text-decoration: none;
-
-  &:focus-visible {
-    outline: 2px solid var(--accent-1);
-    outline-offset: 2px;
-  }
 }
 
-.disabled {
-  cursor: ns-resize !important;
-  touch-action: none !important;
-  pointer-events: none !important;
-
-  opacity: 0.7 !important;
+a,
+button {
+  &:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--color-1);
+    outline-offset: 1px;
+  }
 }
