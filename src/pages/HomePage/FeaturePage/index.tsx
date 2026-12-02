@@ -68,7 +68,7 @@ export default function FeaturePage() {
       <Link
         to="/practice"
         className="cta cta-1"
-        id="register-button"
+        id="start-practice-button"
       >
         <span>Start practicing</span>
         <ArrowRightIcon />
