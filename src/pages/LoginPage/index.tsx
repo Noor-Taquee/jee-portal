@@ -1,7 +1,7 @@
 import "./style.css";
 
 import AppLogo from "../../components/AppLogo";
-import SigninForm from "./SigninForm";
+import LoginForm from "./SigninForm";
 
 const LoginPage = () => {
   return (
@@ -13,7 +13,7 @@ const LoginPage = () => {
         <AppLogo />
         <h1>JEE Portal</h1>
       </header>
-      <SigninForm />
+      <LoginForm />
     </div>
   );
 };

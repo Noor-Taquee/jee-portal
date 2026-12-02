@@ -6,7 +6,7 @@ import { useUser } from "../../../hooks/useUser";
 import { EyeIcon, EyeOffIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
 
-export default function SigninForm() {
+export default function LoginForm() {
   const { login } = useUser();
 
   const navigate = useNavigate();
