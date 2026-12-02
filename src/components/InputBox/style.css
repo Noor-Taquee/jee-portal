@@ -23,6 +23,11 @@
     display: grid;
     place-items: center;
 
+    span {
+      font: var(--text-2);
+      color: var(--color-2);
+    }
+
     .lucide {
       --size: 22px;
     }
