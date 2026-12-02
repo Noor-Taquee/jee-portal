@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useUser } from "../../../hooks/useUser";
 import { EyeIcon, EyeOffIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
@@ -142,11 +142,13 @@ export default function SigninForm() {
 
       <button
         type="submit"
-        className="register-submit-btn"
+        className="cta cta-1 fill"
         disabled={loading}
       >
         {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
       </button>
+
+      <p>New to JEE Portal? <Link to={"/signup"}>Create an account</Link></p>
     </form>
   );
 }
