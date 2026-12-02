@@ -83,7 +83,7 @@ export default function FeaturePage() {
             </header>
 
             <Link
-              to="/registration/signup"
+              to="/signup"
               className="cta cta-1"
               id="register-button"
             >
