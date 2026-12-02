@@ -31,6 +31,22 @@ h1#feat-main-heading {
 }
 
 
+small#feat-explore {
+  margin: 44px 0 26px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font: var(--text-2);
+  color: var(--color-3);
+
+  .lucide {
+    --size: 14px;
+    stroke: var(--color-3);
+  }
+}
+
 .feature-brand {
   display: inline-flex;
   align-items: center;
