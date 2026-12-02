@@ -64,26 +64,6 @@ small#feat-explore {
   }
 }
 
-.exam-label,
-.countdown-heading {
-  font: var(--text-2);
-  font-weight: 600;
-}
-
-.exam-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--color-2);
-}
-
-.exam-label i {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent-1);
-}
-
 .feature-points {
   margin: 38px 0px;
 
@@ -141,6 +121,26 @@ small#feat-explore {
   content: "";
   background: linear-gradient(110deg, var(--bg-s-1) 28%, transparent 100%);
   pointer-events: none;
+}
+
+.exam-label,
+.countdown-heading {
+  font: var(--text-2);
+  font-weight: 600;
+}
+
+.exam-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-2);
+}
+
+.exam-label i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-1);
 }
 
 .countdown-heading,
