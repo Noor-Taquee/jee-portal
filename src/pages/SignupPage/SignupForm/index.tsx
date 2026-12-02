@@ -131,7 +131,7 @@ export default function SignupForm() {
       <h1>Create your account</h1>
 
       <p>
-        Already have an account? <Link to={"/signin"}>Log in</Link>
+        Already have an account? <Link to={"/login"}>Log in</Link>
       </p>
 
       <div className="row-input-holder">
