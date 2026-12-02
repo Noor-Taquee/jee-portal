@@ -1,6 +1,6 @@
 #login-form {
   height: 100%;
-  width: fit-content;
+  width: 400px;
   max-width: min(400px, 90dvw);
 
   margin: 0px auto;
