@@ -5,10 +5,14 @@ import { Helmet } from "react-helmet-async";
 import { ArrowUpRight, BookOpen, CheckCircle2, Timer } from "lucide-react";
 import ExamCountdown from "../../../components/ExamCountdown";
 import Footer from "./Footer";
+import Header from "./Header";
 
 export default function FeaturePage() {
   return (
-    <div id="feature-page">
+    <div
+      id="feature-page"
+      className="app-panel"
+    >
       <Helmet>
         <link
           rel="canonical"
@@ -49,24 +53,7 @@ export default function FeaturePage() {
         />
       </Helmet>
 
-      <header
-        className="feature-nav"
-        aria-label="Main"
-      >
-        <Link
-          className="feature-brand"
-          to="/"
-        >
-          <span
-            className="app-mark brand-mark"
-            aria-hidden="true"
-          />
-          <span>JEE Portal</span>
-        </Link>
-        <span className="exam-label">
-          MAIN <i /> ADVANCED
-        </span>
-      </header>
+      <Header />
 
       <div className="feature-main">
         <section className="feature-hero">
