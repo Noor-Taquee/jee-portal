@@ -1,0 +1,75 @@
+@keyframes shrink-nav {
+  to {
+    padding: 8px;
+
+    border-radius: 30px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+}
+
+.feature-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  height: 60px;
+  width: 100%;
+
+  margin: 0px auto;
+  padding: 16px;
+
+  border: var(--border-1);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  animation: shrink-nav ease-out;
+  animation-duration: auto;
+  animation-timeline: scroll(--feature-scroll);
+  animation-range: 0px 150px;
+
+  div.button-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.registration-button {
+  --height: 34px;
+
+  flex-shrink: 0;
+  width: fit-content;
+  height: var(--height);
+
+  padding: 0px 18px;
+
+  border: none;
+  border-radius: calc(var(--height) / 2);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    font: var(--text-2);
+  }
+}
+
+.registration-button.login {
+  &:hover {
+    background-color: var(--bg-s-2);
+  }
+}
+
+.registration-button.signup {
+  background-color: var(--accent-1);
+
+  span {
+    color: var(--bg-p-1);
+  }
+}
