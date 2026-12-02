@@ -76,23 +76,21 @@ export default function FeaturePage() {
 
       <small id="feat-explore">explore the interface <ArrowDownIcon /> </small>
 
-      <div className="feature-main">
-        <div
-          className="feature-points"
-          aria-label="Practice features"
-        >
-          <div>
-            <BookOpenIcon />
-            <span>Exam-style practice</span>
-          </div>
-          <div>
-            <CheckCircle2 />
-            <span>Review as you go</span>
-          </div>
-          <div>
-            <Timer />
-            <span>Find your pace</span>
-          </div>
+      <div
+        className="feature-points"
+        aria-label="Practice features"
+      >
+        <div>
+          <BookOpenIcon />
+          <span>Exam-style practice</span>
+        </div>
+        <div>
+          <CheckCircle2 />
+          <span>Review as you go</span>
+        </div>
+        <div>
+          <Timer />
+          <span>Find your pace</span>
         </div>
       </div>
 
