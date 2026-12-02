@@ -202,6 +202,7 @@ export default function SignupForm() {
         error={passwordError}
       >
         <input
+          name="password"
           type={showPassword ? "text" : "password"}
           value={password}
           autoComplete="new-password"
