@@ -55,6 +55,25 @@ export default function FeaturePage() {
 
       <Header />
 
+      <h1>
+        JEE Main &amp; Advanced
+        <br />
+        <em>exam practice.</em>
+      </h1>
+
+      <p className="feature-description">
+        A focused space to practice for JEE Main and Advanced.
+      </p>
+
+      <Link
+        to="/practice"
+        className="cta cta-1"
+        id="register-button"
+      >
+        <span>Start practicing</span>
+        <ArrowRightIcon />
+      </Link>
+
       <div className="feature-main">
         <section className="feature-hero">
           <div className="feature-copy">
