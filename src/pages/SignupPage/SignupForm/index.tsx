@@ -3,7 +3,7 @@ import "./style.css";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useUser } from "../../../hooks/useUser";
-import { EyeIcon, EyeOffIcon, LoaderIcon } from "lucide-react";
+import { EyeIcon, EyeClosedIcon, LoaderIcon } from "lucide-react";
 import InputArea from "../../../components/InputArea";
 
 const MIN_USERNAME_LENGTH = 2;
@@ -220,7 +220,7 @@ export default function SignupForm() {
             setShowPassword((p) => !p);
           }}
         >
-          {showPassword ? <EyeIcon /> : <EyeOffIcon />}
+          {showPassword ? <EyeIcon /> : <EyeClosedIcon />}
         </button>
       </InputArea>
 
