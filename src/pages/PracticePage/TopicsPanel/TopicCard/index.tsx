@@ -11,7 +11,7 @@ export default function TopicCard({ topic }: Props) {
   return (
     <li className="topic-card">
       <Link to={`/topic/${String(topic.id)}-${topic.slug}`}>
-        <p>{topic.name}</p>
+        <span>{topic.name}</span>
       </Link>
     </li>
   );
