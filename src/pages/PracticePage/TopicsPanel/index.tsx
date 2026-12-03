@@ -8,11 +8,10 @@ import {
 } from "../../../hooks/useTopicsMap";
 
 import { Helmet } from "react-helmet-async";
-import { ChevronsUpDownIcon } from "lucide-react";
 import ConditionalComponent from "../../../components/ConditionalComponent";
 import PageLoader from "../../../components/PageLoader";
 import TopicCard from "./TopicCard";
-import SubjectPickerPopover from "./SubectPickerPopover";
+import SubjectPicker from "./SubectPicker";
 
 const TopicsPanel = () => {
   const [filter, setFilter] = useState<
@@ -30,7 +29,7 @@ const TopicsPanel = () => {
       className="practice-panel"
     >
       <Helmet>
-        <title>Practice | JEE Portal</title>
+        <title>Practice by topic | JEE Portal</title>
         <meta
           name="description"
           content="Browse question from different topics."
@@ -38,21 +37,17 @@ const TopicsPanel = () => {
       </Helmet>
 
       <header className="panel-header">
-        <h1>Topics</h1>
-        <button
-          className="select-button"
-          popoverTarget="byTopic-subject-picker-popover"
-          style={{ anchorName: "--byTopic-subject-picker-popover-anchor" }}
-        >
-          <span>{filter}</span>
-          <ChevronsUpDownIcon />
-        </button>
+        <div>
+          <h1>Practice by topic</h1>
+          <small>Pick a topic and start a focused practice session.</small>
+        </div>
 
-        <SubjectPickerPopover
-          filter={filter}
-          setFilter={setFilter}
-        />
       </header>
+
+      <SubjectPicker
+        filter={filter}
+        setFilter={setFilter}
+      />
 
       <ConditionalComponent
         show={Boolean(topics)}
