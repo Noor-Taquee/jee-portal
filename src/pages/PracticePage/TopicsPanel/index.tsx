@@ -1,6 +1,5 @@
 import "./style.css";
 
-import { useState } from "react";
 import {
   useTopicsMap,
   type TopicSubject,
@@ -22,20 +21,15 @@ function checkFilter(rf: string): rf is SubjectFilters {
 
 const TopicsPanel = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { topics } = useTopicsMap(true);
 
   const f = searchParams.get("filter") ?? "Physics";
-
-  const [filter, setFilter] = useState<SubjectFilters>(
-    checkFilter(f) ? f : "Physics"
-  );
-
-  const { topics } = useTopicsMap(true);
+  const filter = checkFilter(f) ? f : "Physics";
 
   function selectFilter(newFilter: SubjectFilters) {
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set("filter", newFilter);
     setSearchParams(nextParams);
-    setFilter(newFilter);
   }
 
   const filteredTopics = topics?.filter((subject) => {
