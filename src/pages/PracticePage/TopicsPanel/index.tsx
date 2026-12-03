@@ -41,7 +41,6 @@ const TopicsPanel = () => {
           <h1>Practice by topic</h1>
           <small>Pick a topic and start a focused practice session.</small>
         </div>
-
       </header>
 
       <SubjectPicker
