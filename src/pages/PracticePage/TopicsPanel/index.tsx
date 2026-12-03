@@ -63,7 +63,7 @@ const TopicsPanel = () => {
   );
 };
 
-function SubjectSection({ subject }: { subject: TopicSubject }) {
+const SubjectSection = ({ subject }: { subject: TopicSubject }) => {
   return (
     <section className="subject-section">
       <strong>{subject.name}</strong>
@@ -79,7 +79,7 @@ function SubjectSection({ subject }: { subject: TopicSubject }) {
   );
 }
 
-function UnitSection({ unit }: { unit: TopicUnit }) {
+const UnitSection = ({ unit }: { unit: TopicUnit }) => {
   return (
     <div className="unit-section">
       <strong>{unit.name}</strong>
