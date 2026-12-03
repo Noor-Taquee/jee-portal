@@ -11,8 +11,8 @@ import { Helmet } from "react-helmet-async";
 import { ChevronsUpDownIcon } from "lucide-react";
 import ConditionalComponent from "../../../components/ConditionalComponent";
 import PageLoader from "../../../components/PageLoader";
-import TopicCard from "../ByTopic/TopicCard";
-import SubjectPickerPopover from "../ByTopic/SubectPickerPopover";
+import TopicCard from "./TopicCard";
+import SubjectPickerPopover from "./SubectPickerPopover";
 
 const TopicsPanel = () => {
   const [filter, setFilter] = useState<
