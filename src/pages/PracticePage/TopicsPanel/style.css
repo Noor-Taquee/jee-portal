@@ -1,12 +1,6 @@
 #topics-panel {
   display: flex;
   flex-direction: column;
-
-  header {
-    h2 {
-      font: var(--text-1);
-    }
-  }
 }
 
 .subject-section {
