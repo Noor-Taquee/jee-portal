@@ -11,7 +11,7 @@ import { Helmet } from "react-helmet-async";
 import ConditionalComponent from "../../../components/ConditionalComponent";
 import PageLoader from "../../../components/PageLoader";
 import TopicCard from "./TopicCard";
-import SubjectPicker from "./SubectPicker";
+import SubjectPicker from "./SubjectPicker";
 
 const TopicsPanel = () => {
   const [filter, setFilter] = useState<
