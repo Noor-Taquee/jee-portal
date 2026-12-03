@@ -14,12 +14,12 @@ const PracticePage = () => {
         >
           <span className="switch-pill"></span>
           <Link
-            className={`switch-option `}
+            className={`switch-option ${"active"}`}
             to={"/practice/topics"}>
             <span>Topics</span>
           </Link>
           <Link
-            className={`switch-option ${"active"}`}
+            className={`switch-option`}
             to={"/practice/exams"}>
             <span>Exams</span>
           </Link>
