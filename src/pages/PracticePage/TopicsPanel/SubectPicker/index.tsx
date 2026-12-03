@@ -1,7 +1,7 @@
 import "./style.css";
 
 interface Props {
-  filter: "all" | "Physics" | "Chemistry" | "Mathematics";
+  filter: "Physics" | "Chemistry" | "Mathematics";
   setFilter: React.Dispatch<React.SetStateAction<Props["filter"]>>;
 }
 
