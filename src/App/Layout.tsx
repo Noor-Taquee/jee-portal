@@ -89,7 +89,7 @@ export default function Layout() {
             />
             <Route
               path="topics"
-              element={<ByTopic />}
+              element={<TopicsPanel />}
             />
             <Route
               path="topics/:topic"
@@ -97,13 +97,14 @@ export default function Layout() {
             />
             <Route
               path="exams"
-              element={<div></div>}
-            />
-            <Route
-              path="exams/:examId"
-              element={<div></div>}
+              element={<ExamsPanel />}
             />
           </Route>
+
+          <Route
+            path="exams/:examId"
+            element={<div></div>}
+          />
 
           <Route
             path="/question/:questionId"
