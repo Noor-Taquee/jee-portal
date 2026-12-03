@@ -25,7 +25,6 @@ const TopicHeader = ({ topic }: Props) => {
       </div>
     </header>
   );
-}
-
+};
 
 export default TopicHeader;

@@ -66,7 +66,7 @@ const TopicPage = () => {
       )}
     </div>
   );
-}
+};
 
 function ErrorPage({ retry }: { retry: () => any }) {
   return (

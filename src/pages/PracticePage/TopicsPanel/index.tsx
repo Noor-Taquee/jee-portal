@@ -67,7 +67,7 @@ const TopicsPanel = () => {
       </ConditionalComponent>
     </div>
   );
-}
+};
 
 function SubjectSection({ subject }: { subject: TopicSubject }) {
   return (
