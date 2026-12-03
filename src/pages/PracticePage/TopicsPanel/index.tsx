@@ -66,7 +66,6 @@ const TopicsPanel = () => {
 const SubjectSection = ({ subject }: { subject: TopicSubject }) => {
   return (
     <section className="subject-section">
-      <strong>{subject.name}</strong>
       <div className="scroll">
         {subject.units.map((unit) => (
           <UnitSection
@@ -80,10 +79,13 @@ const SubjectSection = ({ subject }: { subject: TopicSubject }) => {
 }
 
 const UnitSection = ({ unit }: { unit: TopicUnit }) => {
+  const topicsCount = unit.topics.length;
+
   return (
     <div className="unit-section">
       <header>
         <h3>{unit.name}</h3>
+        <small>{`${topicsCount} ${topicsCount === 1 ? "topic" : "topics"}`}</small>
       </header>
       <ul>
         {unit.topics.map((topic) => (
