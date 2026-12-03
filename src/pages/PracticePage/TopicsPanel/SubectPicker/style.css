@@ -4,4 +4,34 @@ nav#subject-picker {
   display: flex;
   align-items: center;
   gap: 6px;
+
+  > button {
+    --height: 32px;
+
+    cursor: pointer;
+    touch-action: manipulation;
+    height: var(--height);
+
+    padding: 0px 12px;
+
+    border: var(--border-1);
+    border-radius: calc(var(--height) / 2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      font: var(--text-2);
+    }
+
+    &.active {
+      border-color: var(--accent-1);
+      background-color: var(--accent-bg);
+
+      span {
+        color: var(--accent-1);
+      }
+    }
+  }
 }
