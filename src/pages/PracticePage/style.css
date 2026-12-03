@@ -22,7 +22,7 @@
   margin: 0px auto;
   padding: 4px;
 
-  border: var(--border-1);
+  border: 0.5px solid var(--bg-s-2);
   border-radius: calc(var(--height) / 2);
 
   display: flex;
