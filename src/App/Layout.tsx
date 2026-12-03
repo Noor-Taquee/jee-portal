@@ -12,10 +12,11 @@ const LoginPage = lazy(() => import("../pages/LoginPage"));
 const HomePage = lazy(() => import("../pages/HomePage"));
 
 const PracticePage = lazy(() => import("../pages/PracticePage"));
-const ByTopic = lazy(() => import("../pages/PracticePage/ByTopic"));
+const TopicsPanel = lazy(() => import("../pages/PracticePage/TopicsPanel"));
 const TopicQuestions = lazy(
   () => import("../pages/PracticePage/TopicQuestions")
 );
+const ExamsPanel = lazy(() => import("../pages/PracticePage/ExamsPanel"));
 
 const QuestionPage = lazy(() => import("../pages/QuestionPage"));
 
