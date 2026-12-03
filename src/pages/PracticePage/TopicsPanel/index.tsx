@@ -7,16 +7,36 @@ import {
   type TopicUnit,
 } from "../../../hooks/useTopicsMap";
 import { Helmet } from "react-helmet-async";
+import { useSearchParams } from "react-router-dom";
 import ConditionalComponent from "../../../components/ConditionalComponent";
 import PageLoader from "../../../components/PageLoader";
 import TopicCard from "./TopicCard";
 import SubjectPicker from "./SubjectPicker";
 
+export type SubjectFilters = "Physics" | "Chemistry" | "Mathematics";
+const subjectFilters = ["Physics", "Chemistry", "Mathematics"] as const;
+
+function checkFilter(rf: string): rf is SubjectFilters {
+  return subjectFilters.includes(rf as SubjectFilters);
+}
+
 const TopicsPanel = () => {
-  const [filter, setFilter] = useState<"Physics" | "Chemistry" | "Mathematics">(
-    "Physics"
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const f = searchParams.get("filter") ?? "Physics";
+
+  const [filter, setFilter] = useState<SubjectFilters>(
+    checkFilter(f) ? f : "Physics"
   );
+
   const { topics } = useTopicsMap(true);
+
+  function selectFilter(newFilter: SubjectFilters) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("filter", newFilter);
+    setSearchParams(nextParams);
+    setFilter(newFilter);
+  }
 
   const filteredTopics = topics?.filter((subject) => {
     return subject.name === filter;
@@ -44,7 +64,7 @@ const TopicsPanel = () => {
 
       <SubjectPicker
         filter={filter}
-        setFilter={setFilter}
+        setFilter={selectFilter}
       />
 
       <ConditionalComponent
