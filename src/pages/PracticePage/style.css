@@ -1,0 +1,73 @@
+#practice-page {
+  padding: 0px;
+
+  header {
+    padding: 4px 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+#practice-switcher {
+  --height: 40px;
+
+  position: relative;
+
+  width: fit-content;
+  height: var(--height);
+
+  margin: 0px auto;
+  padding: 4px;
+
+  border: var(--border-1);
+  border-radius: calc(var(--height) / 2);
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  background-color: var(--bg-h-1);
+
+  > .switch-pill {
+    position-anchor: --switch-pill-anchor;
+
+    position: absolute;
+    z-index: 1;
+    top: anchor(top);
+    left: anchor(left);
+
+    width: anchor-size(width);
+    height: anchor-size(height);
+
+    border: none;
+    border-radius: 16px;
+
+    background-color: var(--color-2);
+    opacity: 0.1;
+
+    transition:
+      top 200ms ease-out,
+      left 200ms ease-out,
+      width 200ms ease-out;
+  }
+
+  > .switch-option {
+    height: 32px;
+
+    padding: 0px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      font: var(--text-1);
+    }
+
+    &.active {
+      anchor-name: --switch-pill-anchor;
+    }
+  }
+}
