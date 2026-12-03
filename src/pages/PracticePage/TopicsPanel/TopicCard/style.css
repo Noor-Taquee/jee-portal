@@ -14,10 +14,17 @@
     height: 100%;
     width: 100%;
 
-    padding: 0px 24px 0px 12px;
+    padding: 0px 8px 0px 12px;
 
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    .lucide {
+      --size: 18px;
+      stroke: var(--color-2);
+    }
   }
 
   &:last-child {
