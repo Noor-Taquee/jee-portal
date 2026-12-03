@@ -1,20 +1,32 @@
 .topic-card {
-  padding: 0px;
+  height: 40px;
+  width: 100%;
 
-  &::marker {
-    color: var(--color-1);
-    margin-right: -6px;
+  border-radius: 5px;
+
+  display: flex;
+
+  background-color: var(--bg-s-2);
+
+  transition: border-radius 150ms ease-out;
+
+  > a {
+    height: 100%;
+    width: 100%;
+
+    padding: 0px 24px 0px 12px;
+
+    display: flex;
+    align-items: center;
   }
 
-  a {
-    height: fit-content;
+  &:last-child {
+    border-radius: 5px 5px 20px 20px;
   }
 
-  &:hover,
-  a:focus {
-    p,
-    &::marker {
-      color: var(--accent-1);
-    }
+  &:is(:hover, :focus-within) {
+    border-radius: 20px;
+
+    background-color: var(--bg-s-3);
   }
 }
