@@ -14,7 +14,7 @@ import PageLoader from "../../../components/PageLoader";
 import TopicCard from "./TopicCard";
 import SubjectPickerPopover from "./SubectPickerPopover";
 
-export default function ByTopic() {
+const TopicsPanel = () => {
   const [filter, setFilter] = useState<
     "all" | "Physics" | "Chemistry" | "Mathematics"
   >("all");
@@ -26,8 +26,8 @@ export default function ByTopic() {
 
   return (
     <div
-      id="topics-section"
-      className="app-panel"
+      id="topics-panel"
+      className="practice-panel"
     >
       <Helmet>
         <title>Practice | JEE Portal</title>
@@ -67,7 +67,7 @@ export default function ByTopic() {
       </ConditionalComponent>
     </div>
   );
-}
+};
 
 function SubjectSection({ subject }: { subject: TopicSubject }) {
   return (
@@ -100,3 +100,5 @@ function UnitSection({ unit }: { unit: TopicUnit }) {
     </div>
   );
 }
+
+export default TopicsPanel;
