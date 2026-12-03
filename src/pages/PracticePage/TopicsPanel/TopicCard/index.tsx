@@ -10,7 +10,7 @@ interface Props {
 export default function TopicCard({ topic }: Props) {
   return (
     <li className="topic-card">
-      <Link to={`${String(topic.id)}-${topic.slug}`}>
+      <Link to={`/topic/${String(topic.id)}-${topic.slug}`}>
         <p>{topic.name}</p>
       </Link>
     </li>
