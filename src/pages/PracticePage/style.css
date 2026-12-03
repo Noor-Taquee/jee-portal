@@ -2,15 +2,12 @@
   padding: 0px;
 
   > header {
-    padding: 4px 0;
+    padding: 14px 0;
     width: 100%;
+
     display: flex;
     align-items: center;
     justify-content: center;
-
-    h2 {
-      font: var(--text-1);
-    }
   }
 }
 
@@ -88,5 +85,9 @@
 
     display: flex;
     justify-content: space-between;
+
+    h2 {
+      font: var(--text-1);
+    }
   }
 }
