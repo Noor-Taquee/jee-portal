@@ -23,6 +23,7 @@ nav#subject-picker {
 
     span {
       font: var(--text-2);
+      color: var(--color-2);
     }
 
     &.active {
