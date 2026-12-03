@@ -15,12 +15,12 @@ import SubjectPicker from "./SubectPicker";
 
 const TopicsPanel = () => {
   const [filter, setFilter] = useState<
-    "all" | "Physics" | "Chemistry" | "Mathematics"
-  >("all");
+    "Physics" | "Chemistry" | "Mathematics"
+  >("Physics");
   const { topics } = useTopicsMap(true);
 
   const filteredTopics = topics?.filter((subject) => {
-    return filter === "all" || subject.name === filter;
+    return subject.name === filter;
   });
 
   return (
