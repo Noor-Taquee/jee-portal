@@ -6,7 +6,6 @@ import {
   type TopicSubject,
   type TopicUnit,
 } from "../../../hooks/useTopicsMap";
-
 import { Helmet } from "react-helmet-async";
 import ConditionalComponent from "../../../components/ConditionalComponent";
 import PageLoader from "../../../components/PageLoader";
