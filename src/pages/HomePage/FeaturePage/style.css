@@ -93,7 +93,7 @@ small#feat-explore {
   font: var(--text-2);
 
   .lucide {
-    --size: 16px;
+    --size: 18px;
     stroke: var(--color-1);
   }
 
