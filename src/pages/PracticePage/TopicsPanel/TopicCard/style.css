@@ -21,9 +21,14 @@
     justify-content: space-between;
     gap: 20px;
 
+    span {
+      color: var(--color-2);
+    }
+
     .lucide {
       --size: 18px;
-      stroke: var(--color-2);
+      stroke: var(--color-3);
+      opacity: 0.7;
     }
   }
 
