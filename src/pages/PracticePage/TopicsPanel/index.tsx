@@ -13,9 +13,9 @@ import TopicCard from "./TopicCard";
 import SubjectPicker from "./SubjectPicker";
 
 const TopicsPanel = () => {
-  const [filter, setFilter] = useState<
-    "Physics" | "Chemistry" | "Mathematics"
-  >("Physics");
+  const [filter, setFilter] = useState<"Physics" | "Chemistry" | "Mathematics">(
+    "Physics"
+  );
   const { topics } = useTopicsMap(true);
 
   const filteredTopics = topics?.filter((subject) => {
@@ -75,7 +75,7 @@ const SubjectSection = ({ subject }: { subject: TopicSubject }) => {
       </div>
     </section>
   );
-}
+};
 
 const UnitSection = ({ unit }: { unit: TopicUnit }) => {
   const topicsCount = unit.topics.length;
@@ -96,6 +96,6 @@ const UnitSection = ({ unit }: { unit: TopicUnit }) => {
       </ul>
     </div>
   );
-}
+};
 
 export default TopicsPanel;
