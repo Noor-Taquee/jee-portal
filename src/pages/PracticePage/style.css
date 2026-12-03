@@ -1,7 +1,7 @@
 #practice-page {
   padding: 0px;
 
-  header {
+  > header {
     padding: 4px 0;
     width: 100%;
     display: flex;
