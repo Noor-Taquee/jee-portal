@@ -1,6 +1,8 @@
 nav#subject-picker {
   width: 100%;
 
+  margin: 0px 0px 12px;
+
   display: flex;
   align-items: center;
   gap: 6px;
