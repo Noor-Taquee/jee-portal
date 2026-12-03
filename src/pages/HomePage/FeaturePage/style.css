@@ -33,6 +33,7 @@ h1#feat-main-heading {
 p.feature-description {
   margin: 26px 0;
   font: var(--text-1);
+  text-align: center;
   color: var(--color-2);
 }
 
