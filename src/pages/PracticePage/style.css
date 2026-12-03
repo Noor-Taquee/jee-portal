@@ -86,8 +86,14 @@
     display: flex;
     justify-content: space-between;
 
-    h2 {
-      font: var(--text-1);
+    h1 {
+      margin: 4px 0px;
+      font: var(--header-1);
+      font-weight: 600;
+    }
+
+    small {
+      color: var(--color-3);
     }
   }
 }
