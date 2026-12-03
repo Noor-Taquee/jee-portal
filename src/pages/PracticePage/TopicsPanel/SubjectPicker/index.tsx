@@ -1,8 +1,10 @@
 import "./style.css";
 
+import type { SubjectFilters } from "..";
+
 interface Props {
-  filter: "Physics" | "Chemistry" | "Mathematics";
-  setFilter: React.Dispatch<React.SetStateAction<Props["filter"]>>;
+  filter: SubjectFilters;
+  setFilter: (filter: SubjectFilters) => void;
 }
 
 const SubjectPicker = ({ filter, setFilter }: Props) => {
@@ -11,18 +13,6 @@ const SubjectPicker = ({ filter, setFilter }: Props) => {
       id="subject-picker"
       role="menu"
     >
-      <button
-        name="Mathematics-topics"
-        aria-label="Mathematics"
-        role="menuitemcheckbox"
-        aria-checked={filter === "Mathematics" ? "true" : "false"}
-        className={`${filter === "Mathematics" && "active"}`}
-        onClick={() => {
-          setFilter("Mathematics");
-        }}
-      >
-        <span>Mathematics</span>
-      </button>
       <button
         name="physics-topics"
         aria-label="Physics"
@@ -46,6 +36,18 @@ const SubjectPicker = ({ filter, setFilter }: Props) => {
         }}
       >
         <span>Chemistry</span>
+      </button>
+      <button
+        name="Mathematics-topics"
+        aria-label="Mathematics"
+        role="menuitemcheckbox"
+        aria-checked={filter === "Mathematics" ? "true" : "false"}
+        className={`${filter === "Mathematics" && "active"}`}
+        onClick={() => {
+          setFilter("Mathematics");
+        }}
+      >
+        <span>Mathematics</span>
       </button>
     </nav>
   );
