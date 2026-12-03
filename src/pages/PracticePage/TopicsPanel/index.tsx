@@ -82,7 +82,9 @@ const SubjectSection = ({ subject }: { subject: TopicSubject }) => {
 const UnitSection = ({ unit }: { unit: TopicUnit }) => {
   return (
     <div className="unit-section">
-      <strong>{unit.name}</strong>
+      <header>
+        <h3>{unit.name}</h3>
+      </header>
       <ul>
         {unit.topics.map((topic) => (
           <TopicCard
