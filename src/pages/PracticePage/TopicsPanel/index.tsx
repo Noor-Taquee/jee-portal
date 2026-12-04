@@ -1,27 +1,39 @@
 import "./style.css";
 
-import { useState } from "react";
 import {
   useTopicsMap,
   type TopicSubject,
   type TopicUnit,
 } from "../../../hooks/useTopicsMap";
-
 import { Helmet } from "react-helmet-async";
-import { ChevronsUpDownIcon } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import ConditionalComponent from "../../../components/ConditionalComponent";
 import PageLoader from "../../../components/PageLoader";
 import TopicCard from "./TopicCard";
-import SubjectPickerPopover from "./SubectPickerPopover";
+import SubjectPicker from "./SubjectPicker";
+
+export type SubjectFilters = "Physics" | "Chemistry" | "Mathematics";
+const subjectFilters = ["Physics", "Chemistry", "Mathematics"] as const;
+
+function checkFilter(rf: string): rf is SubjectFilters {
+  return subjectFilters.includes(rf as SubjectFilters);
+}
 
 const TopicsPanel = () => {
-  const [filter, setFilter] = useState<
-    "all" | "Physics" | "Chemistry" | "Mathematics"
-  >("all");
+  const [searchParams, setSearchParams] = useSearchParams();
   const { topics } = useTopicsMap(true);
 
+  const f = searchParams.get("filter") ?? "Physics";
+  const filter = checkFilter(f) ? f : "Physics";
+
+  function selectFilter(newFilter: SubjectFilters) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("filter", newFilter);
+    setSearchParams(nextParams);
+  }
+
   const filteredTopics = topics?.filter((subject) => {
-    return filter === "all" || subject.name === filter;
+    return subject.name === filter;
   });
 
   return (
@@ -30,7 +42,7 @@ const TopicsPanel = () => {
       className="practice-panel"
     >
       <Helmet>
-        <title>Practice | JEE Portal</title>
+        <title>Practice by topic | JEE Portal</title>
         <meta
           name="description"
           content="Browse question from different topics."
@@ -38,21 +50,16 @@ const TopicsPanel = () => {
       </Helmet>
 
       <header className="panel-header">
-        <h1>Topics</h1>
-        <button
-          className="select-button"
-          popoverTarget="byTopic-subject-picker-popover"
-          style={{ anchorName: "--byTopic-subject-picker-popover-anchor" }}
-        >
-          <span>{filter}</span>
-          <ChevronsUpDownIcon />
-        </button>
-
-        <SubjectPickerPopover
-          filter={filter}
-          setFilter={setFilter}
-        />
+        <div>
+          <h1>Practice by topic</h1>
+          <small>Pick a topic and start a focused practice session.</small>
+        </div>
       </header>
+
+      <SubjectPicker
+        filter={filter}
+        setFilter={selectFilter}
+      />
 
       <ConditionalComponent
         show={Boolean(topics)}
@@ -69,10 +76,9 @@ const TopicsPanel = () => {
   );
 };
 
-function SubjectSection({ subject }: { subject: TopicSubject }) {
+const SubjectSection = ({ subject }: { subject: TopicSubject }) => {
   return (
     <section className="subject-section">
-      <strong>{subject.name}</strong>
       <div className="scroll">
         {subject.units.map((unit) => (
           <UnitSection
@@ -83,12 +89,17 @@ function SubjectSection({ subject }: { subject: TopicSubject }) {
       </div>
     </section>
   );
-}
+};
 
-function UnitSection({ unit }: { unit: TopicUnit }) {
+const UnitSection = ({ unit }: { unit: TopicUnit }) => {
+  const topicsCount = unit.topics.length;
+
   return (
     <div className="unit-section">
-      <strong>{unit.name}</strong>
+      <header>
+        <h3>{unit.name}</h3>
+        <small>{`${topicsCount} ${topicsCount === 1 ? "topic" : "topics"}`}</small>
+      </header>
       <ul>
         {unit.topics.map((topic) => (
           <TopicCard
@@ -99,6 +110,6 @@ function UnitSection({ unit }: { unit: TopicUnit }) {
       </ul>
     </div>
   );
-}
+};
 
 export default TopicsPanel;
