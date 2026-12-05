@@ -2,7 +2,7 @@ import "./style.css";
 
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowDownIcon, ArrowRightIcon, BookOpenIcon, CheckCircle2, Timer } from "lucide-react";
+import { ArrowRightIcon, BookOpenIcon, CheckCircle2, Timer } from "lucide-react";
 import ExamCountdown from "../../../components/ExamCountdown";
 import Footer from "./Footer";
 import Header from "./Header";
@@ -73,8 +73,6 @@ export default function FeaturePage() {
         <span>Start practicing</span>
         <ArrowRightIcon />
       </Link>
-
-      <small id="feat-explore">explore the interface <ArrowDownIcon /> </small>
 
       <div
         className="feature-points"
