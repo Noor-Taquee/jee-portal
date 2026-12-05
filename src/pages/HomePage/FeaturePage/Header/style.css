@@ -10,6 +10,9 @@
   margin: 0px auto;
   padding: 16px;
 
+  border: none;
+  border-radius: 30px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
