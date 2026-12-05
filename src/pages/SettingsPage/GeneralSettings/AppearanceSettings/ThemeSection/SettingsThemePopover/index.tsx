@@ -1,9 +1,9 @@
-import { useSettings } from "../../../../../hooks/useSettings";
-import { useAutoClosePopover } from "../../../../../hooks/useAutoClosePopover";
+import { useSettings } from "../../../../../../hooks/useSettings";
+import { useAutoClosePopover } from "../../../../../../hooks/useAutoClosePopover";
 
 import { CheckIcon } from "lucide-react";
 
-export default function SettingsThemePopover() {
+const SettingsThemePopover = () => {
   const settings = useSettings();
   useAutoClosePopover("settings-theme-popover");
 
@@ -17,13 +17,27 @@ export default function SettingsThemePopover() {
     >
       <div className="vertical-container">
         <button
+          aria-label="system"
+          role="menuitemradio"
+          aria-checked={settings.theme === "system" ? "true" : "false"}
+          className="popover-entry"
+          onClick={() => {
+            if (settings.theme !== "system") {
+              settings.changeTheme("system");
+            }
+          }}
+        >
+          <span>System</span>
+          {settings.theme === "system" && <CheckIcon className="check" />}
+        </button>
+        <button
           aria-label="Light"
           role="menuitemradio"
           aria-checked={settings.theme === "light" ? "true" : "false"}
           className="popover-entry"
           onClick={() => {
             if (settings.theme !== "light") {
-              settings.changeTheme();
+              settings.changeTheme("light");
             }
           }}
         >
@@ -37,7 +51,7 @@ export default function SettingsThemePopover() {
           className="popover-entry"
           onClick={() => {
             if (settings.theme !== "dark") {
-              settings.changeTheme();
+              settings.changeTheme("dark");
             }
           }}
         >
@@ -47,4 +61,6 @@ export default function SettingsThemePopover() {
       </div>
     </div>
   );
-}
+};
+
+export default SettingsThemePopover;

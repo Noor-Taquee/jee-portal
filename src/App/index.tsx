@@ -36,7 +36,6 @@ export default function App() {
   return (
     <div
       id="app"
-      data-theme={appSettings.theme}
       data-orientation={orientation}
       className={appSettings.simpleMode ? "original-ui" : ""}
     >
