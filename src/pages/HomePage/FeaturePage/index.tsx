@@ -92,19 +92,6 @@ export default function FeaturePage() {
         </div>
       </div>
 
-      <aside
-        className="countdown-panel"
-        aria-label="JEE Main countdown"
-      >
-        <div className="countdown-heading">
-          <span>UNTIL EXAM DAY</span>
-          <span className="countdown-year">2027</span>
-        </div>
-        <ExamCountdown />
-        <p className="countdown-note">
-          A little progress every day adds up.
-        </p>
-      </aside>
       <Footer />
     </div>
   );
