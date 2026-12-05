@@ -8,7 +8,6 @@ import {
   ChevronRight,
   InfoIcon,
   LogOutIcon,
-  PaletteIcon,
   SettingsIcon,
   UserCircle2Icon,
 } from "lucide-react";
@@ -46,18 +45,6 @@ export default function SettingsPopover() {
           <SettingsIcon />
           <span>Settings</span>
         </Link>
-        <button
-          name="appearance"
-          aria-label="Appearance"
-          role="menuitem"
-          className="popover-entry linked"
-          popoverTarget="appearance-popover"
-          style={{ anchorName: "--appearance-popover-anchor" }}
-        >
-          <PaletteIcon />
-          <span>Appearance</span>
-          <ChevronRight className="next" />
-        </button>
         <button
           name="know-more"
           aria-label="Know more"
