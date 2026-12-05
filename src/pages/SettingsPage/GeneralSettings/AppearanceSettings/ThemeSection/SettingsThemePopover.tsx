@@ -17,13 +17,27 @@ export default function SettingsThemePopover() {
     >
       <div className="vertical-container">
         <button
+          aria-label="system"
+          role="menuitemradio"
+          aria-checked={settings.theme === "system" ? "true" : "false"}
+          className="popover-entry"
+          onClick={() => {
+            if (settings.theme !== "system") {
+              settings.changeTheme("system");
+            }
+          }}
+        >
+          <span>System</span>
+          {settings.theme === "system" && <CheckIcon className="check" />}
+        </button>
+        <button
           aria-label="Light"
           role="menuitemradio"
           aria-checked={settings.theme === "light" ? "true" : "false"}
           className="popover-entry"
           onClick={() => {
             if (settings.theme !== "light") {
-              settings.changeTheme();
+              settings.changeTheme("light");
             }
           }}
         >
@@ -37,7 +51,7 @@ export default function SettingsThemePopover() {
           className="popover-entry"
           onClick={() => {
             if (settings.theme !== "dark") {
-              settings.changeTheme();
+              settings.changeTheme("dark");
             }
           }}
         >
