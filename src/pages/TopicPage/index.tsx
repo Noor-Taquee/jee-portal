@@ -1,10 +1,10 @@
 import "./style.css";
 
-import { useFetch } from "../../../hooks/useFetch";
+import { useFetch } from "../../hooks/useFetch";
 import { useParams } from "react-router-dom";
-import ConditionalComponent from "../../../components/ConditionalComponent";
-import PageLoader from "../../../components/PageLoader";
-import QuestionCard from "../../../components/QuestionCard";
+import ConditionalComponent from "../../components/ConditionalComponent";
+import PageLoader from "../../components/PageLoader";
+import QuestionCard from "../../components/QuestionCard";
 import TopicHeader from "./TopicHeader";
 
 type TopicSearchQuestion = {
@@ -31,7 +31,7 @@ type Result = {
   questions: TopicSearchQuestion[];
 };
 
-export default function TopicQuestions() {
+const TopicPage = () => {
   const { topic } = useParams();
 
   const { loading, result, error, retry } = useFetch<Result>(
@@ -66,7 +66,7 @@ export default function TopicQuestions() {
       )}
     </div>
   );
-}
+};
 
 function ErrorPage({ retry }: { retry: () => any }) {
   return (
@@ -76,3 +76,5 @@ function ErrorPage({ retry }: { retry: () => any }) {
     </div>
   );
 }
+
+export default TopicPage;

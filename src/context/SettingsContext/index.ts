@@ -1,10 +1,10 @@
 import { createContext } from "react";
 
-export type AppTheme = "light" | "dark";
+export type AppTheme = "system" | "light" | "dark";
 
 export type AppSettings = {
   theme: AppTheme;
-  changeTheme: () => void;
+  changeTheme: (newTheme: AppTheme) => void;
   textSize: number;
   changeTextSize: (val: number) => void;
   simpleMode: boolean;

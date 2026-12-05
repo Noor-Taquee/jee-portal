@@ -1,0 +1,53 @@
+.topic-card {
+  height: 40px;
+  width: 100%;
+
+  border-radius: 5px;
+
+  display: flex;
+
+  background-color: var(--bg-s-2);
+
+  transition: border-radius 150ms ease-out;
+
+  > a {
+    height: 100%;
+    width: 100%;
+
+    padding: 0px 8px 0px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    span {
+      color: var(--color-2);
+    }
+
+    .lucide {
+      --size: 18px;
+      stroke: var(--color-3);
+      opacity: 0.7;
+    }
+  }
+
+  &:last-child {
+    border-radius: 5px 5px 20px 20px;
+  }
+
+  &:is(:hover, :focus-within) {
+    border-radius: 20px;
+
+    background-color: var(--bg-s-3);
+
+    span {
+      color: var(--color-1);
+    }
+
+    .lucide {
+      stroke: var(--color-1);
+      opacity: 1;
+    }
+  }
+}
