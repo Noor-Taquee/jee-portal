@@ -25,7 +25,7 @@ export default function PageNotFound404() {
         className="cta cta-1"
         to={"/"}
       >
-        <p>Go back home</p>
+        <span>Go back home</span>
       </Link>
     </div>
   );
