@@ -1,13 +1,12 @@
 .feature-nav {
   position: fixed;
   z-index: 99;
-  top: 0;
-  left: 0;
+  inset: 0;
 
   height: 60px;
-  width: 100%;
+  width: 90%;
 
-  margin: 0px auto;
+  margin: 8px auto;
   padding: 16px;
 
   border: none;
