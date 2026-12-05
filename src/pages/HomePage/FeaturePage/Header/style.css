@@ -23,6 +23,13 @@
   }
 }
 
+.feature-brand {
+  padding: 0px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .registration-button {
   --height: 34px;
 
