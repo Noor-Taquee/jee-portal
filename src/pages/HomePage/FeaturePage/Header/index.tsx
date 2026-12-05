@@ -23,7 +23,7 @@ const Header = () => {
 
       <div className="button-container">
         <Link
-         className="registration-button login"
+          className="registration-button login"
           to={"/login"}
         >
           <span>Log in</span>
@@ -37,6 +37,6 @@ const Header = () => {
       </div>
     </header>
   );
-}
+};
 
 export default Header;
