@@ -1,9 +1,9 @@
-import { useSettings } from "../../../../../hooks/useSettings";
-import { useAutoClosePopover } from "../../../../../hooks/useAutoClosePopover";
+import { useSettings } from "../../../../../../hooks/useSettings";
+import { useAutoClosePopover } from "../../../../../../hooks/useAutoClosePopover";
 
 import { CheckIcon } from "lucide-react";
 
-export default function SettingsThemePopover() {
+const SettingsThemePopover = () => {
   const settings = useSettings();
   useAutoClosePopover("settings-theme-popover");
 
@@ -61,4 +61,6 @@ export default function SettingsThemePopover() {
       </div>
     </div>
   );
-}
+};
+
+export default SettingsThemePopover;
