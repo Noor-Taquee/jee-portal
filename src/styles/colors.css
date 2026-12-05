@@ -32,6 +32,8 @@
 
   --shadow: light-dark(#1111, #1111);
 
+  --backdrop-1: light-dark(#00000010, #ffffff20);
+
   --cor-color-1: light-dark(#0b8000, #0fb900);
   --cor-color-2: light-dark(#0b800020, #0fb90020);
 
