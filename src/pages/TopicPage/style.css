@@ -36,9 +36,15 @@
 }
 
 .question-list {
+  max-width: min(90dvw, 600px);
+
+  margin: 0px auto;
+
   display: flex;
   flex-direction: column;
   gap: 12px;
+
+  row-rule: 1.5px solid var(--bg-s-3);
 
   > hr {
     height: 1px;
