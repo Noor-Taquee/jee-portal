@@ -10,12 +10,13 @@ interface Props {
 
 export default function TopicCard({ topic }: Props) {
   return (
-    <li className="topic-card">
-      <Link to={`/topic/${String(topic.id)}-${topic.slug}`}>
-        <span>{topic.name}</span>
-
-        <ChevronRightIcon />
-      </Link>
-    </li>
+    <Link
+      role="listitem"
+      className="topic-card"
+      to={`/topic/${String(topic.id)}-${topic.slug}`}
+    >
+      <span>{topic.name}</span>
+      <ChevronRightIcon />
+    </Link>
   );
 }
