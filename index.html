@@ -88,6 +88,192 @@
       rel="stylesheet"
       href="/fonts/Inter/index.css"
     />
+    <style>
+      :root {
+        --sp-bg: #fcfcfb;
+        --sp-fg: #0b0b0b;
+        /* 1 = full pace, lower = faster */
+        --sp-speed: 0.7;
+        --sp-mark: 48px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --sp-bg: #151515;
+          --sp-fg: #f0efec;
+        }
+      }
+      :root[data-theme="dark"] {
+        --sp-bg: #151515;
+        --sp-fg: #f0efec;
+      }
+
+      html {
+        background: var(--sp-bg);
+      }
+
+      .sp {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: var(--sp-bg);
+      }
+      .sp-logo {
+        display: flex;
+        align-items: center;
+        color: var(--sp-fg);
+        font:
+          700 calc(var(--sp-mark) / 1.5) / 1 Inter,
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.01em;
+      }
+      .sp-mark {
+        flex: none;
+        display: block;
+        width: var(--sp-mark);
+        height: auto;
+        aspect-ratio: 62 / 63;
+        overflow: visible;
+      }
+
+      .sp-arch {
+        fill: none;
+        stroke: var(--sp-fg);
+        stroke-width: 10;
+      }
+      .sp-arch.sp-base {
+        stroke-dasharray: 100;
+        animation:
+          sp-draw calc(0.9s * var(--sp-speed)) cubic-bezier(0.65, 0, 0.35, 1)
+            calc(0.2s * var(--sp-speed)) backwards,
+          sp-dim calc(0.3s * var(--sp-speed)) ease calc(4.3s * var(--sp-speed))
+            forwards;
+      }
+      .sp-arch.sp-chase {
+        stroke-dasharray: 20 200;
+        stroke-dashoffset: 12;
+        animation:
+          sp-appear calc(0.3s * var(--sp-speed)) ease
+            calc(4.3s * var(--sp-speed)) backwards,
+          sp-run 1.3s cubic-bezier(0.7, 0, 0.3, 1) calc(4.6s * var(--sp-speed))
+            infinite alternate;
+      }
+      .sp-door {
+        fill: var(--sp-fg);
+        animation: sp-rise calc(0.6s * var(--sp-speed))
+          cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.95s * var(--sp-speed)) backwards;
+      }
+
+      /* The text box widens (pushing the mark left) and later collapses (bringing the mark back to centre) */
+      .sp-text {
+        box-sizing: content-box;
+        padding-left: 0.4em;
+        white-space: nowrap;
+        overflow-x: clip;
+        animation:
+          sp-reveal calc(0.6s * var(--sp-speed)) cubic-bezier(0.65, 0, 0.35, 1)
+            calc(1.6s * var(--sp-speed)) backwards,
+          sp-collapse calc(0.6s * var(--sp-speed))
+            cubic-bezier(0.65, 0, 0.35, 1) calc(3.95s * var(--sp-speed))
+            forwards;
+      }
+
+      /* Letters come in left to right, and leave right to left */
+      .sp-ch {
+        display: inline-block;
+        animation:
+          sp-in calc(0.5s * var(--sp-speed)) ease-out
+            calc((1.75s + sibling-index() * 50ms) * var(--sp-speed)) backwards,
+          sp-out calc(0.5s * var(--sp-speed)) ease-in
+            calc((3.05s + (9 - sibling-index()) * 50ms) * var(--sp-speed)) forwards;
+      }
+
+      @keyframes sp-draw {
+        from {
+          stroke-dashoffset: 100;
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes sp-dim {
+        to {
+          opacity: 0.16;
+        }
+      }
+      @keyframes sp-appear {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes sp-run {
+        from {
+          stroke-dashoffset: 12;
+        }
+        to {
+          stroke-dashoffset: -92;
+        }
+      }
+      @keyframes sp-rise {
+        from {
+          transform: translateY(42px);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+      @keyframes sp-reveal {
+        from {
+          max-width: 0;
+          padding-left: 0;
+        }
+        to {
+          max-width: 5.2em;
+          padding-left: 0.4em;
+        }
+      }
+      @keyframes sp-collapse {
+        from {
+          max-width: 5.2em;
+          padding-left: 0.4em;
+        }
+        to {
+          max-width: 0;
+          padding-left: 0;
+        }
+      }
+      @keyframes sp-in {
+        from {
+          opacity: 0;
+          transform: translate(-5px, 5px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes sp-out {
+        from {
+          opacity: 1;
+          transform: none;
+        }
+        to {
+          opacity: 0;
+          transform: translate(-5px, 5px);
+        }
+      }
+
+      /* Reduced motion: a still logo with its name */
+      @media (prefers-reduced-motion: reduce) {
+        .sp * {
+          animation: none !important;
+        }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -181,7 +367,94 @@
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        class="sp"
+        role="status"
+        aria-label="Loading JEE Portal"
+      >
+        <div class="sp-logo">
+          <svg
+            class="sp-mark"
+            viewBox="19 19 62 63"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <clipPath id="sp-floor">
+                <rect
+                  x="19"
+                  y="19"
+                  width="62"
+                  height="63"
+                />
+              </clipPath>
+            </defs>
+            <path
+              class="sp-arch sp-base"
+              pathLength="100"
+              d="M24 82V50A26 26 0 0 1 76 50V82"
+            />
+            <path
+              class="sp-arch sp-chase"
+              pathLength="100"
+              d="M24 82V50A26 26 0 0 1 76 50V82"
+            />
+            <g clip-path="url(#sp-floor)">
+              <path
+                class="sp-door"
+                d="M38.6 82V54A11.4 11.4 0 0 1 61.4 54V82Z"
+              />
+            </g>
+          </svg>
+          <span
+            class="sp-text"
+            aria-hidden="true"
+            ><span
+              class="sp-ch"
+              style="--i: 0"
+              >J</span
+            ><span
+              class="sp-ch"
+              style="--i: 1"
+              >E</span
+            ><span
+              class="sp-ch"
+              style="--i: 2"
+              >E</span
+            ><span
+              class="sp-ch"
+              style="--i: 3"
+              >&nbsp;</span
+            ><span
+              class="sp-ch"
+              style="--i: 4"
+              >P</span
+            ><span
+              class="sp-ch"
+              style="--i: 5"
+              >o</span
+            ><span
+              class="sp-ch"
+              style="--i: 6"
+              >r</span
+            ><span
+              class="sp-ch"
+              style="--i: 7"
+              >t</span
+            ><span
+              class="sp-ch"
+              style="--i: 8"
+              >a</span
+            ><span
+              class="sp-ch"
+              style="--i: 9"
+              >l</span
+            ></span
+          >
+        </div>
+      </div>
+    </div>
     <script
       type="module"
       src="/src/main.tsx"
