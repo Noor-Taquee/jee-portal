@@ -12,9 +12,9 @@ import { NavRoutes } from "../components/NavigationBar/routes";
 
 import NavigationBar from "../components/NavigationBar/index";
 import ShowNavButton from "../components/NavigationBar/ShowNavButton";
-import SessionRestoreScreen from "../components/SessionRestoreScreen/index";
 import Layout from "./Layout";
 import ConditionalComponent from "../components/ConditionalComponent";
+import PageLoader from "../components/PageLoader";
 
 const loadNavigationMotionFeatures = () =>
   import("../components/NavigationBar/motionFeatures").then(
