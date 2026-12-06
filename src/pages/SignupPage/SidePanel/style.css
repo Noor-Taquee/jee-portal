@@ -19,11 +19,12 @@
 #signup-side-panel header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 
-  > .app-mark {
+  > .app-logo {
     --size: 26px;
-    background-color: var(--bg-p-1);
+    margin-top: -2px;
+    color: var(--bg-p-1) !important;
   }
 
   h1 {
