@@ -7,8 +7,7 @@ interface Props {
 /**
  * Loading animation of the app logo.
  *
- * Use `.app-loader` for tergeting in CSS
- * @returns
+ * Target `.app-loader` in CSS to set its size (`--size`) and color.
  */
 const AppLoader = ({ label = "Loading" }: Props) => {
   return (
