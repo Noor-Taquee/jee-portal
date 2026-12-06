@@ -1,5 +1,5 @@
 .input-box {
-  --innner-height: 44px;
+  --innner-height: 40px;
 
   position: relative;
 
@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
 
-  &:has(input:focus-within) {
+  &:has(input:focus) {
     outline: 2px solid var(--accent-1);
   }
 
