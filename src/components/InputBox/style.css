@@ -25,6 +25,8 @@
 
     span {
       font: var(--text-2);
+      font-size: 12px;
+      letter-spacing: 1px;
       color: var(--color-2);
     }
 
