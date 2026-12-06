@@ -11,11 +11,13 @@
 }
 
 .app-logo__arch {
+  color: inherit;
   fill: none;
   stroke: currentColor;
   stroke-width: 10;
 }
 
 .app-logo__door {
+  color: inherit;
   fill: currentColor;
 }
