@@ -1,0 +1,39 @@
+#topics-loader {
+  width: 100%;
+  height: fit-content;
+
+  overflow: hidden;
+
+  display: flex;
+  gap: 24px;
+
+  div.topic-section {
+    flex-shrink: 0;
+    width: 300px;
+    height: fit-content;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  span {
+    flex-shrink: 0;
+    height: 40px;
+    width: 100%;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: var(--bg-s-1);
+
+    &.header {
+      height: 50px;
+      border-radius: 20px 20px 5px 5px;
+      background-color: var(--bg-s-3);
+    }
+    &:last-child {
+      border-radius: 5px 5px 20px 20px;
+    }
+  }
+}

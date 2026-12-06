@@ -8,9 +8,9 @@ import {
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
 import ConditionalComponent from "../../../components/ConditionalComponent";
-import PageLoader from "../../../components/PageLoader";
 import TopicCard from "./TopicCard";
 import SubjectPicker from "./SubjectPicker";
+import TopicsLoader from "./TopicsLoader";
 
 export type SubjectFilters = "Physics" | "Chemistry" | "Mathematics";
 const subjectFilters = ["Physics", "Chemistry", "Mathematics"] as const;
@@ -63,7 +63,7 @@ const TopicsPanel = () => {
 
       <ConditionalComponent
         show={Boolean(topics)}
-        fallback={<PageLoader />}
+        fallback={<TopicsLoader />}
       >
         {filteredTopics?.map((subject) => (
           <SubjectSection
