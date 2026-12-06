@@ -1,5 +1,6 @@
 import "./style.css";
 
+import AppLogo from "../../../../components/AppLogo";
 import { Link } from "react-router-dom";
 
 const Header = () => {
@@ -12,10 +13,7 @@ const Header = () => {
         className="feature-brand"
         to="/"
       >
-        <span
-          className="app-mark brand-mark"
-          aria-hidden="true"
-        />
+        <AppLogo />
         <span>JEE Portal</span>
       </Link>
 
