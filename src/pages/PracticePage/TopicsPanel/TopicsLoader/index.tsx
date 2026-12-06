@@ -23,6 +23,6 @@ const TopicsLoader = () => {
       </div>
     </div>
   );
-}
+};
 
 export default TopicsLoader;
