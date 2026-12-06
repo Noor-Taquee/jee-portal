@@ -41,7 +41,7 @@ export default function App() {
     >
       <ConditionalComponent
         show={!loadingSession}
-        fallback={<SessionRestoreScreen />}
+        fallback={<PageLoader />}
       >
         <NavVisibilityProvider
           pathname={location.pathname}
