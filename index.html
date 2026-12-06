@@ -184,9 +184,9 @@
         display: inline-block;
         animation:
           sp-in calc(0.5s * var(--sp-speed)) ease-out
-            calc((1.75s + sibling-index() * 50ms) * var(--sp-speed)) backwards,
+            calc((1.75s + var(--1) * 50ms) * var(--sp-speed)) backwards,
           sp-out calc(0.5s * var(--sp-speed)) ease-in
-            calc((3.05s + (9 - sibling-index()) * 50ms) * var(--sp-speed)) forwards;
+            calc((3.05s + (9 - var(--1)) * 50ms) * var(--sp-speed)) forwards;
       }
 
       @keyframes sp-draw {
