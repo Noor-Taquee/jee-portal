@@ -1,14 +1,21 @@
-.app-mark {
+.app-logo {
   --size: 18px;
 
   flex-shrink: 0;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 62 / 63;
   width: var(--size);
 
   display: inline-block;
 
-  background-color: var(--color-1);
+  color: var(--color-1);
+}
 
-  mask: url("/icons/mark.svg") center / contain no-repeat;
-  -webkit-mask: url("/icons/mark.svg") center / contain no-repeat;
+.app-logo__arch {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+}
+
+.app-logo__door {
+  fill: currentColor;
 }
