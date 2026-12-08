@@ -1,6 +1,6 @@
-import { useAutoClosePopover } from "../../../../hooks/useAutoClosePopover";
-
 import { Link } from "react-router-dom";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+
 import {
   ExternalLinkIcon,
   HistoryIcon,

@@ -1,8 +1,7 @@
 import "./style.css";
 
 import { m } from "framer-motion";
-import { useUser } from "../../hooks/useUser";
-
+import { useUser } from "@hooks/useUser";
 import ButtonContainer from "./ButtonContainer";
 import NavigationHeader from "./NavigationHeader";
 import AccountButton from "./AccountButton";
