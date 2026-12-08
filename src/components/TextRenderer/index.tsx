@@ -1,11 +1,11 @@
 import "./style.css";
 import "katex/dist/katex.min.css";
 
-import { useSettings } from "../../hooks/useSettings";
 import ReactMarkdown from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
+import { useSettings } from "@hooks/useSettings";
 
 interface TextRendererProps {
   /** Text in the form of markdown. */
