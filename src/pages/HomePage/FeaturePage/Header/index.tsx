@@ -1,6 +1,6 @@
 import "./style.css";
 
-import AppLogo from "../../../../components/AppLogo";
+import AppLogo from "@components/AppLogo";
 import { Link } from "react-router-dom";
 
 const Header = () => {

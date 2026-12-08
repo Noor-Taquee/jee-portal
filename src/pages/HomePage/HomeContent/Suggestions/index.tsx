@@ -1,8 +1,8 @@
 import "./style.css";
 
 import { useEffect, useState } from "react";
-import { useExamSession } from "../../../../hooks/useExamSession";
 import { useNavigate } from "react-router-dom";
+import { useExamSession } from "@hooks/useExamSession";
 
 async function getSuggestions() {
   const res = await fetch(`${import.meta.env.BASE_URL}data/data.json`);

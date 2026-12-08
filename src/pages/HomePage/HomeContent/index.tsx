@@ -1,11 +1,10 @@
 import "./style.css";
 
-import { useUser } from "../../../hooks/useUser";
-
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { useUser } from "@hooks/useUser";
+import ExamCountdown from "@components/ExamCountdown";
 import AnalyticsPanel from "./AnalyticsPanel";
-import ExamCountdown from "../../../components/ExamCountdown";
 
 export default function HomeContent() {
   const { user } = useUser();
