@@ -1,7 +1,7 @@
 import "./style.css";
 
-import NumpadKey from "./NumpadKey";
 import { DeleteIcon } from "lucide-react";
+import NumpadKey from "./NumpadKey";
 
 const struc = [
   ["1", "2", "3"],
