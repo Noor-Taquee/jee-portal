@@ -1,5 +1,6 @@
-import { SquareText } from "lucide-react";
 import "./style.css";
+
+import { SquareText } from "lucide-react";
 
 interface QuestionBoxProps {
   number: number | string;
