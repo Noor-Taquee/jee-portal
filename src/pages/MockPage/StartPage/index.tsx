@@ -1,13 +1,12 @@
 import "./style.css";
 
-import { useUser } from "../../../hooks/useUser";
-
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { useUser } from "@hooks/useUser";
+import InstituteLogo from "@components/InstituteLogo";
+import DialogBox from "@components/DialogBox";
 import Header from "./Header";
 import LoginForm from "./LoginForm";
-import InstituteLogo from "../../../components/InstituteLogo";
-import DialogBox from "../../../components/DialogBox";
-import { Helmet } from "react-helmet-async";
 
 export default function StartPage() {
   const { user } = useUser();
