@@ -1,8 +1,8 @@
 import type { PropsWithChildren } from "react";
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import SettingsProvider from "../context/SettingsContext/SettingsProvider";
-import UserProvider from "../context/UserContext/Provider";
+import SettingsProvider from "@context/SettingsContext/SettingsProvider";
+import UserProvider from "@context/UserContext/Provider";
 
 const AppProvider = ({ children }: PropsWithChildren) => {
   return (
