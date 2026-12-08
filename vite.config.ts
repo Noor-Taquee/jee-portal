@@ -11,7 +11,7 @@ export default defineConfig({
       "@context": path.resolve(__dirname, "./src/context"),
       "@utils": path.resolve(__dirname, "./src/utils"),
       "@pages": path.resolve(__dirname, "./src/pages"),
-    }
+    },
   },
   lint: {
     plugins: ["react", "oxc"],
