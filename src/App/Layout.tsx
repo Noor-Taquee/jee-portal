@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
-
 import { Navigate, Route, Routes } from "react-router-dom";
+
+import PageLoader from "@components/PageLoader";
 import ProtectedRoute from "./ProtectedRoute";
 
 import PageLoader from "../components/PageLoader";
