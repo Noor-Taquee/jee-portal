@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useExamSession } from "../../../../hooks/useExamSession";
+import { useExamSession } from "@hooks/useExamSession";
 
 export default function Timer() {
   const examSession = useExamSession();

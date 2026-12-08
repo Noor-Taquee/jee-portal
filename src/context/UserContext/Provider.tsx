@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { UserContext, type User } from ".";
 
 export const USER_NAME_KEY = "user:username";

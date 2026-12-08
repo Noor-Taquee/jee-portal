@@ -1,9 +1,8 @@
 import "./style.css";
 
 import { useState } from "react";
-import { useExamSession } from "../../../../hooks/useExamSession";
 import { useNavigate } from "react-router-dom";
-
+import { useExamSession } from "@hooks/useExamSession";
 import PaswwordInput from "./PasswordInput";
 import UsernameInput from "./UsernameInput";
 

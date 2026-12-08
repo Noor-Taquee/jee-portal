@@ -1,7 +1,7 @@
 import "./style.css";
 
-import { useExamSession } from "../../../../hooks/useExamSession";
-import { useUser } from "../../../../hooks/useUser";
+import { useExamSession } from "@hooks/useExamSession";
+import { useUser } from "@hooks/useUser";
 
 export default function Header() {
   const { user } = useUser();

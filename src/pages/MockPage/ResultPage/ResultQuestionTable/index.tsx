@@ -1,6 +1,6 @@
 import "./style.css";
 
-import type { TestResult } from "../../../../core/result";
+import type { TestResult } from "@/core/result";
 
 interface Props {
   testResult: TestResult;

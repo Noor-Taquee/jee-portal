@@ -1,12 +1,11 @@
 import "./style.css";
 
 import { useEffect, useState } from "react";
-
 import { Helmet } from "react-helmet-async";
 import ReactMarkdown from "react-markdown";
-import PageLoader from "../../components/PageLoader";
+import PageLoader from "@components/PageLoader";
+import ConditionalComponent from "@components/ConditionalComponent";
 import ErrorPage from "./ErrorPage";
-import ConditionalComponent from "../../components/ConditionalComponent";
 
 export default function ChangelogPage() {
   const [changelog, setChangelog] = useState("");

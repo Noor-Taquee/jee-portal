@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import ExamProvider from "../../context/ExamContext/ExamProvider";
+import ExamProvider from "@context/ExamContext/ExamProvider";
 
 export default function MockPage() {
   return (

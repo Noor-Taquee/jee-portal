@@ -1,9 +1,8 @@
 import "./style.css";
 
-import { useUser } from "../../../hooks/useUser";
-
 import { NavLink } from "react-router-dom";
 import { HomeIcon, SearchIcon, ShieldCheckIcon } from "lucide-react";
+import { useUser } from "@hooks/useUser";
 
 export default function ButtonContainer() {
   const { user } = useUser();

@@ -1,9 +1,8 @@
 import "./style.css";
 
-import { useUser } from "../../../hooks/useUser";
-
 import { CheckIcon, ChevronDownIcon } from "lucide-react";
-import Avatar from "../../Avatar";
+import { useUser } from "@hooks/useUser";
+import Avatar from "@components/Avatar";
 
 export default function AccountButton() {
   const { user } = useUser();

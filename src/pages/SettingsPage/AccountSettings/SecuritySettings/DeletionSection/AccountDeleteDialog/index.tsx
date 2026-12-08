@@ -1,12 +1,12 @@
 import "./style.css";
 
-import { USER_SESSION_TOKEN_KEY } from "../../../../../../context/UserContext/Provider";
-import { useUser } from "../../../../../../hooks/useUser";
 import { useEffect, useRef, useState } from "react";
 import { LoaderIcon } from "lucide-react";
+import { USER_SESSION_TOKEN_KEY } from "@context/UserContext/Provider";
+import { useUser } from "@hooks/useUser";
+import Task from "@components/Task";
 import DeletionDisclaimer from "./DeletionDisclaimer";
 import PasswordBox from "./PasswordBox";
-import Task from "../../../../../../components/Task";
 
 interface Props {
   dialogOpen: boolean;

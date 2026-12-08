@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useNavigate } from "react-router-dom";
-import Avatar from "../../../../../components/Avatar";
+import Avatar from "@components/Avatar";
 
 interface Props {
   searchUser: {

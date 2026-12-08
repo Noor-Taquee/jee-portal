@@ -2,7 +2,7 @@ import "./style.css";
 
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-import EditableText from "../../../../../components/EditableText";
+import EditableText from "@components/EditableText";
 
 interface Props {
   question: ReviewQuestion;

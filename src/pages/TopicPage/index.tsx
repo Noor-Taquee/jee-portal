@@ -1,10 +1,10 @@
 import "./style.css";
 
-import { useFetch } from "../../hooks/useFetch";
 import { useParams } from "react-router-dom";
-import ConditionalComponent from "../../components/ConditionalComponent";
-import PageLoader from "../../components/PageLoader";
-import QuestionCard from "../../components/QuestionCard";
+import { useFetch } from "@hooks/useFetch";
+import ConditionalComponent from "@components/ConditionalComponent";
+import PageLoader from "@components/PageLoader";
+import QuestionCard from "@components/QuestionCard";
 import TopicHeader from "./TopicHeader";
 
 type TopicSearchQuestion = {

@@ -1,7 +1,5 @@
 import { useState } from "react";
-
 import { ExamContext, type ExamSession } from ".";
-
 import { generateResponse, type ResponseData } from "../../core/response";
 import { getQuestions, type ExamData } from "../../core/question";
 

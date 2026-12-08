@@ -1,6 +1,6 @@
-import type { QuestionData } from "../../../../../../core/question";
-
 import "./style.css";
+
+import type { QuestionData } from "@/core/question";
 
 interface HeaderProps {
   question: QuestionData;

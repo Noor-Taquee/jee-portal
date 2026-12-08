@@ -1,4 +1,4 @@
-import { useUser } from "../../hooks/useUser";
+import { useUser } from "@hooks/useUser";
 
 import NoUserContent from "./FeaturePage";
 import Content from "./HomeContent";

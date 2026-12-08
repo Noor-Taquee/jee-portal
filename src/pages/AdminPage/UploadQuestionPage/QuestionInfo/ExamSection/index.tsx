@@ -2,10 +2,10 @@ import "./style.css";
 
 import { useEffect, useState } from "react";
 
-import { USER_SESSION_TOKEN_KEY } from "../../../../../context/UserContext/Provider";
+import { USER_SESSION_TOKEN_KEY } from "@context/UserContext/Provider";
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-import InputBox from "../../../../../components/InputBox";
+import InputBox from "@components/InputBox";
 
 type Exam = {
   id: number;

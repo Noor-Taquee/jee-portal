@@ -1,6 +1,6 @@
-import { BookSearchIcon, CheckIcon, UserSearchIcon } from "lucide-react";
-import { useAutoClosePopover } from "../../../hooks/useAutoClosePopover";
 import { useSearchParams } from "react-router-dom";
+import { BookSearchIcon, CheckIcon, UserSearchIcon } from "lucide-react";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 
 export default function SearchFilterPopover() {
   useAutoClosePopover("search-filter-popover");

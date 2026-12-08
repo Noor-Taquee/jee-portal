@@ -1,9 +1,9 @@
 import "./style.css";
 
-import { useFetch } from "../../hooks/useFetch";
 import { useParams } from "react-router-dom";
-import ConditionalComponent from "../../components/ConditionalComponent";
-import PageLoader from "../../components/PageLoader";
+import { useFetch } from "@hooks/useFetch";
+import ConditionalComponent from "@components/ConditionalComponent";
+import PageLoader from "@components/PageLoader";
 import UserProfile from "./UserProfile";
 import UserNotFound from "./UserNotFound";
 

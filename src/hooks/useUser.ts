@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { UserContext } from "../context/UserContext";
+import { UserContext } from "@context/UserContext";
 
 /**
  * Hook to access user data using the `UserContext`.

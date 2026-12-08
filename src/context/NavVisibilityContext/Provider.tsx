@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import type { PropsWithChildren } from "react";
-
 import NavVisibilityContext from ".";
 
 type NavVisibilityProviderProps = PropsWithChildren<{

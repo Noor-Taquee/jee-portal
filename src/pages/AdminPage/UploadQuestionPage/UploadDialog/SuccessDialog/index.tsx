@@ -1,5 +1,6 @@
-import { CircleCheckIcon } from "lucide-react";
 import "./style.css";
+
+import { CircleCheckIcon } from "lucide-react";
 
 interface Props {
   discard: () => void;

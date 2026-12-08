@@ -1,7 +1,6 @@
 import "./style.css";
 
-import type { ResultMarks, TestResult } from "../../../../core/result";
-
+import type { ResultMarks, TestResult } from "@/core/result";
 import ResultSubjectTable from "./ResultSubjectTable";
 import SubjectChart from "./SubjectChart";
 import MarksBar from "./MarksBar";

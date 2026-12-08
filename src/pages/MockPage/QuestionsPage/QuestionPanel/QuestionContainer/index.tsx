@@ -1,14 +1,12 @@
 import "./style.css";
 
 import { useState } from "react";
-import { useExamSession } from "../../../../../hooks/useExamSession";
-
-import type { OptionID, QuestionData } from "../../../../../core/question";
-
+import { useExamSession } from "@hooks/useExamSession";
+import type { OptionID, QuestionData } from "@/core/question";
+import Numpad from "@components/Numpad";
 import QuestionCard from "./QuestionCard";
 import OptionsContainer from "./OptionsContainer";
 import QuestionControl from "./QuestionControl";
-import Numpad from "../../../../../components/Numpad";
 import Header from "./Header";
 
 interface Props {

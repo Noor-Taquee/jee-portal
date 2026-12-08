@@ -1,7 +1,7 @@
 import "./style.css";
 
-import TextRenderer from "../../../../components/TextRenderer";
-import type { OptionId, QuestionOption } from "../../../../utils/parseQuestion";
+import type { OptionId, QuestionOption } from "@utils/parseQuestion";
+import TextRenderer from "@components/TextRenderer";
 
 interface Props {
   selected: boolean;

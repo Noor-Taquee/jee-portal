@@ -1,8 +1,8 @@
 import "./style.css";
 
+import { useUser } from "@hooks/useUser";
 import AccuracyCard from "./AccuracyCard";
 import LastScoreCard from "./LastScoreCard";
-import { useUser } from "../../../../hooks/useUser";
 
 export default function AnalyticsPanel() {
   const { user } = useUser();

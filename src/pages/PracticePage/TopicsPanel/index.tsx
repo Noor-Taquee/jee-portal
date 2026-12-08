@@ -1,13 +1,13 @@
 import "./style.css";
 
+import { Helmet } from "react-helmet-async";
+import { useSearchParams } from "react-router-dom";
 import {
   useTopicsMap,
   type TopicSubject,
   type TopicUnit,
-} from "../../../hooks/useTopicsMap";
-import { Helmet } from "react-helmet-async";
-import { useSearchParams } from "react-router-dom";
-import ConditionalComponent from "../../../components/ConditionalComponent";
+} from "@hooks/useTopicsMap";
+import ConditionalComponent from "@components/ConditionalComponent";
 import TopicCard from "./TopicCard";
 import SubjectPicker from "./SubjectPicker";
 import TopicsLoader from "./TopicsLoader";

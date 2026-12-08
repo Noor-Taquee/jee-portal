@@ -1,8 +1,5 @@
 import "./style.css";
 
-import { useUser } from "../../../hooks/useUser";
-import { useAutoClosePopover } from "../../../hooks/useAutoClosePopover";
-
 import { Link } from "react-router-dom";
 import {
   ChevronRight,
@@ -11,6 +8,8 @@ import {
   SettingsIcon,
   UserCircle2Icon,
 } from "lucide-react";
+import { useUser } from "@hooks/useUser";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 
 export default function SettingsPopover() {
   useAutoClosePopover("settings-popover");
