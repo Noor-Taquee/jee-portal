@@ -1,8 +1,8 @@
 import "./style.css";
 
-import type { SearchQuestion } from "..";
-import { parseType } from "../../../utils/parseQuestion";
 import { EllipsisVerticalIcon } from "lucide-react";
+import { parseType } from "@utils/parseQuestion";
+import type { SearchQuestion } from "..";
 import QuestionActions from "../QuestionActions";
 
 interface Props {

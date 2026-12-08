@@ -1,4 +1,3 @@
-import type { SearchQuestion } from "..";
 import {
   BugIcon,
   SigmaIcon,
@@ -6,7 +5,8 @@ import {
   TextInitialIcon,
   BookmarkPlusIcon,
 } from "lucide-react";
-import { useAutoClosePopover } from "../../../hooks/useAutoClosePopover";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import type { SearchQuestion } from "..";
 
 interface Props {
   question: SearchQuestion;
