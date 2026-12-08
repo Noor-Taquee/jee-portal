@@ -2,17 +2,17 @@ import "./app.css";
 
 import { matchPath, useLocation } from "react-router-dom";
 import { AnimatePresence, LazyMotion, MotionConfig, m } from "framer-motion";
+import NavVisibilityProvider from "@context/NavVisibilityContext/Provider";
 import { useOrientation } from "@hooks/useOrientation";
 import { useSettings } from "@hooks/useSettings";
 import { useUser } from "@hooks/useUser";
-import { NavRoutes } from "@components/NavigationBar/routes";
 import useNavVisibility from "@hooks/useNavVisibility";
-import NavVisibilityProvider from "@context/NavVisibilityContext/Provider";
+import { NavRoutes } from "@components/NavigationBar/routes";
 import NavigationBar from "@components/NavigationBar/index";
 import ShowNavButton from "@components/NavigationBar/ShowNavButton";
-import Layout from "./Layout";
 import ConditionalComponent from "@components/ConditionalComponent";
 import PageLoader from "@components/PageLoader";
+import Layout from "./Layout";
 
 const loadNavigationMotionFeatures = () =>
   import("../components/NavigationBar/motionFeatures").then(
