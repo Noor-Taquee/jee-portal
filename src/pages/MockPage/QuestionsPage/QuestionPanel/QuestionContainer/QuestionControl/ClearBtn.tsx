@@ -1,6 +1,5 @@
-import { useExamSession } from "../../../../../../hooks/useExamSession";
-
-import ActionBtn from "../../../../../../components/ActionBtn";
+import { useExamSession } from "@hooks/useExamSession";
+import ActionBtn from "@components/ActionBtn";
 
 interface ClearBtnProps {
   questionNo: number;

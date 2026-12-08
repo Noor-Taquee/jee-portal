@@ -2,9 +2,8 @@ import "./style.css";
 
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useExamSession } from "../../../hooks/useExamSession";
-
 import { Helmet } from "react-helmet-async";
+import { useExamSession } from "@hooks/useExamSession";
 import QuestionPanel from "./QuestionPanel";
 import Header from "./Header";
 
