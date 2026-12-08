@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer
       id="app-footer"
-      className="app-footer border-t border-slate-800 py-6 mt-auto text-center text-sm text-slate-400"
+      className="app-footer"
     >
       <div className="copyright-div">
         <h2>JEE Portal</h2>
