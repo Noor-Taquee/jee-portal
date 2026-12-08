@@ -1,6 +1,5 @@
-import { useUser } from "@hooks/useUser";
-
 import { Navigate, Outlet } from "react-router-dom";
+import { useUser } from "@hooks/useUser";
 
 interface ProtectedRouteProps {
   requiredRole?: "admin" | "user";
