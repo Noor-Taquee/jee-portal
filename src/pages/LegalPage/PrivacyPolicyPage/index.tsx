@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import DocsSidebar from "../../../components/DocsSidebar";
+import DocsSidebar from "@components/DocsSidebar";
 
 export default function PrivacyPolicyPage() {
   return (
