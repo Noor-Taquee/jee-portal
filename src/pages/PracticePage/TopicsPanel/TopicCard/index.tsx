@@ -1,8 +1,8 @@
 import "./style.css";
 
-import type { Topic } from "../../../../hooks/useTopicsMap";
 import { Link } from "react-router-dom";
 import { ChevronRightIcon } from "lucide-react";
+import type { Topic } from "@hooks/useTopicsMap";
 
 interface Props {
   topic: Topic;
