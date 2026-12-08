@@ -1,6 +1,6 @@
 import "./style.css";
 
-import TextRenderer from "../../TextRenderer";
+import TextRenderer from "@components/TextRenderer";
 
 interface Props {
   content: string;

@@ -4,7 +4,7 @@ import type {
   AppCompatibleQuestion,
   OptionId,
   QuestionOptions,
-} from "../../utils/parseQuestion";
+} from "@utils/parseQuestion";
 import Numpad from "./Numpad";
 import OptionsContainer from "./OptionsContainer";
 import QuestionCard from "./QuestionCard";
