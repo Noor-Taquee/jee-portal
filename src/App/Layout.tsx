@@ -4,54 +4,53 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import PageLoader from "@components/PageLoader";
 import ProtectedRoute from "./ProtectedRoute";
 
-import PageLoader from "../components/PageLoader";
-import PageNotFound404 from "../pages/404";
+import PageNotFound404 from "@pages/404";
 
-const SignupPage = lazy(() => import("../pages/SignupPage"));
-const LoginPage = lazy(() => import("../pages/LoginPage"));
+const SignupPage = lazy(() => import("@pages/SignupPage"));
+const LoginPage = lazy(() => import("@pages/LoginPage"));
 
-const HomePage = lazy(() => import("../pages/HomePage"));
+const HomePage = lazy(() => import("@pages/HomePage"));
 
-const PracticePage = lazy(() => import("../pages/PracticePage"));
-const TopicsPanel = lazy(() => import("../pages/PracticePage/TopicsPanel"));
-const ExamsPanel = lazy(() => import("../pages/PracticePage/ExamsPanel"));
+const PracticePage = lazy(() => import("@pages/PracticePage"));
+const TopicsPanel = lazy(() => import("@pages/PracticePage/TopicsPanel"));
+const ExamsPanel = lazy(() => import("@pages/PracticePage/ExamsPanel"));
 
-const TopicPage = lazy(() => import("../pages/TopicPage"));
+const TopicPage = lazy(() => import("@pages/TopicPage"));
 
-const QuestionPage = lazy(() => import("../pages/QuestionPage"));
+const QuestionPage = lazy(() => import("@pages/QuestionPage"));
 
-const ChangelogPage = lazy(() => import("../pages/ChangelogPage"));
+const ChangelogPage = lazy(() => import("@pages/ChangelogPage"));
 
-const SearchPage = lazy(() => import("../pages/SearchPage"));
+const SearchPage = lazy(() => import("@pages/SearchPage"));
 
-const ProfilePage = lazy(() => import("../pages/ProfilePage"));
+const ProfilePage = lazy(() => import("@pages/ProfilePage"));
 
-const MockPage = lazy(() => import("../pages/MockPage"));
-const StartPage = lazy(() => import("../pages/MockPage/StartPage"));
-const QuestionsPage = lazy(() => import("../pages/MockPage/QuestionsPage"));
-const ResultPage = lazy(() => import("../pages/MockPage/ResultPage"));
+const MockPage = lazy(() => import("@pages/MockPage"));
+const StartPage = lazy(() => import("@pages/MockPage/StartPage"));
+const QuestionsPage = lazy(() => import("@pages/MockPage/QuestionsPage"));
+const ResultPage = lazy(() => import("@pages/MockPage/ResultPage"));
 
-const AdminPage = lazy(() => import("../pages/AdminPage"));
-const AdminContent = lazy(() => import("../pages/AdminPage/AdminContent"));
+const AdminPage = lazy(() => import("@pages/AdminPage"));
+const AdminContent = lazy(() => import("@pages/AdminPage/AdminContent"));
 const UploadQuestionPage = lazy(
-  () => import("../pages/AdminPage/UploadQuestionPage")
+  () => import("@pages/AdminPage/UploadQuestionPage")
 );
 
-const SettingsPage = lazy(() => import("../pages/SettingsPage"));
+const SettingsPage = lazy(() => import("@pages/SettingsPage"));
 const AccountSettings = lazy(
-  () => import("../pages/SettingsPage/AccountSettings")
+  () => import("@pages/SettingsPage/AccountSettings")
 );
 const GeneralSettings = lazy(
-  () => import("../pages/SettingsPage/GeneralSettings")
+  () => import("@pages/SettingsPage/GeneralSettings")
 );
 
-const LegalPage = lazy(() => import("../pages/LegalPage"));
-const DisclaimerPage = lazy(() => import("../pages/LegalPage/DisclaimerPage"));
+const LegalPage = lazy(() => import("@pages/LegalPage"));
+const DisclaimerPage = lazy(() => import("@pages/LegalPage/DisclaimerPage"));
 const TermsOfServicePage = lazy(
-  () => import("../pages/LegalPage/TermsOfServicePage")
+  () => import("@pages/LegalPage/TermsOfServicePage")
 );
 const PrivacyPolicyPage = lazy(
-  () => import("../pages/LegalPage/PrivacyPolicyPage")
+  () => import("@pages/LegalPage/PrivacyPolicyPage")
 );
 
 /** Layout component for the main application structure */
