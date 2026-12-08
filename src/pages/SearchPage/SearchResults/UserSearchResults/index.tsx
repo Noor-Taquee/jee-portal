@@ -1,10 +1,10 @@
 import "./style.css";
 
 import { useEffect, useState } from "react";
+import ConditionalComponent from "@components/ConditionalComponent";
+import PageLoader from "@components/PageLoader";
 import UserSearchCard from "./UserSearchCard";
 import UserSearchError from "./Error";
-import ConditionalComponent from "../../../../components/ConditionalComponent";
-import PageLoader from "../../../../components/PageLoader";
 
 type SearchUser = {
   username: string;

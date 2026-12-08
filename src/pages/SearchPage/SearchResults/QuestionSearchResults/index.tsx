@@ -1,6 +1,7 @@
-import PageLoader from "../../../../components/PageLoader";
-import QuestionSearchCard from "./QuestionSearchCard";
 import "./style.css";
+
+import PageLoader from "@components/PageLoader";
+import QuestionSearchCard from "./QuestionSearchCard";
 
 import { useEffect, useState } from "react";
 
