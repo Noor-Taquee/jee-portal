@@ -1,5 +1,5 @@
 import type { ReviewQuestion, SetQuestion } from "../../index";
-import { useAutoClosePopover } from "../../../../../hooks/useAutoClosePopover";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { CheckIcon } from "lucide-react";
 
 interface Props {

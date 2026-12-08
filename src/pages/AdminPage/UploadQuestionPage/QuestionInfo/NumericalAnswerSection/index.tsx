@@ -4,8 +4,8 @@ import { useState } from "react";
 
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-import InputArea from "../../../../../components/InputArea";
-import InputBox from "../../../../../components/InputBox";
+import InputArea from "@components/InputArea";
+import InputBox from "@components/InputBox";
 
 interface Props {
   question: ReviewQuestion;

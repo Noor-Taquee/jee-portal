@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 
-import type { Topic, Topics } from "../../../../../../hooks/useTopicsMap";
+import type { Topic, Topics } from "@hooks/useTopicsMap";
 import type { ReviewQuestion, SetQuestion } from "../../../index";
 
 import SubjectTopics from "./SubjectTopics";

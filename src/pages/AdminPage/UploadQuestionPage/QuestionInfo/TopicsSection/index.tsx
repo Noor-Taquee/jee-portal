@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { useTopicsMap } from "../../../../../hooks/useTopicsMap";
+import { useTopicsMap } from "@hooks/useTopicsMap";
 
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
