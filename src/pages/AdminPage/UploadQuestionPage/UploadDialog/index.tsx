@@ -3,7 +3,7 @@ import "./style.css";
 import { useEffect, useRef, useState } from "react";
 
 import type { ReviewQuestion } from "..";
-import { USER_SESSION_TOKEN_KEY } from "../../../../context/UserContext/Provider";
+import { USER_SESSION_TOKEN_KEY } from "@context/UserContext/Provider";
 
 import ReviewDialog from "./ReviewDialog";
 import SuccessDialog from "./SuccessDialog";

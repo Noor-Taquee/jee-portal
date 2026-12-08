@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 
-import Task from "../../../../../components/Task";
+import Task from "@components/Task";
 
 interface Props {
   handleUpload: () => void;
