@@ -1,5 +1,6 @@
-import AppLoader from "../AppLoader";
 import "./style.css";
+
+import AppLoader from "@components/AppLoader";
 
 export default function PageLoader() {
   return (
