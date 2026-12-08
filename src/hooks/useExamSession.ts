@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ExamContext } from "../context/ExamContext";
+import { ExamContext } from "@context/ExamContext";
 
 /**
  * Hook to access/modify test data using the `ExamContext`.

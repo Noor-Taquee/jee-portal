@@ -1,6 +1,5 @@
 import { useContext } from "react";
-
-import NavVisibilityContext from "../context/NavVisibilityContext";
+import NavVisibilityContext from "@context/NavVisibilityContext";
 
 export default function useNavVisibility() {
   const context = useContext(NavVisibilityContext);
