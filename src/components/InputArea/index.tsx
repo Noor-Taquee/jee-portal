@@ -1,6 +1,6 @@
 import "./style.css";
 
-import InputBox from "../InputBox";
+import InputBox from "@components/InputBox";
 
 interface props {
   /** Label text that appears on top of input box.  */
