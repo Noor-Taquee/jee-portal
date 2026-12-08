@@ -1,7 +1,7 @@
 import "./style.css";
 
-import { USER_SESSION_TOKEN_KEY } from "../../../../../context/UserContext/Provider";
-import { useFetch } from "../../../../../hooks/useFetch";
+import { USER_SESSION_TOKEN_KEY } from "@context/UserContext/Provider";
+import { useFetch } from "@hooks/useFetch";
 import SessionTable from "./SessionTable";
 
 export type Session = {

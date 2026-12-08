@@ -15,7 +15,7 @@ import PageLoader from "@components/PageLoader";
 import Layout from "./Layout";
 
 const loadNavigationMotionFeatures = () =>
-  import("../components/NavigationBar/motionFeatures").then(
+  import("@components/NavigationBar/motionFeatures").then(
     (module) => module.default
   );
 
