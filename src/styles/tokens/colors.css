@@ -1,0 +1,58 @@
+/*
+--color-x: for texts
+
+--bg-p-x: for common backgrounds.
+
+--bg-h-x: for highlited components.
+
+--bg-s-x: for components that need to be distinct from the background.
+
+--bg-accent-x: for accent colors.
+
+*/
+
+:root {
+  color-scheme: light dark;
+
+  --color-1: light-dark(#0b0b0b, #f0efec);
+  --color-2: light-dark(#52514e, #c3c2b7);
+  --color-3: light-dark(#898781, #898781);
+
+  --bg-p-1: light-dark(#fcfcfc, #151515);
+  --bg-p-2: light-dark(#fafafa, #111111);
+
+  --bg-h-1: light-dark(#ffffff, #202020);
+
+  --bg-s-1: light-dark(#ededed, #343434);
+  --bg-s-2: light-dark(#f0efec, #232323);
+  --bg-s-3: light-dark(#e2e2e2, #292929);
+
+  --accent-1: light-dark(#295c9d, #6da7ec);
+  --accent-bg: light-dark(#295c9d20, #6da7ec20);
+
+  --shadow: light-dark(#1111, #1111);
+
+  --backdrop-1: light-dark(#00000010, #ffffff20);
+
+  --cor-color-1: light-dark(#0b8000, #0fb900);
+  --cor-color-2: light-dark(#0b800020, #0fb90020);
+
+  --inc-color-1: light-dark(#b60000, #ff5050);
+  --inc-color-2: light-dark(#b6000020, #ff505020);
+
+  --rev-color-1: light-dark(#0041b9, #4485ff);
+  --rev-color-2: light-dark(#0041b920, #4485ff20);
+
+  --na-color-1: light-dark(#6f6f6f, #a5a5a5);
+  --na-color-2: light-dark(#6f6f6f20, #a5a5a520);
+
+  --border-1: 1px solid var(--bg-s-3);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
