@@ -1,25 +1,15 @@
-@import "./styles/animations.css";
+@import "@styles/animations.css";
 
-@import "./styles/popover/popover.css";
+@import "@styles/tokens/fonts.css";
+@import "@styles/tokens/colors.css";
 
-@import "./styles/table.css";
+@import "@styles/popover/popover.css";
 
-@import "./styles/button/cta.css";
-@import "./styles/button/toggle-button.css";
-@import "./styles/button/select-button.css";
+@import "@styles/table.css";
 
-:root {
-  --header-1: 400 26px "Inter";
-  --header-2: 400 22px "Inter";
-
-  --text-1: 400 16px "Inter";
-  --text-2: 400 14px "Inter";
-  --text-3: 400 10px "Inter";
-
-  --large-icon: 33px;
-  --medium-icon: 24px;
-  --small-icon: 15px;
-}
+@import "@styles/button/cta.css";
+@import "@styles/button/toggle-button.css";
+@import "@styles/button/select-button.css";
 
 html,
 body,

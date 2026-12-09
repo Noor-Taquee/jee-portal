@@ -11,6 +11,7 @@ export default defineConfig({
       "@context": path.resolve(__dirname, "./src/context"),
       "@utils": path.resolve(__dirname, "./src/utils"),
       "@pages": path.resolve(__dirname, "./src/pages"),
+      "@styles": path.resolve(__dirname, "./src/styles"),
     },
   },
   lint: {
