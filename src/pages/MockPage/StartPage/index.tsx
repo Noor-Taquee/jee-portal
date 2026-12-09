@@ -18,8 +18,8 @@ export default function StartPage() {
         texts={["Create or login to your account first"]}
       >
         <Link
-          to={"/registration"}
-          title="Registration page"
+          to={"/signup"}
+          title="Signup page"
           className="action-btn sec"
         >
           <p>Login</p>

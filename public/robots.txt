@@ -5,6 +5,5 @@ Allow: /legal/
 
 Disallow: /admin/
 Disallow: /exam/
-Disallow: /registration/
 
 Sitemap: https://jee-portal.pages.dev/sitemap.xml
