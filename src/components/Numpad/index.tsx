@@ -1,7 +1,7 @@
 import "./style.css";
 
-import NumpadKey from "./NumpadKey";
 import { DeleteIcon } from "lucide-react";
+import NumpadKey from "./NumpadKey";
 
 const struc = [
   ["1", "2", "3"],
@@ -35,7 +35,7 @@ export default function Numpad({ answer, setAnswer }: NumpadProps) {
                 setAnswer((p) => (p ? p + key : key));
               }}
             >
-              <p>{key}</p>
+              <span>{key}</span>
             </button>
           ));
         })}

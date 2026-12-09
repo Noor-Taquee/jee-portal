@@ -1,7 +1,6 @@
 import "./style.css";
 
-import { useExamSession } from "../../../../hooks/useExamSession";
-
+import { useExamSession } from "@hooks/useExamSession";
 import InfoPanel from "./InfoPanel";
 import QuestionContainer from "./QuestionContainer";
 import QuestionTable from "./QuestionTable";

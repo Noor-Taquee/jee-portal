@@ -1,9 +1,8 @@
 import "./style.css";
 
 import { useState } from "react";
-import { useExamSession } from "../../../../hooks/useExamSession";
 import { useNavigate } from "react-router-dom";
-
+import { useExamSession } from "@hooks/useExamSession";
 import PaswwordInput from "./PasswordInput";
 import UsernameInput from "./UsernameInput";
 
@@ -39,7 +38,7 @@ export default function LoginForm() {
             navigate("/exam/questions");
           }}
         >
-          <p>Start Test</p>
+          <span>Start Test</span>
         </button>
 
         <p id="test-time">00:00:00</p>

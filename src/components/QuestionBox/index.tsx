@@ -1,5 +1,6 @@
-import { SquareText } from "lucide-react";
 import "./style.css";
+
+import { SquareText } from "lucide-react";
 
 interface QuestionBoxProps {
   number: number | string;
@@ -31,7 +32,7 @@ export default function QuestionBox({
       inert={ariaHidden ?? false}
     >
       {className === "ans-marked-for-review" && <SquareText />}
-      <p>{number}</p>
+      <span>{number}</span>
     </button>
   );
 }

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { UserContext, type User } from ".";
 
 export const USER_NAME_KEY = "user:username";
@@ -73,7 +72,7 @@ export default function UserProvider({ children }: UserProviderProps) {
       .catch(() => {
         localStorage.removeItem(USER_NAME_KEY);
         localStorage.removeItem(USER_SESSION_TOKEN_KEY);
-        navigate("/registration");
+        navigate("/login");
       })
       .finally(() => {
         setLoadingSession(false);

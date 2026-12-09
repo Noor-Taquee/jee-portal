@@ -1,4 +1,4 @@
-import ActionBtn from "../../../../components/ActionBtn";
+import ActionBtn from "@components/ActionBtn";
 
 interface Props {
   submitExam: () => void;

@@ -1,6 +1,6 @@
 import "./style.css";
 
-import InputBox from "../InputBox";
+import InputBox from "@components/InputBox";
 
 interface props {
   /** Label text that appears on top of input box.  */
@@ -16,8 +16,10 @@ interface props {
 export default function InputArea({ label, children, error }: props) {
   return (
     <div className="input-area">
-      <p className="label">{label}</p>
-      <InputBox>{children}</InputBox>
+      <label>
+        {label}
+        <InputBox>{children}</InputBox>
+      </label>
       {error && <span className="error-text">{error}</span>}
     </div>
   );

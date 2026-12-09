@@ -4,8 +4,8 @@ import { useState } from "react";
 
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-import InputArea from "../../../../../components/InputArea";
-import InputBox from "../../../../../components/InputBox";
+import InputArea from "@components/InputArea";
+import InputBox from "@components/InputBox";
 
 interface Props {
   question: ReviewQuestion;
@@ -62,7 +62,7 @@ export default function NumericalAnswerSection({
           });
         }}
       >
-        <p>Save</p>
+        <span>Save</span>
       </button>
     </div>
   );

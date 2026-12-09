@@ -10,7 +10,7 @@ export default function ErrorPage() {
       <p>We couldn&apos;t load the release notes. Please try again later.</p>
       <Link
         to="/"
-        className="cta-1"
+        className="cta cta-1"
       >
         <p>Go back home</p>
       </Link>

@@ -1,8 +1,7 @@
-import type { OptionData, OptionID } from "../../../../../../../core/question";
-
 import "./style.css";
 
-import TextRenderer from "../../../../../../../components/TextRenderer";
+import type { OptionData, OptionID } from "@/core/question";
+import TextRenderer from "@components/TextRenderer";
 
 interface OptionDivProps {
   option: OptionData;

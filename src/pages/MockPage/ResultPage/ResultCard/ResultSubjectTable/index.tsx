@@ -1,6 +1,6 @@
 import "./style.css";
 
-import type { ResultMarks } from "../../../../../core/result";
+import type { ResultMarks } from "@/core/result";
 
 interface ResultSubjectTableProps {
   marks: ResultMarks;

@@ -1,13 +1,11 @@
 import "./style.css";
 
 import { m } from "framer-motion";
-import { useUser } from "../../hooks/useUser";
-
+import { useUser } from "@hooks/useUser";
 import ButtonContainer from "./ButtonContainer";
 import NavigationHeader from "./NavigationHeader";
 import AccountButton from "./AccountButton";
 import SettingsPopover from "./SettingsPopover";
-import AppearancePopover from "./SettingsPopover/AppearancePopover";
 import KnowMorePopover from "./SettingsPopover/KnowMorePopover";
 
 export default function NavigationBar() {
@@ -27,7 +25,6 @@ export default function NavigationBar() {
       <ButtonContainer />
 
       <SettingsPopover />
-      <AppearancePopover />
       <KnowMorePopover />
 
       <AccountButton />

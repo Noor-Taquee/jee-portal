@@ -1,7 +1,6 @@
 import "./style.css";
 
 import { useEffect, useState } from "react";
-
 import AnimatedDigit from "./AnimatedDigit";
 
 interface TimeLeft {

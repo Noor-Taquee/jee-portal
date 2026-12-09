@@ -1,6 +1,6 @@
 import "./style.css";
 
-import AppLogo from "../../AppLogo";
+import AppLogo from "@components/AppLogo";
 import CloseButton from "./CloseButton";
 
 export default function NavigationHeader() {

@@ -1,6 +1,6 @@
 import "./style.css";
 
-import QuestionBox from "../../../../../components/QuestionBox";
+import QuestionBox from "@components/QuestionBox";
 
 /** Panel which shows data of what a `QuestionBox` looks for different states. */
 export default function InfoPanel() {

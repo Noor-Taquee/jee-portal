@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { SettingsContext } from "../context/SettingsContext";
+import { SettingsContext } from "@context/SettingsContext";
 
 /**
  * Hook to access/modify app settings using the `SettingsContext`.

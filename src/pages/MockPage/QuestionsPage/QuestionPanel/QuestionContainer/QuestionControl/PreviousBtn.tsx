@@ -1,5 +1,5 @@
-import ActionBtn from "../../../../../../components/ActionBtn";
 import { ChevronLeft } from "lucide-react";
+import ActionBtn from "@components/ActionBtn";
 
 interface PreviousBtnProps {
   questionNo: number;

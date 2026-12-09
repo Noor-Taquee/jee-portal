@@ -52,7 +52,7 @@ const SessionTable = ({ sessions }: Props) => {
                     setSelectedSession(session.session_token);
                   }}
                 >
-                  <p>logout</p>
+                  <span>logout</span>
                 </button>
               </td>
             </tr>

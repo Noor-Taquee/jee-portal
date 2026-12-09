@@ -1,0 +1,78 @@
+.feature-nav {
+  position: fixed;
+  z-index: 99;
+  inset: 0;
+
+  height: 60px;
+  width: 90%;
+
+  margin: 8px auto;
+  padding: 16px;
+
+  border: none;
+  border-radius: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background-color: #ffffff10;
+  backdrop-filter: blur(14px);
+
+  div.button-container {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+.feature-brand {
+  padding: 0px 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  > .app-logo {
+    margin-top: -1px;
+  }
+
+  > span {
+    font-weight: 500;
+  }
+}
+
+.registration-button {
+  --height: 34px;
+
+  flex-shrink: 0;
+  width: fit-content;
+  height: var(--height);
+
+  padding: 0px 18px;
+
+  border: none;
+  border-radius: calc(var(--height) / 2);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    font: var(--text-2);
+  }
+}
+
+.registration-button.login {
+  &:hover {
+    background-color: var(--bg-s-2);
+  }
+}
+
+.registration-button.signup {
+  background-color: var(--accent-1);
+
+  span {
+    color: var(--bg-p-1);
+  }
+}

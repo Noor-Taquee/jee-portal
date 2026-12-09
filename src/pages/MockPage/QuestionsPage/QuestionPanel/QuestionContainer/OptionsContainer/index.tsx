@@ -1,9 +1,7 @@
-import type { OptionData } from "../../../../../../core/question";
-
 import "./style.css";
 
+import type { OptionData, OptionID } from "@/core/question";
 import OptionDiv from "./OptionDiv";
-import type { OptionID } from "../../../../../../core/question";
 
 interface OptionsContainerProps {
   options: OptionData[];

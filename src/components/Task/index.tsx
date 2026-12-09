@@ -23,6 +23,7 @@ export default function Task({
       className="review-task"
     >
       <button
+        type="button"
         className={`checkbox ${checked ? "checked" : ""}`}
         role="checkbox"
         aria-checked={checked}

@@ -2,22 +2,20 @@ import "./app.css";
 
 import { matchPath, useLocation } from "react-router-dom";
 import { AnimatePresence, LazyMotion, MotionConfig, m } from "framer-motion";
-import { useOrientation } from "../hooks/useOrientation";
-import { useSettings } from "../hooks/useSettings";
-import { useUser } from "../hooks/useUser";
-import useNavVisibility from "../hooks/useNavVisibility";
-import NavVisibilityProvider from "../context/NavVisibilityContext/Provider";
-
-import { NavRoutes } from "../components/NavigationBar/routes";
-
-import NavigationBar from "../components/NavigationBar/index";
-import ShowNavButton from "../components/NavigationBar/ShowNavButton";
-import SessionRestoreScreen from "../components/SessionRestoreScreen/index";
+import NavVisibilityProvider from "@context/NavVisibilityContext/Provider";
+import { useOrientation } from "@hooks/useOrientation";
+import { useSettings } from "@hooks/useSettings";
+import { useUser } from "@hooks/useUser";
+import useNavVisibility from "@hooks/useNavVisibility";
+import { NavRoutes } from "@components/NavigationBar/routes";
+import NavigationBar from "@components/NavigationBar/index";
+import ShowNavButton from "@components/NavigationBar/ShowNavButton";
+import ConditionalComponent from "@components/ConditionalComponent";
+import PageLoader from "@components/PageLoader";
 import Layout from "./Layout";
-import ConditionalComponent from "../components/ConditionalComponent";
 
 const loadNavigationMotionFeatures = () =>
-  import("../components/NavigationBar/motionFeatures").then(
+  import("@components/NavigationBar/motionFeatures").then(
     (module) => module.default
   );
 
@@ -36,13 +34,12 @@ export default function App() {
   return (
     <div
       id="app"
-      data-theme={appSettings.theme}
       data-orientation={orientation}
       className={appSettings.simpleMode ? "original-ui" : ""}
     >
       <ConditionalComponent
         show={!loadingSession}
-        fallback={<SessionRestoreScreen />}
+        fallback={<PageLoader />}
       >
         <NavVisibilityProvider
           pathname={location.pathname}

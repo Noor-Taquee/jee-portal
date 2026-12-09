@@ -1,7 +1,7 @@
 import "./style.css";
 
+import type { OptionId, QuestionOptions } from "@utils/parseQuestion";
 import OptionDiv from "./OptionDiv";
-import type { OptionId, QuestionOptions } from "../../../utils/parseQuestion";
 
 interface Props {
   options: QuestionOptions;

@@ -1,7 +1,6 @@
 import "./style.css";
 
-import InstituteLogo from "../../../../components/InstituteLogo";
-
+import InstituteLogo from "@components/InstituteLogo";
 import Timer from "./Timer";
 import SubmitButton from "./SubmitButton";
 

@@ -67,7 +67,7 @@
 
   background-color: var(--bg-p-2);
 
-  > p {
+  > span {
     font: var(--font);
   }
 }

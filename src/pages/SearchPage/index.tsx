@@ -1,5 +1,4 @@
 import { useSearchParams } from "react-router-dom";
-
 import { Helmet } from "react-helmet-async";
 import { ChevronsUpDownIcon } from "lucide-react";
 import SearchBar from "./SearchBar";
@@ -27,7 +26,7 @@ export default function SearchPage() {
           popoverTarget="search-filter-popover"
           style={{ anchorName: "--search-filter-popover-anchor" }}
         >
-          <p>{searchType}</p>
+          <span>{searchType}</span>
           <ChevronsUpDownIcon />
         </button>
         <SearchFilterPopover />

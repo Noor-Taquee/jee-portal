@@ -1,5 +1,5 @@
 .input-box {
-  --innner-height: 44px;
+  --innner-height: 40px;
 
   position: relative;
 
@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
 
-  &:has(input:focus-within) {
+  &:has(input:focus) {
     outline: 2px solid var(--accent-1);
   }
 
@@ -22,6 +22,13 @@
 
     display: grid;
     place-items: center;
+
+    span {
+      font: var(--text-2);
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: var(--color-2);
+    }
 
     .lucide {
       --size: 22px;
@@ -34,7 +41,7 @@
     min-width: 0;
     height: 100%;
 
-    padding: 0px 6px;
+    padding: 0px 10px;
 
     outline: none;
     border: none;
@@ -68,6 +75,16 @@
 
     display: grid;
     place-items: center;
+
+    span {
+      font: var(--text-2);
+      color: var(--color-2);
+    }
+
+    .lucide {
+      --size: 18px;
+      stroke: var(--color-2);
+    }
 
     &:focus,
     &:hover {

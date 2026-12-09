@@ -6,14 +6,14 @@ export default function Footer() {
   return (
     <footer
       id="app-footer"
-      className="app-footer border-t border-slate-800 py-6 mt-auto text-center text-sm text-slate-400"
+      className="app-footer"
     >
       <div className="copyright-div">
         <h2>JEE Portal</h2>
         <p id="copyright">&copy; 2026 JEE Portal. All rights reserved.</p>
       </div>
 
-      <div>
+      <div id="link-box-wrapper">
         <div className="link-container">
           <strong>Terms and Policies</strong>
           <div className="link-scroll">
@@ -40,12 +40,12 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-      </div>
 
-      <div className="link-container">
-        <strong>Updates</strong>
-        <div className="link-scroll">
-          <Link to="/changelog">Changelog</Link>
+        <div className="link-container">
+          <strong>Updates</strong>
+          <div className="link-scroll">
+            <Link to="/changelog">Changelog</Link>
+          </div>
         </div>
       </div>
     </footer>

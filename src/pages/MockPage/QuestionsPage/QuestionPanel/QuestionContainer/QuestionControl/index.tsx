@@ -1,7 +1,6 @@
-import type { OptionID } from "../../../../../../core/question";
-
 import "./style.css";
 
+import type { OptionID } from "@/core/question";
 import AMFRBtn from "./AMFRBtn";
 import ClearBtn from "./ClearBtn";
 import MFRBtn from "./MFRBtn";

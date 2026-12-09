@@ -1,4 +1,4 @@
-import type { Topic } from "../../../../../../hooks/useTopicsMap";
+import type { Topic } from "@hooks/useTopicsMap";
 
 interface Props {
   subjectName: string;
@@ -29,7 +29,7 @@ export default function SubjectTopics({
           }}
           key={`${topic.subject}-${topic.name}`}
         >
-          {topic.name}
+          <span>{topic.name}</span>
         </button>
       ))}
     </div>

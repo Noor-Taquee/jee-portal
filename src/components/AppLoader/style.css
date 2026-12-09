@@ -1,0 +1,62 @@
+.app-loader {
+  --size: 48px;
+
+  flex-shrink: 0;
+  aspect-ratio: 62 / 63;
+  width: var(--size);
+
+  display: inline-block;
+
+  color: var(--color-1);
+}
+
+.app-loader svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.app-loader__arch {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+}
+
+.app-loader__track {
+  opacity: 0.16;
+}
+
+.app-loader__door {
+  fill: currentColor;
+}
+
+/* Short bright segment runs up and over, then rewinds (alternate).
+   It travels past both terminals so the arch ends clip it flat,
+   and the strong ease makes it look pressed against the end. */
+.app-loader__chase {
+  stroke-dasharray: 20 200;
+  stroke-dashoffset: 12;
+  animation: app-loader-chase 1.3s cubic-bezier(0.7, 0, 0.3, 1) infinite
+    alternate;
+}
+
+@keyframes app-loader-chase {
+  from {
+    stroke-dashoffset: 12;
+  }
+  to {
+    stroke-dashoffset: -92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-loader__chase {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  .app-loader__track {
+    opacity: 0;
+  }
+}

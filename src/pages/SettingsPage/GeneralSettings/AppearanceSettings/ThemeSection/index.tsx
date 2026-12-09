@@ -1,6 +1,5 @@
-import { useSettings } from "../../../../../hooks/useSettings";
-
 import { ChevronsUpDownIcon } from "lucide-react";
+import { useSettings } from "@hooks/useSettings";
 import SettingsThemePopover from "./SettingsThemePopover";
 
 export default function ThemeSection() {
@@ -19,7 +18,7 @@ export default function ThemeSection() {
           popoverTarget="settings-theme-popover"
           style={{ anchorName: "--settings-theme-popover-anchor" }}
         >
-          <p>{settings.theme}</p>
+          <span>{settings.theme}</span>
           <ChevronsUpDownIcon />
         </button>
         <SettingsThemePopover />

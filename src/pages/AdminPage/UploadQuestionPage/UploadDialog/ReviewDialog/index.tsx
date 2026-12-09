@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 
-import Task from "../../../../../components/Task";
+import Task from "@components/Task";
 
 interface Props {
   handleUpload: () => void;
@@ -63,19 +63,19 @@ export default function ReviewDialog({ discard, handleUpload }: Props) {
 
       <div className="button-container">
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={discard}
         >
-          <p>Discard</p>
+          <span>Discard</span>
         </button>
         <button
-          className="cta-1"
+          className="cta cta-1"
           onClick={handleUpload}
           disabled={
             !reviewChecklist.originality || !reviewChecklist.correctness
           }
         >
-          <p>Upload</p>
+          <span>Upload</span>
         </button>
       </div>
     </div>

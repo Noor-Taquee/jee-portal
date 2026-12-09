@@ -1,0 +1,35 @@
+import { useState } from "react";
+import AccountDeleteDialog from "./AccountDeleteDialog";
+
+const DeletionSection = () => {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  return (
+    <section className="settings-section value-based">
+      <div className="settings-property">
+        <p>Account Deletion</p>
+        <small>Permanently delete your account</small>
+      </div>
+
+      <div className="settings-value">
+        <button
+          aria-label="Delete"
+          className="cta cta-2 danger"
+          onClick={() => setDialogOpen(true)}
+        >
+          <span>Delete</span>
+        </button>
+      </div>
+
+      <AccountDeleteDialog
+        dialogOpen={dialogOpen}
+        setDialogOpen={setDialogOpen}
+        isDeleting={isDeleting}
+        setIsDeleting={setIsDeleting}
+      />
+    </section>
+  );
+};
+
+export default DeletionSection;

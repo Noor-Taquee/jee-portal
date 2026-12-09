@@ -1,55 +1,56 @@
 import { lazy, Suspense } from "react";
-
 import { Navigate, Route, Routes } from "react-router-dom";
+
+import PageLoader from "@components/PageLoader";
 import ProtectedRoute from "./ProtectedRoute";
 
-import PageLoader from "../components/PageLoader";
-import PageNotFound404 from "../pages/404";
+import PageNotFound404 from "@pages/404";
 
-const HomePage = lazy(() => import("../pages/HomePage"));
+const SignupPage = lazy(() => import("@pages/SignupPage"));
+const LoginPage = lazy(() => import("@pages/LoginPage"));
 
-const PracticePage = lazy(() => import("../pages/PracticePage"));
-const ByTopic = lazy(() => import("../pages/PracticePage/ByTopic"));
-const TopicQuestions = lazy(
-  () => import("../pages/PracticePage/TopicQuestions")
-);
+const HomePage = lazy(() => import("@pages/HomePage"));
 
-const QuestionPage = lazy(() => import("../pages/QuestionPage"));
+const PracticePage = lazy(() => import("@pages/PracticePage"));
+const TopicsPanel = lazy(() => import("@pages/PracticePage/TopicsPanel"));
+const ExamsPanel = lazy(() => import("@pages/PracticePage/ExamsPanel"));
 
-const ChangelogPage = lazy(() => import("../pages/ChangelogPage"));
+const TopicPage = lazy(() => import("@pages/TopicPage"));
 
-const RegistrationPage = lazy(() => import("../pages/RegistrationPage"));
+const QuestionPage = lazy(() => import("@pages/QuestionPage"));
 
-const SearchPage = lazy(() => import("../pages/SearchPage"));
+const ChangelogPage = lazy(() => import("@pages/ChangelogPage"));
 
-const ProfilePage = lazy(() => import("../pages/ProfilePage"));
+const SearchPage = lazy(() => import("@pages/SearchPage"));
 
-const MockPage = lazy(() => import("../pages/MockPage"));
-const StartPage = lazy(() => import("../pages/MockPage/StartPage"));
-const QuestionsPage = lazy(() => import("../pages/MockPage/QuestionsPage"));
-const ResultPage = lazy(() => import("../pages/MockPage/ResultPage"));
+const ProfilePage = lazy(() => import("@pages/ProfilePage"));
 
-const AdminPage = lazy(() => import("../pages/AdminPage"));
-const AdminContent = lazy(() => import("../pages/AdminPage/AdminContent"));
+const MockPage = lazy(() => import("@pages/MockPage"));
+const StartPage = lazy(() => import("@pages/MockPage/StartPage"));
+const QuestionsPage = lazy(() => import("@pages/MockPage/QuestionsPage"));
+const ResultPage = lazy(() => import("@pages/MockPage/ResultPage"));
+
+const AdminPage = lazy(() => import("@pages/AdminPage"));
+const AdminContent = lazy(() => import("@pages/AdminPage/AdminContent"));
 const UploadQuestionPage = lazy(
-  () => import("../pages/AdminPage/UploadQuestionPage")
+  () => import("@pages/AdminPage/UploadQuestionPage")
 );
 
-const SettingsPage = lazy(() => import("../pages/SettingsPage"));
+const SettingsPage = lazy(() => import("@pages/SettingsPage"));
 const AccountSettings = lazy(
-  () => import("../pages/SettingsPage/AccountSettings")
+  () => import("@pages/SettingsPage/AccountSettings")
 );
 const GeneralSettings = lazy(
-  () => import("../pages/SettingsPage/GeneralSettings")
+  () => import("@pages/SettingsPage/GeneralSettings")
 );
 
-const LegalPage = lazy(() => import("../pages/LegalPage"));
-const DisclaimerPage = lazy(() => import("../pages/LegalPage/DisclaimerPage"));
+const LegalPage = lazy(() => import("@pages/LegalPage"));
+const DisclaimerPage = lazy(() => import("@pages/LegalPage/DisclaimerPage"));
 const TermsOfServicePage = lazy(
-  () => import("../pages/LegalPage/TermsOfServicePage")
+  () => import("@pages/LegalPage/TermsOfServicePage")
 );
 const PrivacyPolicyPage = lazy(
-  () => import("../pages/LegalPage/PrivacyPolicyPage")
+  () => import("@pages/LegalPage/PrivacyPolicyPage")
 );
 
 /** Layout component for the main application structure */
@@ -61,6 +62,15 @@ export default function Layout() {
           <Route
             index
             element={<HomePage />}
+          />
+
+          <Route
+            path="/signup"
+            element={<SignupPage />}
+          />
+          <Route
+            path="/login"
+            element={<LoginPage />}
           />
 
           <Route
@@ -78,21 +88,23 @@ export default function Layout() {
             />
             <Route
               path="topics"
-              element={<ByTopic />}
-            />
-            <Route
-              path="topics/:topic"
-              element={<TopicQuestions />}
+              element={<TopicsPanel />}
             />
             <Route
               path="exams"
-              element={<div></div>}
-            />
-            <Route
-              path="exams/:examId"
-              element={<div></div>}
+              element={<ExamsPanel />}
             />
           </Route>
+
+          <Route
+            path="topic/:topic"
+            element={<TopicPage />}
+          />
+
+          <Route
+            path="exam/:examId"
+            element={<div></div>}
+          />
 
           <Route
             path="/question/:questionId"
@@ -102,11 +114,6 @@ export default function Layout() {
           <Route
             path="/changelog"
             element={<ChangelogPage />}
-          />
-
-          <Route
-            path="/registration/*"
-            element={<RegistrationPage />}
           />
 
           <Route
