@@ -72,7 +72,7 @@ export default function UserProvider({ children }: UserProviderProps) {
       .catch(() => {
         localStorage.removeItem(USER_NAME_KEY);
         localStorage.removeItem(USER_SESSION_TOKEN_KEY);
-        navigate("/registration");
+        navigate("/login");
       })
       .finally(() => {
         setLoadingSession(false);
