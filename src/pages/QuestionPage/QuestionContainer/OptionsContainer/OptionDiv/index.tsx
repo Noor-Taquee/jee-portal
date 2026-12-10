@@ -11,13 +11,14 @@ interface Props {
   >;
 }
 
-export default function OptionDiv({
+const OptionDiv = ({
   option,
   selected,
   setSelectedOption,
-}: Props) {
+}: Props) => {
   return (
     <div
+      tabIndex={0}
       role="menuitemradio"
       aria-checked={selected ? "true" : "false"}
       className={`option-div ${selected ? "selected" : ""}`}
@@ -25,13 +26,15 @@ export default function OptionDiv({
         setSelectedOption(option.id);
       }}
     >
-      <button
+      <span
         role="radio"
         className="option-radio"
       >
-        <span>{option.id}</span>
-      </button>
+        {option.id}
+      </span>
       <TextRenderer content={option.content} />
     </div>
   );
 }
+
+export default OptionDiv;
