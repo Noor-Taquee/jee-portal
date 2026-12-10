@@ -6,6 +6,9 @@ const Nav = () => {
       <button>
         <span>Solution</span>
       </button>
+      <button>
+        <span>Queue</span>
+      </button>
     </nav>
   );
 }
