@@ -1,7 +1,9 @@
 #question-container {
+  flex-shrink: 0;
   width: 100%;
-  max-width: 920px;
+  max-width: 600px;
   height: 100%;
+  max-height: 90dvh;
 
   overflow: auto;
 
