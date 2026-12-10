@@ -1,0 +1,38 @@
+import "./style.css";
+
+import { CheckIcon, XIcon } from "lucide-react";
+import type { AppCompatibleQuestion } from "@utils/parseQuestion";
+
+interface Props {
+  question: AppCompatibleQuestion;
+  selectedAnswer: AppCompatibleQuestion["correct_answer"] | null;
+}
+
+const ResultPanel = ({ question, selectedAnswer }: Props) => {
+  const isCorrect = selectedAnswer === question.correct_answer;
+
+  return (
+    <div
+      id="answer-panel"
+      className={selectedAnswer && isCorrect ? "correct" : "incorrect"}
+    >
+      {isCorrect ? (
+        <div>
+          <span className="status-icon">
+            <CheckIcon />
+          </span>
+          <p>Correct Answer</p>
+        </div>
+      ) : (
+        <div>
+          <span className="status-icon">
+            <XIcon />
+          </span>
+          <p>Incorrect Answer</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default ResultPanel;
