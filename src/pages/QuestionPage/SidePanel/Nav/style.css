@@ -1,0 +1,23 @@
+#question-side-panel > nav {
+  width: 100%;
+  padding: 0em 0em .5em;
+
+  display: flex;
+  justify-content: space-evenly;
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+
+    padding: 1em 2em;
+
+    border-radius: 0em;
+    border-bottom: 2px solid var(--color-2);
+
+    background-color: var(--bg-s-1);
+
+    span {
+      font: var(--text-2);
+    }
+  }
+}
