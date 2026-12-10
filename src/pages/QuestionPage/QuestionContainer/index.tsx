@@ -5,8 +5,8 @@ import type {
   OptionId,
   QuestionOptions,
 } from "@utils/parseQuestion";
-import Numpad from "./Numpad";
-import OptionsContainer from "./OptionsContainer";
+import Numpad from "@components/AnswerInput/Numpad";
+import OptionsContainer from "@components/AnswerInput/OptionsContainer";
 import QuestionCard from "./QuestionCard";
 import QuestionHeader from "./QuestionHeader";
 
