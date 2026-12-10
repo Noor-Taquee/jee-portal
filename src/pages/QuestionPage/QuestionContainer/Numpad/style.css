@@ -3,7 +3,6 @@
   --pad: .5em;
   --i-rad: calc(var(--rad) - var(--pad));
   --key-height: 3em;
-  --key-width: 71px;
 
   --font: var(--text-1);
 
@@ -61,7 +60,7 @@
   touch-action: manipulation;
 
   height: var(--key-height);
-  width: var(--key-width);
+  width: 100%;
 
   border: 1px solid var(--color-3);
   border-radius: var(--i-rad);
@@ -69,7 +68,7 @@
   display: grid;
   place-items: center;
 
-  background-color: var(--bg-s-1);
+  background-color: var(--bg-p-3);
 
   transition: transform 50ms ease-out;
 
