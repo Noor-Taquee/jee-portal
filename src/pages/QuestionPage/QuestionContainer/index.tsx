@@ -11,6 +11,8 @@ import QuestionCard from "./QuestionCard";
 import QuestionHeader from "./QuestionHeader";
 
 interface Props {
+  checked: boolean;
+  setChecked: React.Dispatch<React.SetStateAction<boolean>>,
   selectedAnswer: AppCompatibleQuestion["correct_answer"] | null;
   setSelectedAnswer: React.Dispatch<
     React.SetStateAction<Props["selectedAnswer"]>
@@ -19,6 +21,8 @@ interface Props {
 }
 
 export default function QuestionContainer({
+  checked,
+  setChecked,
   question,
   selectedAnswer,
   setSelectedAnswer,
@@ -40,6 +44,17 @@ export default function QuestionContainer({
           setSelectedAnswer={setSelectedAnswer}
         />
       )}
+
+      <div className="question-control">
+        <button
+          aria-label="Check answer"
+          className="cta cta-1"
+          onClick={() => setChecked(true)}
+          disabled={checked}
+        >
+          <span>{selectedAnswer ? "Check answer" : "Show answer"}</span>
+        </button>
+      </div>
     </div>
   );
 }
