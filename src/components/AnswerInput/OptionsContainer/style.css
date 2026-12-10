@@ -2,7 +2,7 @@
   width: 100%;
   height: fit-content;
 
-  margin: 12px auto;
+  margin: 12px auto auto;
   padding: 12px;
 
   display: flex;
