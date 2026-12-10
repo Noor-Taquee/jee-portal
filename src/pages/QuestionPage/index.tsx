@@ -7,7 +7,7 @@ import { parseQuestion } from "@utils/parseQuestion";
 import QuestionLoading from "./QuestionLoading";
 import QuestionError from "./QuestionError";
 import QuestionContainer from "./QuestionContainer";
-import ResultPanel from "./ResultPanel";
+import SidePanel from "./SidePanel";
 
 type Result = {
   question: {
@@ -54,13 +54,6 @@ export default function QuestionPage() {
         question={question}
       />
 
-      {checked && (
-        <ResultPanel
-          selectedAnswer={selectedAnswer}
-          question={question}
-        />
-      )}
-
       <div className="question-control">
         <button
           aria-label="Check answer"
@@ -71,6 +64,12 @@ export default function QuestionPage() {
           <span>{selectedAnswer ? "Check answer" : "Show answer"}</span>
         </button>
       </div>
+
+      <SidePanel
+        checked={checked}
+        question={question}
+        selectedAnswer={selectedAnswer}
+      />
     </div>
   );
 }
