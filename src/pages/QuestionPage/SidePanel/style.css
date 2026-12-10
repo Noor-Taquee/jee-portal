@@ -1,0 +1,16 @@
+#question-side-panel {
+  flex-shrink: 0;
+  width: 95%;
+  max-width: 95dvw;
+  height: 95dvh;
+
+  margin: 1em auto;
+
+  border: var(--border-1);
+  border-radius: 1em;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--bg-p-2);
+}
