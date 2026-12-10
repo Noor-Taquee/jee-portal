@@ -8,6 +8,7 @@
 
   height: fit-content;
   width: fit-content;
+  min-width: 12em;
 
   margin: 2em auto auto;
   padding: var(--pad);
@@ -32,13 +33,14 @@
 
   overflow: hidden;
 
-  padding: 0 .5em;
+  padding: 0 1em;
 
   outline: none;
   border: 1px solid var(--color-3);
   border-radius: var(--i-rad);
 
   background-color: var(--bg-p-2);
+  box-shadow: inset 0px 0px 8px .4em var(--shadow);
 
   font: var(--font);
 }
@@ -69,6 +71,8 @@
   place-items: center;
 
   background-color: var(--bg-p-3);
+
+  box-shadow: inset 0px 0px 8px .4em var(--shadow);
 
   transition: transform 50ms ease-out;
 
