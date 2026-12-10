@@ -9,15 +9,15 @@
   padding: .75em;
 
   border: var(--border-1);
-  border-radius: .75em;
+  border-radius: 1em;
 
   display: flex;
   align-items: center;
   gap: .75em;
 
   transition:
-    border-color 250ms ease-out,
-    border-radius 250ms ease-out;
+    border-color 150ms ease-out,
+    border-radius 150ms ease-out;
 
   p {
     font-size: var(--text-size);
