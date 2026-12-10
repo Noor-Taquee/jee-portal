@@ -49,21 +49,12 @@ export default function QuestionPage() {
       className="app-panel"
     >
       <QuestionContainer
+        checked={checked}
+        setChecked={setChecked}
         selectedAnswer={selectedAnswer}
         setSelectedAnswer={setSelectedAnswer}
         question={question}
       />
-
-      <div className="question-control">
-        <button
-          aria-label="Check answer"
-          className="cta cta-1"
-          onClick={() => setChecked(true)}
-          disabled={checked}
-        >
-          <span>{selectedAnswer ? "Check answer" : "Show answer"}</span>
-        </button>
-      </div>
 
       <SidePanel
         checked={checked}
