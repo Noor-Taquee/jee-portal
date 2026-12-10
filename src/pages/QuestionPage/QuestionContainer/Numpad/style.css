@@ -52,7 +52,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-auto-flow: row;
-  gap: .25em;
+  gap: .35em;
 }
 
 .numpad-key {
