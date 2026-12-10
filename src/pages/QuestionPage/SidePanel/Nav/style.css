@@ -1,6 +1,8 @@
 #question-side-panel > nav {
   width: 100%;
   padding: 0em 0em .5em;
+  overflow-x: auto;
+  overflow-y: hidden;
 
   display: flex;
   justify-content: space-evenly;
@@ -9,6 +11,7 @@
     cursor: pointer;
     touch-action: manipulation;
 
+    flex-grow: 1;
     padding: 1em 2em;
 
     border-radius: 0em;
