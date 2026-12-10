@@ -15,6 +15,10 @@
   align-items: center;
   gap: .75em;
 
+  transition:
+    border-color 250ms ease-out,
+    border-radius 250ms ease-out;
+
   p {
     font-size: var(--text-size);
   }
@@ -43,19 +47,15 @@
 
   background-color: var(--bg-s-1);
 
-  span {
-    margin-left: 2px;
-    font: var(--text-1);
-    color: var(--color-2);
-  }
+  transition: background-color 150ms ease-out;
+
+  font: var(--text-1);
+  color: var(--color-2);
 }
 
 .option-div.selected .option-radio {
   background-color: var(--color-1);
-
-  span {
-    color: var(--bg-p-1);
-  }
+  color: var(--bg-p-1);
 }
 
 [data-orientation="portrait"] .option-ratio {
