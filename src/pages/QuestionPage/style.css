@@ -1,3 +1,15 @@
+#question-page {
+  padding: 0;
+
+  overflow-y: auto;
+}
+
+@media (orientation: landscape) {
+  #question-page {
+    flex-direction: row;
+  }
+}
+
 div.question-control {
   padding: .5em 0em;
 
