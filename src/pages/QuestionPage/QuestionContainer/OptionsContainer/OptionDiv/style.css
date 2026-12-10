@@ -19,10 +19,6 @@
     border-color 150ms ease-out,
     border-radius 150ms ease-out;
 
-  p {
-    font-size: var(--text-size);
-  }
-
   &.selected {
     border-radius: 1.75em;
     outline: 2px solid var(--color-1);
