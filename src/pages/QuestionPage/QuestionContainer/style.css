@@ -1,0 +1,16 @@
+#question-container {
+  width: 100%;
+  max-width: 920px;
+  height: 100%;
+
+  overflow: auto;
+
+  margin: 0px auto;
+
+  display: flex;
+  flex-direction: column;
+
+  #question-card {
+    padding: 12px;
+  }
+}

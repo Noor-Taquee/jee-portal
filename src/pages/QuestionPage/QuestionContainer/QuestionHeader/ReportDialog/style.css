@@ -1,0 +1,5 @@
+dialog#question-report-dialog:open {
+  &::backdrop {
+    backdrop-filter: blur(4px);
+  }
+}
