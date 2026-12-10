@@ -1,0 +1,14 @@
+div.question-control {
+  padding: .5em 0em;
+
+  display: flex;
+  justify-content: center;
+
+  > button {
+    width: 12em;
+    height: 3em;
+
+    border: none;
+    border-radius: 1.5em;
+  }
+}
