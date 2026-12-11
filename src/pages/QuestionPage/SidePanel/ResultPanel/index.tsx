@@ -15,24 +15,16 @@ const ResultPanel = ({ checked, question, selectedAnswer }: Props) => {
   return (
     <div
       id="answer-panel"
-      className={selectedAnswer && isCorrect ? "correct" : "incorrect"}
     >
       {checked ? (
-        <Unchecked />
-      ) : isCorrect ? (
-        <div>
+        <div className={`result ${selectedAnswer && isCorrect ? "correct" : "incorrect"}`}>
           <span className="status-icon">
-            <CheckIcon />
+            {isCorrect ? <CheckIcon /> : <XIcon />}
           </span>
-          <p>Correct Answer</p>
+          <p>{isCorrect ? "Correct Answer" : "Incorrect Answer"}</p>
         </div>
       ) : (
-        <div>
-          <span className="status-icon">
-            <XIcon />
-          </span>
-          <p>Incorrect Answer</p>
-        </div>
+        <Unchecked />
       )}
     </div>
   );
