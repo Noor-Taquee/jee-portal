@@ -1,5 +1,6 @@
 .rendered-content {
   p {
     font-size: var(--text-size);
+    letter-spacing: 0.008em;
   }
 }
