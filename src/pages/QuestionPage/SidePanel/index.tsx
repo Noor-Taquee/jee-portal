@@ -16,13 +16,11 @@ const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
       <Nav />
 
       <div className="content">
-        {checked && (
-          <SolutionPanel
-            checked={checked}
-            selectedAnswer={selectedAnswer}
-            question={question}
-          />
-        )}
+        <SolutionPanel
+          checked={checked}
+          selectedAnswer={selectedAnswer}
+          question={question}
+        />
       </div>
     </div>
   );
