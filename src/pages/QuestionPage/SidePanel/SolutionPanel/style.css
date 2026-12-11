@@ -9,9 +9,6 @@
 
   display: flex;
   flex-direction: column;
-  align-items: center;
-
-
 
   .status-icon {
     flex-shrink: 0;
@@ -28,9 +25,14 @@
   }
 }
 
-#solution-panel .answer {
+#solution-panel div.result {
   width: fit-content;
-  height: fit-content;
+  height: 4em;
+
+  padding: 0em 1em;
+
+  border: none;
+  border-radius: 2em;
 
   display: flex;
   align-items: center;
