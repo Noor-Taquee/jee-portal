@@ -32,7 +32,6 @@ const Numpad = ({ selectedAnswer, setSelectedAnswer, settings }: Props) => {
   return (
     <div
       id="numpad-container"
-      aria-hidden={disabled}
       inert={disabled}
     >
       <input

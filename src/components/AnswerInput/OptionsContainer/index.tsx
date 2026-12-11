@@ -21,13 +21,17 @@ const OptionsContainer = ({
   options,
   selectedOption,
   setSelectedOption,
+  settings,
 }: Props) => {
+  const disabled = settings ? settings.disable : false;
+
   if (!options) return <p>No options</p>;
 
   return (
     <div
       role="menu"
       id="options-container"
+      inert={disabled}
     >
       {options.map((option) => (
         <OptionDiv
