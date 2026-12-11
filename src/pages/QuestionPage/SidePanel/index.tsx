@@ -1,7 +1,7 @@
 import "./style.css";
 
 import type { AppCompatibleQuestion } from "@utils/parseQuestion";
-import SolutionPanel from "./SoltutionPanel";
+import SolutionPanel from "./SolutionPanel";
 import Nav from "./Nav";
 
 interface Props {
