@@ -10,7 +10,7 @@
   "main": "main.js",
   "scripts": {
     "build": "vp build",
-    "pages:dev": "wrangler pages dev --proxy 5173 -- vp dev",
+    "dev": "wrangler pages dev --proxy 5173 -- vp dev",
     "fmt": "vp fmt",
     "fmt:c": "vp fmt --check",
     "lnt": "vp lint",
