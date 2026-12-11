@@ -1,17 +1,23 @@
 #question-side-panel {
-  flex-shrink: 0;
-  width: 95%;
-  max-width: 95dvw;
+  flex-grow: 1;
+  max-width: 40dvw;
   height: 95%;
   overflow: hidden;
 
   margin: 1em auto;
 
-  border: var(--border-1);
   border-radius: 1em;
 
   display: flex;
   flex-direction: column;
 
   background-color: var(--bg-p-2);
+
+  @media (orientation: portrait) {
+    flex-shrink: 0;
+    width: 95%;
+    max-width: 95dvw;
+
+    border: var(--border-1);
+  }
 }
