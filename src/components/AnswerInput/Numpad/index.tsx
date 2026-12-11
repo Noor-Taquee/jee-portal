@@ -15,7 +15,7 @@ type NumpadSettings = {
   @default false
   */
   disable: boolean;
-}
+};
 
 interface Props {
   selectedAnswer: string | null;
@@ -82,6 +82,6 @@ const Numpad = ({ selectedAnswer, setSelectedAnswer, settings }: Props) => {
       </div>
     </div>
   );
-}
+};
 
 export default Numpad;

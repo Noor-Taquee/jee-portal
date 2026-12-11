@@ -14,6 +14,6 @@ const NumpadKey = ({ text, icon, onClick }: NumpadKeyProps) => {
       {!icon && <span>{text}</span>}
     </button>
   );
- }
+};
 
 export default NumpadKey;

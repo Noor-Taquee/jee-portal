@@ -1,6 +1,6 @@
 #numpad-container {
   --rad: 1em;
-  --pad: .5em;
+  --pad: 0.5em;
   --i-rad: calc(var(--rad) - var(--pad));
   --key-height: 3em;
 
@@ -18,7 +18,7 @@
 
   display: flex;
   flex-direction: column;
-  gap: .5em;
+  gap: 0.5em;
 }
 
 #numpad-input {
@@ -40,7 +40,7 @@
   border-radius: var(--i-rad);
 
   background-color: var(--bg-p-2);
-  box-shadow: inset 0px 0px 8px .4em var(--shadow);
+  box-shadow: inset 0px 0px 8px 0.4em var(--shadow);
 
   font: var(--font);
 }
@@ -54,7 +54,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-auto-flow: row;
-  gap: .35em;
+  gap: 0.35em;
 }
 
 .numpad-key {
@@ -72,7 +72,7 @@
 
   background-color: var(--bg-p-3);
 
-  box-shadow: inset 0px 0px 8px .4em var(--shadow);
+  box-shadow: inset 0px 0px 8px 0.4em var(--shadow);
 
   transition: transform 50ms ease-out;
 
@@ -81,6 +81,6 @@
   }
 
   &:active {
-    transform: scale(.97);
+    transform: scale(0.97);
   }
 }
