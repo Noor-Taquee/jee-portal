@@ -15,7 +15,7 @@ const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
     <div id="question-side-panel">
       <Nav />
 
-      <div>
+      <div className="content">
         {checked && (
           <ResultPanel
             selectedAnswer={selectedAnswer}
