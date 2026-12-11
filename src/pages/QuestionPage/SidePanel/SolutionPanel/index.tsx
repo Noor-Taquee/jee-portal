@@ -17,7 +17,7 @@ const SolutionPanel = ({ checked, question, selectedAnswer }: Props) => {
       id="solution-panel"
     >
       {checked ? (
-        <div className={`result ${selectedAnswer && isCorrect ? "correct" : "incorrect"}`}>
+        <div className={`result ${isCorrect ? "correct" : "incorrect"}`}>
           <span className="status-icon">
             {isCorrect ? <CheckIcon /> : <XIcon />}
           </span>
