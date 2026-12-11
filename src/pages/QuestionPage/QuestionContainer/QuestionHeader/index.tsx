@@ -1,8 +1,8 @@
 import "./style.css";
 
-import { BugIcon } from "lucide-react";
-import type { AppCompatibleQuestion } from "../../../../utils/parseQuestion";
 import { useState } from "react";
+// import { BugIcon } from "lucide-react";
+import type { AppCompatibleQuestion } from "@utils/parseQuestion";
 import ReportDialog from "./ReportDialog";
 
 interface Props {
@@ -22,14 +22,14 @@ const QuestionHeader = ({ question }: Props) => {
           <span className="incorrect">{question.type.incorrect}</span>
         </div>
       </div>
-      <button
+      {/*<button
         title="Report Error"
         name="report-button"
         className="report-question"
         onClick={() => setReportDialog(true)}
       >
         <BugIcon />
-      </button>
+      </button>*/}
 
       <ReportDialog
         reportDialog={reportDialog}
