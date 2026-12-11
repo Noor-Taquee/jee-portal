@@ -40,9 +40,5 @@
   flex-direction: column;
   gap: 12px;
 
-  > hr {
-    height: 1px;
-    border: none;
-    background-color: var(--bg-s-3);
-  }
+  row-rule: 1px solid var(--bg-s-3);
 }
