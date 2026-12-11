@@ -13,9 +13,7 @@ const SolutionPanel = ({ checked, question, selectedAnswer }: Props) => {
   const isCorrect = selectedAnswer === question.correct_answer;
 
   return (
-    <div
-      id="solution-panel"
-    >
+    <div id="solution-panel">
       {checked ? (
         <div className={`result ${isCorrect ? "correct" : "incorrect"}`}>
           <span className="status-icon">

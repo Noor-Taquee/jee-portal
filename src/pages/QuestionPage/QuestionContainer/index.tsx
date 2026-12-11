@@ -36,14 +36,14 @@ export default function QuestionContainer({
           options={question.options as QuestionOptions}
           selectedOption={selectedAnswer as OptionId | null}
           setSelectedOption={setSelectedAnswer}
-          settings={{disable: checked}}
+          settings={{ disable: checked }}
         />
       )}
       {question.type.slug === "numerical" && (
         <Numpad
           selectedAnswer={selectedAnswer as string | null}
           setSelectedAnswer={setSelectedAnswer}
-          settings={{disable: checked}}
+          settings={{ disable: checked }}
         />
       )}
 
