@@ -9,7 +9,7 @@ interface Props {
   selectedAnswer: AppCompatibleQuestion["correct_answer"] | null;
 }
 
-const ResultPanel = ({ checked, question, selectedAnswer }: Props) => {
+const SolutionPanel = ({ checked, question, selectedAnswer }: Props) => {
   const isCorrect = selectedAnswer === question.correct_answer;
 
   return (
@@ -34,4 +34,4 @@ const Unchecked = () => {
   return <p>Solution is hidden</p>;
 };
 
-export default ResultPanel;
+export default SolutionPanel;
