@@ -14,7 +14,7 @@ const SolutionPanel = ({ checked, question, selectedAnswer }: Props) => {
 
   return (
     <div
-      id="answer-panel"
+      id="solution-panel"
     >
       {checked ? (
         <div className={`result ${selectedAnswer && isCorrect ? "correct" : "incorrect"}`}>
