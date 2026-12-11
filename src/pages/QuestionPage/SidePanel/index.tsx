@@ -1,7 +1,7 @@
 import "./style.css";
 
 import type { AppCompatibleQuestion } from "@utils/parseQuestion";
-import ResultPanel from "./ResultPanel";
+import SolutionPanel from "./SoltutionPanel";
 import Nav from "./Nav";
 
 interface Props {
@@ -17,7 +17,7 @@ const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
 
       <div className="content">
         {checked && (
-          <ResultPanel
+          <SolutionPanel
             checked={checked}
             selectedAnswer={selectedAnswer}
             question={question}
