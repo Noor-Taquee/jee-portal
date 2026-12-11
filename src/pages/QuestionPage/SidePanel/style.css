@@ -15,6 +15,7 @@
     width: 95%;
     max-width: 95dvw;
 
+    margin: 1em auto;
     border: var(--border-1);
   }
 
@@ -22,7 +23,6 @@
     flex-grow: 1;
     width: 100%;
 
-    margin: 1em auto;
     padding: 0em 0.5em 0.5em;
   }
 }
