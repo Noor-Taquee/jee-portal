@@ -13,7 +13,7 @@ header.question-header {
 div.question-type-info {
   display: flex;
   align-items: stretch;
-  gap: .5em;
+  gap: 0.5em;
 }
 
 p.question-type-label {
