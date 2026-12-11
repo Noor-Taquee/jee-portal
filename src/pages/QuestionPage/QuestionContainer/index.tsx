@@ -12,7 +12,7 @@ import QuestionHeader from "./QuestionHeader";
 
 interface Props {
   checked: boolean;
-  setChecked: React.Dispatch<React.SetStateAction<boolean>>,
+  setChecked: React.Dispatch<React.SetStateAction<boolean>>;
   selectedAnswer: AppCompatibleQuestion["correct_answer"] | null;
   setSelectedAnswer: React.Dispatch<
     React.SetStateAction<Props["selectedAnswer"]>
