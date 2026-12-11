@@ -8,6 +8,6 @@ const Nav = () => {
       </button>
     </nav>
   );
-}
+};
 
 export default Nav;
