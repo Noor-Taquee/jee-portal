@@ -11,6 +11,8 @@
     cursor: pointer;
     touch-action: manipulation;
 
+    user-select: none;
+
     flex-grow: 1;
     padding: 1em 2em;
 
