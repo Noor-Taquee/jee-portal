@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import { useSettings } from "@hooks/useSettings";
+import { formatQuestion } from "@/utils/format";
 
 interface TextRendererProps {
   /** Text in the form of markdown. */
@@ -15,7 +16,7 @@ interface TextRendererProps {
 /** Renders Question using `ReactMarkdown` */
 export default function TextRenderer({ content }: TextRendererProps) {
   const appSettings = useSettings();
-  const formattedContent = content.replace(/\\n/gu, "\n") ?? "";
+  const formattedContent = formatQuestion(content);
 
   return (
     <div
