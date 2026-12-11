@@ -1,14 +1,11 @@
 import "./style.css";
 
-import type {
-  OptionId,
-  QuestionOptions,
-} from "@utils/parseQuestion";
+import type { OptionId, QuestionOptions } from "@utils/parseQuestion";
 import OptionDiv from "./OptionDiv";
 
 type OptionsSettings = {
   disable: boolean;
-}
+};
 
 interface Props {
   options: QuestionOptions;
@@ -42,6 +39,6 @@ const OptionsContainer = ({
       ))}
     </div>
   );
-}
+};
 
 export default OptionsContainer;

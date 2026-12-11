@@ -11,11 +11,7 @@ interface Props {
   >;
 }
 
-const OptionDiv = ({
-  option,
-  selected,
-  setSelectedOption,
-}: Props) => {
+const OptionDiv = ({ option, selected, setSelectedOption }: Props) => {
   return (
     <div
       tabIndex={0}
@@ -35,6 +31,6 @@ const OptionDiv = ({
       <TextRenderer content={option.content} />
     </div>
   );
-}
+};
 
 export default OptionDiv;
