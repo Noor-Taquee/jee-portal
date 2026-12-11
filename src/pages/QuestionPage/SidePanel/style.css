@@ -20,4 +20,11 @@
 
     border: var(--border-1);
   }
+
+  > div.content {
+    flex-grow: 1;
+    width: 100%;
+
+    padding: 0em .5em .5em;
+  }
 }
