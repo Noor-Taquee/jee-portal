@@ -1,0 +1,86 @@
+#numpad-container {
+  --rad: 1em;
+  --pad: 0.5em;
+  --i-rad: calc(var(--rad) - var(--pad));
+  --key-height: 3em;
+
+  --font: var(--text-1);
+
+  height: fit-content;
+  width: fit-content;
+  min-width: 12em;
+
+  margin: 2em auto auto;
+  padding: var(--pad);
+
+  border: var(--border-1);
+  border-radius: var(--rad);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+#numpad-input {
+  touch-action: none;
+  pointer-events: none;
+
+  flex-shrink: 1;
+  height: var(--key-height);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  overflow: hidden;
+
+  padding: 0 1em;
+
+  outline: none;
+  border: 1px solid var(--color-3);
+  border-radius: var(--i-rad);
+
+  background-color: var(--bg-p-2);
+  box-shadow: inset 0px 0px 8px 0.4em var(--shadow);
+
+  font: var(--font);
+}
+
+#numpad {
+  height: fit-content;
+  width: 100%;
+
+  background-color: var(--bg-p-1);
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: row;
+  gap: 0.35em;
+}
+
+.numpad-key {
+  cursor: pointer;
+  touch-action: manipulation;
+
+  height: var(--key-height);
+  width: 100%;
+
+  border: 1px solid var(--color-3);
+  border-radius: var(--i-rad);
+
+  display: grid;
+  place-items: center;
+
+  background-color: var(--bg-p-3);
+
+  box-shadow: inset 0px 0px 8px 0.4em var(--shadow);
+
+  transition: transform 50ms ease-out;
+
+  > span {
+    font: var(--font);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}

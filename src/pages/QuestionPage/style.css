@@ -1,0 +1,22 @@
+#question-page {
+  padding: 1em;
+
+  @media (orientation: landscape) {
+    flex-direction: row;
+  }
+}
+
+div.question-control {
+  padding: 0.5em 0em;
+
+  display: flex;
+  justify-content: center;
+
+  > button {
+    width: 12em;
+    height: 3em;
+
+    border: none;
+    border-radius: 1.5em;
+  }
+}

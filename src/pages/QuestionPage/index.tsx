@@ -1,10 +1,13 @@
+import "./style.css";
+
 import { useState } from "react";
-import { useFetch } from "../../hooks/useFetch";
 import { useParams } from "react-router-dom";
+import { useFetch } from "@hooks/useFetch";
+import { parseQuestion } from "@utils/parseQuestion";
 import QuestionLoading from "./QuestionLoading";
 import QuestionError from "./QuestionError";
-import QuestionContainer from "../../components/QuestionContainer";
-import { parseQuestion } from "../../utils/parseQuestion";
+import QuestionContainer from "./QuestionContainer";
+import SidePanel from "./SidePanel";
 
 type Result = {
   question: {
@@ -30,6 +33,7 @@ export default function QuestionPage() {
   );
 
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
+  const [checked, setChecked] = useState(false);
 
   if (loading) {
     return <QuestionLoading />;
@@ -44,19 +48,19 @@ export default function QuestionPage() {
       id="question-page"
       className="app-panel"
     >
-      <header>
-        <strong>{question.type.name}</strong>
-      </header>
       <QuestionContainer
+        checked={checked}
+        setChecked={setChecked}
         selectedAnswer={selectedAnswer}
         setSelectedAnswer={setSelectedAnswer}
         question={question}
       />
-      <div>
-        <button>
-          <p>Check answer</p>
-        </button>
-      </div>
+
+      <SidePanel
+        checked={checked}
+        question={question}
+        selectedAnswer={selectedAnswer}
+      />
     </div>
   );
 }

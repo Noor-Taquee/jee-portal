@@ -1,0 +1,11 @@
+#options-container {
+  width: 100%;
+  height: fit-content;
+
+  margin: 12px auto auto;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

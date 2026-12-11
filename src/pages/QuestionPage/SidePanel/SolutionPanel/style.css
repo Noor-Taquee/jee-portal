@@ -1,0 +1,58 @@
+#solution-panel {
+  height: 100%;
+  width: 100%;
+
+  padding: 0.75em;
+
+  border: none;
+  border-radius: 0.75em;
+
+  display: flex;
+  flex-direction: column;
+
+  .status-icon {
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    padding: 0.25em;
+    border-radius: 50%;
+
+    overflow: hidden;
+  }
+
+  .lucide {
+    --size: 1.25em;
+    stroke: var(--bg-p-1);
+  }
+}
+
+#solution-panel div.result {
+  width: fit-content;
+  height: 4em;
+
+  padding: 0em 1em;
+
+  border: none;
+  border-radius: 2em;
+
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  &.correct {
+    background-color: var(--cor-color-2);
+    .status-icon {
+      background-color: var(--cor-color-1);
+    }
+    p {
+      color: var(--cor-color-1);
+    }
+  }
+  &.incorrect {
+    background-color: var(--inc-color-2);
+    .status-icon {
+      background-color: var(--inc-color-1);
+    }
+    p {
+      color: var(--inc-color-1);
+    }
+  }
+}

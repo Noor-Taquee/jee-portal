@@ -1,0 +1,28 @@
+#question-side-panel {
+  flex-grow: 1;
+  max-width: 40dvw;
+  overflow: hidden;
+
+  border-radius: 1em;
+
+  display: flex;
+  flex-direction: column;
+
+  background-color: var(--bg-p-2);
+
+  @media (orientation: portrait) {
+    flex-shrink: 0;
+    width: 95%;
+    max-width: 95dvw;
+
+    margin: 1em auto;
+    border: var(--border-1);
+  }
+
+  > div.content {
+    flex-grow: 1;
+    width: 100%;
+
+    padding: 0em 0.5em 0.5em;
+  }
+}
