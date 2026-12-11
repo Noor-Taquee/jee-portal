@@ -24,7 +24,10 @@ const ReportDialog = ({ reportDialog }: Props) => {
   }, [reportDialog]);
 
   return (
-    <dialog id="question-report-dialog">
+    <dialog
+      ref={dialogRef}
+      id="question-report-dialog"
+    >
       <button>
         <span>Cancel</span>
       </button>
