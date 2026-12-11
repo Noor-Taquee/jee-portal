@@ -4,11 +4,12 @@ import { CheckIcon, XIcon } from "lucide-react";
 import type { AppCompatibleQuestion } from "@utils/parseQuestion";
 
 interface Props {
+  checked: boolean;
   question: AppCompatibleQuestion;
   selectedAnswer: AppCompatibleQuestion["correct_answer"] | null;
 }
 
-const ResultPanel = ({ question, selectedAnswer }: Props) => {
+const ResultPanel = ({ checked, question, selectedAnswer }: Props) => {
   const isCorrect = selectedAnswer === question.correct_answer;
 
   return (
@@ -16,7 +17,9 @@ const ResultPanel = ({ question, selectedAnswer }: Props) => {
       id="answer-panel"
       className={selectedAnswer && isCorrect ? "correct" : "incorrect"}
     >
-      {isCorrect ? (
+      {checked ? (
+        <Unchecked />
+      ) : isCorrect ? (
         <div>
           <span className="status-icon">
             <CheckIcon />
@@ -33,6 +36,10 @@ const ResultPanel = ({ question, selectedAnswer }: Props) => {
       )}
     </div>
   );
+};
+
+const Unchecked = () => {
+  return <p>Solution is hidden</p>;
 };
 
 export default ResultPanel;
