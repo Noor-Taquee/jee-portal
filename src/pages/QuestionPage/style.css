@@ -2,10 +2,8 @@
   padding: 0;
 
   overflow-y: auto;
-}
 
-@media (orientation: landscape) {
-  #question-page {
+  @media (orientation: landscape) {
     flex-direction: row;
   }
 }
