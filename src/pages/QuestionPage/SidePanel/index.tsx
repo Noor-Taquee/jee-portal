@@ -18,6 +18,7 @@ const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
       <div className="content">
         {checked && (
           <ResultPanel
+            checked={checked}
             selectedAnswer={selectedAnswer}
             question={question}
           />
@@ -25,6 +26,6 @@ const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
       </div>
     </div>
   );
-}
+};
 
 export default SidePanel;
