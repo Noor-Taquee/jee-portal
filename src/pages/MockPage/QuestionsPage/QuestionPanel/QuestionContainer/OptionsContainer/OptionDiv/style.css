@@ -18,7 +18,7 @@
   cursor: pointer;
   touch-action: manipulation;
 
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   width: var(--size);
 
   margin: 0 var(--req-space);
