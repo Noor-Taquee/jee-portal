@@ -10,16 +10,59 @@ updates:
       timezone: "Asia/Kolkata"
     open-pull-requests-limit: 10
     groups:
-      dev-dependencies:
-        dependency-type: "development"
+      # Question rendering
+      rendering:
+        patterns:
+          - "react-markdown"
+          - "remark-gfm"
+          - "remark-math"
+          - "rehype-katex"
+          - "katex"
         update-types:
           - "minor"
           - "patch"
-      prod-dependencies:
-        dependency-type: "production"
+
+      # Edge
+      edge:
+        patterns:
+          - "wrangler"
+          - "@libsql/client"
+          - "@cloudflare/workers-types"
         update-types:
           - "minor"
           - "patch"
+
+      # React
+      react:
+        patterns:
+          - "react"
+          - "react-*"
+          - "oxc-transform-react"
+        update-types:
+          - "minor"
+          - "patch"
+
+      # Tools
+      build-and-tooling:
+        patterns:
+          - "vite"
+          - "vite-plus"
+          - "@vitejs/*"
+          - "typescript"
+          - "@types/*"
+          - "jsdom"
+          - "@testing-*"
+        update-types:
+          - "minor"
+          - "patch"
+
+      other:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
     commit-message:
       prefix: "build(deps)"
       prefix-development: "build(deps-dev)"
