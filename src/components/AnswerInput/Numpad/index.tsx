@@ -9,12 +9,23 @@ const struc = [
   ["7", "8", "9"],
 ];
 
+const defaultSettings: NumpadSettings = {
+  disable: false,
+  showStatus: false,
+};
+
 type NumpadSettings = {
   /**
   Stops user from entering anything.
   @default false
   */
   disable: boolean;
+
+  /**
+  Shows if the answer is correct or incorrect
+  @default false
+  */
+  showStatus: boolean;
 };
 
 interface Props {
@@ -22,22 +33,38 @@ interface Props {
   setSelectedAnswer: React.Dispatch<
     React.SetStateAction<Props["selectedAnswer"]>
   >;
-  settings?: NumpadSettings;
+  correctAnswer: string;
+  settings?: Partial<NumpadSettings>;
 }
 
 /** Numpad for Numerical type questions */
-const Numpad = ({ selectedAnswer, setSelectedAnswer, settings }: Props) => {
-  const disabled = settings ? settings.disable : false;
+const Numpad = ({
+  selectedAnswer,
+  setSelectedAnswer,
+  correctAnswer,
+  settings: givenSettings,
+}: Props) => {
+  const settings = {
+    ...defaultSettings,
+    ...givenSettings,
+  };
 
   return (
     <div
       id="numpad-container"
-      inert={disabled}
+      inert={settings.disable}
     >
       <input
         type="text"
         value={selectedAnswer || ""}
         id="numpad-input"
+        className={
+          settings.showStatus
+            ? selectedAnswer === correctAnswer
+              ? "correct"
+              : "incorrect"
+            : "unchecked"
+        }
         readOnly={true}
         inert
       />

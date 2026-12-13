@@ -45,6 +45,18 @@
   font: var(--font);
 }
 
+#numpad-input.correct {
+  color: var(--cor-color-1);
+  border-color: var(--cor-color-1);
+  box-shadow: inset 0px 0px 8px 0.4em var(--cor-color-2);
+}
+
+#numpad-input.incorrect {
+  color: var(--inc-color-1);
+  border-color: var(--inc-color-1);
+  box-shadow: inset 0px 0px 8px 0.4em var(--inc-color-2);
+}
+
 #numpad {
   height: fit-content;
   width: 100%;

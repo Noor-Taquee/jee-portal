@@ -9,50 +9,23 @@
 
   display: flex;
   flex-direction: column;
-
-  .status-icon {
-    flex-shrink: 0;
-    aspect-ratio: 1 / 1;
-    padding: 0.25em;
-    border-radius: 50%;
-
-    overflow: hidden;
-  }
-
-  .lucide {
-    --size: 1.25em;
-    stroke: var(--bg-p-1);
-  }
 }
 
-#solution-panel div.result {
-  width: fit-content;
-  height: 4em;
-
-  padding: 0em 1em;
-
-  border: none;
-  border-radius: 2em;
+#solution-panel div.unchecked {
+  flex-grow: 1;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.75em;
-  &.correct {
-    background-color: var(--cor-color-2);
-    .status-icon {
-      background-color: var(--cor-color-1);
-    }
-    p {
-      color: var(--cor-color-1);
-    }
+  justify-content: center;
+  gap: 0.5em;
+
+  p {
+    font: var(--text-1);
   }
-  &.incorrect {
-    background-color: var(--inc-color-2);
-    .status-icon {
-      background-color: var(--inc-color-1);
-    }
-    p {
-      color: var(--inc-color-1);
-    }
+
+  small {
+    font: var(--text-2);
+    color: var(--color-2);
   }
 }
