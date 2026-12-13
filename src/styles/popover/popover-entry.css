@@ -7,12 +7,20 @@
   flex-direction: column;
 
   .popover-entry {
-    padding: 8px 10px;
+    min-height: 3rem;
+    padding: 0.5em 0.75em;
 
     p,
     span {
       margin-right: 28px;
       text-align: start;
+    }
+
+    @media (orientation: portrait) {
+      min-height: 3rem;
+      span {
+        font: var(--text-1);
+      }
     }
   }
 
@@ -43,16 +51,16 @@
 }
 
 .popover-card > .horizontal-container {
-  padding: 4px;
+  padding: 0.25em;
 
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: 0.25em;
 
   .popover-entry {
     flex-grow: 1;
 
-    padding: 12px 0px;
+    padding: 0.75em 0em;
 
     flex-direction: column;
     justify-content: center;
