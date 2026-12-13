@@ -5,22 +5,18 @@
   width: 100%;
   height: fit-content;
 
-  padding: 12px;
+  padding: 0.5em 1em;
 
   border: none;
 
   display: flex;
   align-items: center;
-  gap: 24px;
-
-  &:hover {
-    background-color: var(--bg-s-2);
-  }
+  gap: 1.5em;
 
   div.info {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 0.001em;
   }
 
   .avatar {
@@ -28,17 +24,27 @@
   }
 
   p.full-name {
-    margin: 4px 0px;
     font: var(--text-1);
   }
 
   p.username {
     font: var(--text-2);
+    color: var(--color-2);
   }
 
   .user-role {
-    margin: 0px 4px;
+    margin: 0em 0.5em;
     font: var(--text-3);
     text-transform: capitalize;
+  }
+
+  &:active {
+    background-color: var(--bg-s-2);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--bg-s-2);
+    }
   }
 }
