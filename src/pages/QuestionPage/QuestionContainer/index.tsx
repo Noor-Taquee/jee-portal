@@ -36,7 +36,11 @@ export default function QuestionContainer({
           options={question.options as QuestionOptions}
           selectedOption={selectedAnswer as OptionId | null}
           setSelectedOption={setSelectedAnswer}
-          settings={{ disable: checked }}
+          correctAnswer={question.correct_answer}
+          settings={{
+            disable: checked,
+            showAnswer: checked,
+          }}
         />
       )}
       {question.type.slug === "numerical" && (

@@ -3,8 +3,14 @@ import "./style.css";
 import type { OptionId, QuestionOptions } from "@utils/parseQuestion";
 import OptionDiv from "./OptionDiv";
 
+const defaultSettings: OptionsSettings = {
+  disable: false,
+  showAnswer: false,
+};
+
 type OptionsSettings = {
   disable: boolean;
+  showAnswer: boolean;
 };
 
 interface Props {
@@ -13,7 +19,8 @@ interface Props {
   setSelectedOption: React.Dispatch<
     React.SetStateAction<string | OptionId | null>
   >;
-  settings?: OptionsSettings;
+  correctAnswer: string;
+  settings?: Partial<OptionsSettings>;
 }
 
 /** Options container for MCQ type questions.  */
@@ -21,9 +28,13 @@ const OptionsContainer = ({
   options,
   selectedOption,
   setSelectedOption,
-  settings,
+  correctAnswer,
+  settings: givenSettings,
 }: Props) => {
-  const disabled = settings ? settings.disable : false;
+  const settings = {
+    ...defaultSettings,
+    ...givenSettings,
+  };
 
   if (!options) return <p>No options</p>;
 
@@ -31,13 +42,15 @@ const OptionsContainer = ({
     <div
       role="menu"
       id="options-container"
-      inert={disabled}
+      className={settings.showAnswer ? "show" : "hide"}
+      inert={settings.disable}
     >
       {options.map((option) => (
         <OptionDiv
           selected={selectedOption === option.id}
           option={option}
           setSelectedOption={setSelectedOption}
+          correct={settings.showAnswer && option.id === correctAnswer}
           key={option.id}
         />
       ))}
