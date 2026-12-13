@@ -1,8 +1,6 @@
 .select-button {
   touch-action: manipulation;
-
   user-select: none;
-  -webkit-user-select: none;
 
   padding: 6px 8px;
 
