@@ -7,10 +7,9 @@ import Nav from "./Nav";
 interface Props {
   checked: boolean;
   question: AppCompatibleQuestion;
-  selectedAnswer: AppCompatibleQuestion["correct_answer"] | null;
 }
 
-const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
+const SidePanel = ({ checked, question }: Props) => {
   return (
     <div id="question-side-panel">
       <Nav />
@@ -18,7 +17,6 @@ const SidePanel = ({ checked, question, selectedAnswer }: Props) => {
       <div className="content">
         <SolutionPanel
           checked={checked}
-          selectedAnswer={selectedAnswer}
           question={question}
         />
       </div>
