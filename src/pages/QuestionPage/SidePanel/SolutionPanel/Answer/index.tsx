@@ -1,3 +1,5 @@
+import "./style.css";
+
 import TextRenderer from "@components/TextRenderer";
 
 interface Props {
@@ -6,7 +8,7 @@ interface Props {
 
 const Answer = ({ answer }: Props) => {
   return (
-    <div>
+    <div className="answer">
       <p>Correct answer is:</p>
       <TextRenderer content={answer} />
     </div>
