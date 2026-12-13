@@ -50,7 +50,7 @@ export default function QuestionContainer({
           correctAnswer={question.correct_answer}
           settings={{
             disable: checked,
-            showStatus: checked
+            showStatus: checked,
           }}
         />
       )}
