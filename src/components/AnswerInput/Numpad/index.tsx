@@ -34,7 +34,7 @@ interface Props {
     React.SetStateAction<Props["selectedAnswer"]>
   >;
   correctAnswer: string;
-  settings?: NumpadSettings;
+  settings?: Partial<NumpadSettings>;
 }
 
 /** Numpad for Numerical type questions */
