@@ -12,7 +12,6 @@
   background-color: var(--bg-h-1);
 
   @media (orientation: landscape) {
-
     height: fit-content;
     width: fit-content;
 
