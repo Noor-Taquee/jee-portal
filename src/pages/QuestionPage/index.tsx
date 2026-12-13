@@ -59,7 +59,6 @@ export default function QuestionPage() {
       <SidePanel
         checked={checked}
         question={question}
-        selectedAnswer={selectedAnswer}
       />
     </div>
   );
