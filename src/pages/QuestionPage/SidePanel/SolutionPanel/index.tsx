@@ -11,11 +11,7 @@ interface Props {
 const SolutionPanel = ({ checked, question }: Props) => {
   return (
     <div id="solution-panel">
-      {checked ? (
-        <Answer answer={question.correct_answer} />
-      ) : (
-        <Unchecked />
-      )}
+      {checked ? <Answer answer={question.correct_answer} /> : <Unchecked />}
     </div>
   );
 };
