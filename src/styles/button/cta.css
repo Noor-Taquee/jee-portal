@@ -1,9 +1,7 @@
 .cta {
   cursor: pointer;
   touch-action: manipulation;
-
   user-select: none;
-  -webkit-user-select: none;
 
   height: fit-content;
   width: fit-content;
