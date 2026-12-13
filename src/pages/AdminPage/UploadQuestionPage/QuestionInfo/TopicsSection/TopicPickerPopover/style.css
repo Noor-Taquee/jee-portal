@@ -111,9 +111,9 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
-    	&:hover {
-       border-color: var(--color-1);
-    	}
+      &:hover {
+        border-color: var(--color-1);
+      }
     }
   }
 
