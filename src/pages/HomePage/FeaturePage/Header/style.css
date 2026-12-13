@@ -76,6 +76,12 @@
   &:active {
     background-color: var(--bg-s-2);
   }
+
+  @media (hover: hover) and (pointer: fine) {
+  	&:hover {
+      background-color: var(--bg-s-2);
+  	}
+  }
 }
 
 .registration-button.signup {
