@@ -5,15 +5,16 @@ nav#subject-picker {
 
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.5em;
 
   > button {
-    --height: 32px;
+    --height: 2.5em;
 
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
 
+    flex-shrink: 0;
     height: var(--height);
 
     padding: 0px 12px;
