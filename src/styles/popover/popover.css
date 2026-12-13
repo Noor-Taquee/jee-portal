@@ -79,9 +79,10 @@
     bottom: 0;
 
     width: 100%;
+    padding-top: 1em;
 
     border: none;
-    border-radius: 0.75rem 0.75rem 0em 0em;
+    border-radius: 1rem 1rem 0em 0em;
 
     transform: translateY(10rem) scale(0.9);
   }
