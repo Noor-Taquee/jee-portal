@@ -12,22 +12,45 @@
 
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5em;
 
   background-color: var(--bg-h-1);
+
+  transition:
+    transform 200ms ease-out,
+    opacity 200ms ease-out;
 
   @starting-style {
     opacity: 0;
     transform: translateY(6px);
   }
 
+  @media (orientation: portrait) {
+    top: auto;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+
+    margin: 0em;
+
+    border: none;
+    border-radius: 1em 1em 0em 0em;
+
+    @starting-style {
+      transform: translateY(200px);
+    }
+  }
+
   #subject-container-wrapper {
+    width: 100%;
     max-height: 400px;
 
-    overflow: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
 
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
   }
 
   .subject-container {
@@ -35,50 +58,68 @@
 
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.3em;
 
     p.header {
-      margin: 2px 4px 8px;
+      margin: 0em 0em 0.4em;
       font: var(--text-1);
+      font-weight: 500;
     }
   }
 
   .topic-pill-choose {
-    --height: 26px;
+    --height: 2em;
 
     cursor: pointer;
     touch-action: manipulation;
 
     flex-shrink: 0;
     height: var(--height);
+    max-width: 30dvw;
 
     border: var(--border-1);
     border-radius: calc(var(--height) / 2);
 
     display: flex;
     align-items: center;
-    padding: 0px 8px;
+    padding: 0px 0.75em;
 
     background-color: transparent;
 
+    transform-origin: center;
+    transition:
+      background-color 100ms ease-out,
+      transform 100ms ease-out;
+
     span {
       font: var(--text-2);
-    }
-
-    &:hover {
-      border-color: var(--color-1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     &.selected {
-      border: 1px solid var(--accent-1);
-      background-color: var(--bg-s-1);
+      background-color: var(--accent-1);
       span {
-        color: var(--accent-1);
+        color: var(--bg-p-1);
+      }
+    }
+
+    &:active {
+      background-color: var(--bg-s-3);
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: var(--color-1);
       }
     }
   }
 
   > .footer {
+    padding: 0.25em 0.5em;
+
     display: flex;
     align-items: center;
     justify-content: space-between;

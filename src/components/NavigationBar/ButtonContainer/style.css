@@ -8,6 +8,10 @@
 }
 
 .navigation-button {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+
   width: 100%;
   height: fit-content;
 
@@ -22,19 +26,21 @@
 
   background-color: transparent;
 
+  transform-origin: center;
+  transition:
+    background-color 100ms ease-out,
+    transform 100ms ease-out;
+
   p {
     font: var(--text-2);
     text-transform: capitalize;
     color: var(--color-2);
   }
+
   .lucide {
     --size: 18px;
-    stroke: var(--color-2);
     stroke-width: 1.6px;
-  }
-
-  &:hover:not(.active) {
-    background-color: var(--bg-s-2);
+    stroke: var(--color-2);
   }
 
   &.active {
@@ -45,6 +51,17 @@
     }
     .lucide {
       stroke: var(--color-1);
+    }
+  }
+
+  &:active {
+    background-color: var(--bg-s-2);
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(.active) {
+      background-color: var(--bg-s-2);
     }
   }
 }

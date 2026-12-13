@@ -14,12 +14,18 @@
   flex-direction: column;
   gap: 16px;
 
-  &:hover,
   &:focus-visible {
+    background-color: var(--bg-h-1);
+    outline: 2px solid var(--accent-1);
+  }
+
+  &:active {
     background-color: var(--bg-h-1);
   }
 
-  &:focus-visible {
-    outline: 2px solid var(--accent-1);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--bg-h-1);
+    }
   }
 }

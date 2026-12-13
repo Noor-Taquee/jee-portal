@@ -1,6 +1,6 @@
 #topic-section {
   #topic-holder {
-    --height: 26px;
+    --height: 2em;
     width: 100%;
 
     display: flex;
@@ -11,7 +11,7 @@
   .topic-pill {
     flex-shrink: 0;
     height: var(--height);
-    padding: 0px 8px;
+    padding: 0px 0.5em;
 
     border: 1px solid var(--accent-1);
     border-radius: calc(var(--height) / 2);
@@ -41,7 +41,7 @@
 
     height: var(--height);
 
-    padding: 0px 8px;
+    padding: 0px 0.75em;
 
     border: none;
     border-radius: calc(var(--height) / 2);
@@ -51,7 +51,7 @@
     justify-content: center;
 
     .lucide {
-      --size: 16px;
+      --size: 1rem;
       stroke: var(--bg-p-1);
       stroke-width: 2.5px;
     }

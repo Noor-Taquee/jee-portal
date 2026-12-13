@@ -58,14 +58,29 @@
   align-items: center;
   justify-content: center;
 
+  transform-origin: center;
+  transition:
+    transform 100ms ease-out,
+    background-color 100ms ease-out;
+
   span {
     font: var(--text-2);
+  }
+
+  &:active {
+    transform: scale(0.97);
   }
 }
 
 .registration-button.login {
-  &:hover {
+  &:active {
     background-color: var(--bg-s-2);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--bg-s-2);
+    }
   }
 }
 

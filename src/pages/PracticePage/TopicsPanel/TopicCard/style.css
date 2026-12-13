@@ -1,19 +1,25 @@
 .topic-card {
-  height: 40px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+
+  height: 2.5em;
   width: 100%;
 
-  padding: 0px 8px 0px 12px;
+  padding: 0px 0.5em 0px 0.75em;
 
-  border-radius: 5px;
+  border-radius: 0.4em;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 1.25em;
 
   background-color: var(--bg-s-2);
 
-  transition: border-radius 150ms ease-out;
+  transition:
+    border-radius 150ms ease-out,
+    background-color 100ms ease-out;
 
   span {
     color: var(--color-1);
@@ -21,17 +27,17 @@
   }
 
   .lucide {
-    --size: 18px;
+    --size: 1.2em;
     stroke: var(--color-3);
     opacity: 0.7;
   }
 
   &:last-child {
-    border-radius: 5px 5px 20px 20px;
+    border-radius: 5px 5px 1.25em 1.25em;
   }
 
-  &:is(:hover, :focus-visible) {
-    border-radius: 20px;
+  &:is(:active, :focus-visible) {
+    border-radius: 1.25em;
 
     background-color: var(--bg-s-3);
 
@@ -42,6 +48,23 @@
     .lucide {
       stroke: var(--color-1);
       opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-radius: 1.25em;
+
+      background-color: var(--bg-s-3);
+
+      span {
+        opacity: 1;
+      }
+
+      .lucide {
+        stroke: var(--color-1);
+        opacity: 1;
+      }
     }
   }
 }

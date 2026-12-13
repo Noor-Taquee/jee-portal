@@ -5,16 +5,19 @@ nav#subject-picker {
 
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.5em;
 
   > button {
-    --height: 32px;
+    --height: 2.25em;
 
     cursor: pointer;
     touch-action: manipulation;
+    user-select: none;
+
+    flex-shrink: 0;
     height: var(--height);
 
-    padding: 0px 12px;
+    padding: 0px 0.75em;
 
     border: var(--border-1);
     border-radius: calc(var(--height) / 2);
@@ -22,6 +25,11 @@ nav#subject-picker {
     display: flex;
     align-items: center;
     justify-content: center;
+
+    transform-origin: center;
+    transition:
+      background-color 100ms ease-out,
+      transform 100ms ease-out;
 
     span {
       font: var(--text-2);
@@ -34,6 +42,19 @@ nav#subject-picker {
 
       span {
         color: var(--accent-1);
+      }
+    }
+
+    &:active {
+      transform: scale(0.98);
+      &:not(.active) {
+        background-color: var(--bg-s-1);
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover:not(.active) {
+        background-color: var(--bg-s-1);
       }
     }
   }
