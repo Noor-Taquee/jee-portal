@@ -25,6 +25,26 @@
   }
 }
 
+.show .option-div.selected.incorrect {
+  outline: 2px solid var(--inc-color-1);
+  background-color: var(--inc-color-2);
+
+  .option-radio {
+    background-color: var(--inc-color-1);
+    color: var(--bg-p-1);
+  }
+}
+
+.show .option-div.correct {
+  outline: 2px solid var(--cor-color-1);
+  background-color: var(--cor-color-2);
+
+  .option-radio {
+    background-color: var(--cor-color-1);
+    color: var(--bg-p-1);
+  }
+}
+
 .option-radio {
   --size: 2.25em;
 
