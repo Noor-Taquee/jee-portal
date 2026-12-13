@@ -1,4 +1,8 @@
 .topic-card {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+
   height: 40px;
   width: 100%;
 
@@ -13,7 +17,9 @@
 
   background-color: var(--bg-s-2);
 
-  transition: border-radius 150ms ease-out;
+  transition:
+    border-radius 150ms ease-out,
+    background-color 100ms ease-out;
 
   span {
     color: var(--color-1);
@@ -30,7 +36,7 @@
     border-radius: 5px 5px 20px 20px;
   }
 
-  &:is(:hover, :focus-visible) {
+  &:is(:active, :focus-visible) {
     border-radius: 20px;
 
     background-color: var(--bg-s-3);
@@ -43,5 +49,22 @@
       stroke: var(--color-1);
       opacity: 1;
     }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+  	&:hover {
+      border-radius: 20px;
+
+      background-color: var(--bg-s-3);
+
+      span {
+        opacity: 1;
+      }
+
+      .lucide {
+        stroke: var(--color-1);
+        opacity: 1;
+      }
+  	}
   }
 }
