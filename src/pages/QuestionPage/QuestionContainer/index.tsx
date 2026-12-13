@@ -47,7 +47,11 @@ export default function QuestionContainer({
         <Numpad
           selectedAnswer={selectedAnswer as string | null}
           setSelectedAnswer={setSelectedAnswer}
-          settings={{ disable: checked }}
+          correctAnswer={question.correct_answer}
+          settings={{
+            disable: checked,
+            showStatus: checked
+          }}
         />
       )}
 
