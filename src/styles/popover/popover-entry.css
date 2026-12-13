@@ -7,7 +7,6 @@
   flex-direction: column;
 
   .popover-entry {
-    min-height: 3rem;
     padding: 0.5em 0.75em;
 
     p,
@@ -18,6 +17,7 @@
 
     @media (orientation: portrait) {
       min-height: 3rem;
+      padding: 0.5em 1em;
       span {
         font: var(--text-1);
       }
@@ -81,11 +81,11 @@
   width: 100%;
 
   border: none;
-  border-radius: 10px;
+  border-radius: 0.75em;
 
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 0.75em;
 
   transition:
     background-color 100ms ease-out,
@@ -97,7 +97,7 @@
   }
 
   .lucide {
-    --size: 18px;
+    --size: 1.125rem;
     stroke: var(--color-1);
   }
 
