@@ -16,9 +16,10 @@
 
   background-color: var(--bg-s-1);
 
-  &:hover {
-    background-color: var(--bg-s-3);
-  }
+  transform-origin: center;
+  transition:
+    background-color 100ms ease-out,
+    transform 100ms ease-out;
 
   span {
     font: var(--text-2);
@@ -28,5 +29,20 @@
 
   .lucide {
     --size: 18px;
+  }
+
+  &:active {
+    background-color: var(--bg-s-3);
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    background-color: var(--bg-s-3);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+  	&:hover {
+      background-color: var(--bg-s-3);
+  	}
   }
 }
