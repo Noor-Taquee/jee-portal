@@ -13,7 +13,9 @@
   border: none;
   border-radius: 10px;
 
-  transition: background-color 150ms ease-in;
+  transition:
+    background-color 100ms ease-out,
+    transform 100ms ease-out;
 
   display: flex;
   align-items: center;
@@ -48,9 +50,16 @@
     stroke: var(--bg-p-1);
   }
 
-  &:hover {
+  &:active {
     background-color: var(--color-2);
   }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--color-2);
+    }
+  }
+
 }
 
 .cta-1.danger {
@@ -63,7 +72,7 @@
     stroke: var(--bg-p-1);
   }
 
-  &:hover {
+  &:active {
     background-color: var(--inc-color-1);
 
     span {
@@ -71,6 +80,19 @@
     }
     .lucide {
       stroke: var(--bg-p-1);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--inc-color-1);
+
+      span {
+        color: var(--bg-p-1);
+      }
+      .lucide {
+        stroke: var(--bg-p-1);
+      }
     }
   }
 }
@@ -82,8 +104,14 @@
     color: var(--color-1);
   }
 
-  &:hover {
+  &:active {
     background-color: var(--bg-s-3);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--bg-s-3);
+    }
   }
 }
 
@@ -97,7 +125,7 @@
     stroke: var(--inc-color-1);
   }
 
-  &:hover {
+  &:active {
     background-color: var(--inc-color-1);
 
     span {
@@ -105,6 +133,19 @@
     }
     .lucide {
       stroke: var(--bg-p-1);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: var(--inc-color-1);
+
+      span {
+        color: var(--bg-p-1);
+      }
+      .lucide {
+        stroke: var(--bg-p-1);
+      }
     }
   }
 }
