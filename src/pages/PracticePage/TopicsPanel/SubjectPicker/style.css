@@ -53,9 +53,9 @@ nav#subject-picker {
     }
 
     @media (hover: hover) and (pointer: fine) {
-    	&:hover:not(.active) {
-    		background-color: var(--bg-s-1);
-    	}
+      &:hover:not(.active) {
+        background-color: var(--bg-s-1);
+      }
     }
   }
 }
