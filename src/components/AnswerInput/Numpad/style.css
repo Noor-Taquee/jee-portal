@@ -43,7 +43,6 @@
   box-shadow: inset 0px 0px 8px 0.4em var(--shadow);
 
   font: var(--font);
-
 }
 
 #numpad-input.correct {
