@@ -1,0 +1,16 @@
+#solution-panel div.answer {
+  padding: 1em;
+
+  border: none;
+  border-radius: 0.5em;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+
+  background-color: var(--bg-s-1);
+
+  p {
+    font: var(--text-1);
+  }
+}
