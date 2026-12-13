@@ -9,68 +9,84 @@
 
   flex-direction: column;
 
-  height: fit-content;
-  width: fit-content;
-
   background-color: var(--bg-h-1);
 
-  border: var(--border-1);
-  border-radius: 14px;
+  @media (orientation: landscape) {
+    height: fit-content;
+    width: fit-content;
 
-  &.up {
-    --y: 12px;
+    border: var(--border-1);
+    border-radius: 14px;
+
+    &.up {
+      --y: 12px;
+      top: auto;
+      bottom: anchor(top);
+      margin-bottom: var(--margin);
+    }
+
+    &.up-level {
+      --y: 12px;
+      top: auto;
+      bottom: anchor(bottom);
+    }
+
+    &.down {
+      --y: -12px;
+      bottom: auto;
+      top: anchor(bottom);
+      margin-top: var(--margin);
+    }
+
+    &.down-level {
+      --y: -12px;
+      bottom: auto;
+      top: anchor(top);
+    }
+
+    &.left {
+      --x: 12px;
+      left: auto;
+      right: anchor(left);
+      margin-right: var(--margin);
+    }
+
+    &.left-level {
+      --x: 12px;
+      left: auto;
+      right: anchor(right);
+    }
+
+    &.right {
+      --x: -12px;
+      right: auto;
+      left: anchor(right);
+      margin-left: var(--margin);
+    }
+
+    &.right-level {
+      --x: -12px;
+      right: auto;
+      left: anchor(left);
+    }
+
+    transform: translate(var(--x), var(--y)) scale(0.9);
+  }
+
+  @media (orientation: portrait) {
     top: auto;
-    bottom: anchor(top);
-    margin-bottom: var(--margin);
-  }
+    bottom: 0;
 
-  &.up-level {
-    --y: 12px;
-    top: auto;
-    bottom: anchor(bottom);
-  }
+    width: 100%;
+    padding-top: 1em;
 
-  &.down {
-    --y: -12px;
-    bottom: auto;
-    top: anchor(bottom);
-    margin-top: var(--margin);
-  }
+    border: none;
+    border-radius: 1rem 1rem 0em 0em;
 
-  &.down-level {
-    --y: -12px;
-    bottom: auto;
-    top: anchor(top);
-  }
-
-  &.left {
-    --x: 12px;
-    left: auto;
-    right: anchor(left);
-    margin-right: var(--margin);
-  }
-
-  &.left-level {
-    --x: 12px;
-    left: auto;
-    right: anchor(right);
-  }
-
-  &.right {
-    --x: -12px;
-    right: auto;
-    left: anchor(right);
-    margin-left: var(--margin);
-  }
-
-  &.right-level {
-    --x: -12px;
-    right: auto;
-    left: anchor(left);
+    transform: translateY(10rem) scale(0.9);
   }
 
   opacity: 0;
-  transform: translate(var(--x), var(--y)) scale(0.9);
 
   transition:
     opacity 150ms ease-out,
@@ -99,7 +115,12 @@
 @starting-style {
   .popover-card:popover-open {
     opacity: 0;
-    transform: translate(var(--x), var(--y)) scale(0.9);
+    @media (orientation: landscape) {
+      transform: translate(var(--x), var(--y)) scale(0.9);
+    }
+    @media (orientation: portrait) {
+      transform: translateY(10rem) scale(0.9);
+    }
 
     &::backdrop {
       background-color: transparent;
