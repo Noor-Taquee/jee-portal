@@ -1,5 +1,7 @@
 #account-button {
   cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
 
   width: 100%;
   height: fit-content;
@@ -13,6 +15,8 @@
   display: flex;
   align-items: center;
   gap: 8px;
+
+  transition: background-color 100ms ease-out;
 
   div.info {
     display: flex;
@@ -63,8 +67,14 @@
     stroke: var(--color-3);
   }
 
-  &:hover {
+  &:active {
     background-color: var(--bg-s-2);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+  	&:hover {
+      background-color: var(--bg-s-2);
+  	}
   }
 }
 
