@@ -72,9 +72,9 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-  	&:hover {
+    &:hover {
       background-color: var(--bg-s-2);
-  	}
+    }
   }
 }
 

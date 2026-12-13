@@ -118,12 +118,12 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-  	&:hover {
-  		background-color: var(--bg-s-1);
+    &:hover {
+      background-color: var(--bg-s-1);
 
       &.danger {
         background-color: var(--inc-color-2);
       }
-  	}
+    }
   }
 }
