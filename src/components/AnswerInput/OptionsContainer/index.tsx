@@ -6,7 +6,7 @@ import OptionDiv from "./OptionDiv";
 const defaultSettings: OptionsSettings = {
   disable: false,
   showAnswer: false,
-}
+};
 
 type OptionsSettings = {
   disable: boolean;
