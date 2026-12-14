@@ -9,7 +9,8 @@
 .rendered-content table {
   --border-1: 1px solid var(--bg-s-3);
 
-  padding: 0em;
+  padding: 0.01em;
+  margin: 0.5em 0em;
 
   border: var(--border-1);
   border-radius: 0.6em;
