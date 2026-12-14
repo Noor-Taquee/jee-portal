@@ -1,4 +1,5 @@
 #question-container {
+  flex-shrink: 0;
   width: 100%;
   max-width: min(40rem, 100%);
   height: 100%;
