@@ -1,6 +1,7 @@
 .rendered-content {
   p:not(.katex, .katex *) {
     font-size: var(--text-size);
+    line-height: 1.618;
     letter-spacing: 0.008em;
   }
 }
