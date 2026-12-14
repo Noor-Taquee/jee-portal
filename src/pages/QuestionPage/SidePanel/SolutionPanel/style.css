@@ -22,10 +22,12 @@
 
   p {
     font: var(--text-1);
+    text-align: center;
   }
 
   small {
     font: var(--text-2);
     color: var(--color-2);
+    text-align: center;
   }
 }
