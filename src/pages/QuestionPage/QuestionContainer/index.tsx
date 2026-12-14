@@ -30,30 +30,33 @@ export default function QuestionContainer({
   return (
     <div id="question-container">
       <QuestionHeader question={question} />
-      <QuestionCard content={question.question_text} />
-      {question.type.slug === "mcq" && (
-        <OptionsContainer
-          options={question.options as QuestionOptions}
-          selectedOption={selectedAnswer as OptionId | null}
-          setSelectedOption={setSelectedAnswer}
-          correctAnswer={question.correct_answer}
-          settings={{
-            disable: checked,
-            showAnswer: checked,
-          }}
-        />
-      )}
-      {question.type.slug === "numerical" && (
-        <Numpad
-          selectedAnswer={selectedAnswer as string | null}
-          setSelectedAnswer={setSelectedAnswer}
-          correctAnswer={question.correct_answer}
-          settings={{
-            disable: checked,
-            showStatus: checked,
-          }}
-        />
-      )}
+
+      <div className="question-wrapper">
+        <QuestionCard content={question.question_text} />
+        {question.type.slug === "mcq" && (
+          <OptionsContainer
+            options={question.options as QuestionOptions}
+            selectedOption={selectedAnswer as OptionId | null}
+            setSelectedOption={setSelectedAnswer}
+            correctAnswer={question.correct_answer}
+            settings={{
+              disable: checked,
+              showAnswer: checked,
+            }}
+          />
+        )}
+        {question.type.slug === "numerical" && (
+          <Numpad
+            selectedAnswer={selectedAnswer as string | null}
+            setSelectedAnswer={setSelectedAnswer}
+            correctAnswer={question.correct_answer}
+            settings={{
+              disable: checked,
+              showStatus: checked,
+            }}
+          />
+        )}
+      </div>
 
       <div className="question-control">
         <button
