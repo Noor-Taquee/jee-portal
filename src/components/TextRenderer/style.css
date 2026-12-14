@@ -1,6 +1,50 @@
 .rendered-content {
   p:not(.katex, .katex *) {
     font-size: var(--text-size);
+    line-height: 1.618;
     letter-spacing: 0.008em;
+  }
+}
+
+.rendered-content table {
+  --border-1: 1px solid var(--bg-s-3);
+
+  padding: 0.01em;
+  margin: 0.5em 0em;
+
+  border: var(--border-1);
+  border-radius: 0.56em;
+
+  th {
+    padding: 0.5em 1em;
+    margin: 0em;
+    background-color: var(--bg-p-2);
+  }
+
+  td {
+    padding: 0.5em 1em;
+  }
+
+  th,
+  td {
+    border: var(--border-1);
+  }
+
+  tr:first-child th {
+    &:first-child {
+      border-top-left-radius: 0.5em;
+    }
+    &:last-child {
+      border-top-right-radius: 0.5em;
+    }
+  }
+
+  tr:last-child td {
+    &:first-child {
+      border-bottom-left-radius: 0.5em;
+    }
+    &:last-child {
+      border-bottom-right-radius: 0.5em;
+    }
   }
 }
