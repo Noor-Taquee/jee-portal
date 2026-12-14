@@ -13,11 +13,12 @@
   margin: 0.5em 0em;
 
   border: var(--border-1);
-  border-radius: 0.6em;
+  border-radius: 0.56em;
 
   th {
-    background-color: var(--bg-p-2);
     padding: 0.5em 1em;
+    margin: 0em;
+    background-color: var(--bg-p-2);
   }
 
   td {
