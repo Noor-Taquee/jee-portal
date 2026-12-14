@@ -5,3 +5,44 @@
     letter-spacing: 0.008em;
   }
 }
+
+.rendered-content table {
+  --border-1: 1px solid var(--bg-s-3);
+
+  padding: 0em;
+
+  border: var(--border-1);
+  border-radius: 0.6em;
+
+  th {
+    background-color: var(--bg-p-2);
+    padding: 0.5em 1em;
+  }
+
+  td {
+    padding: 0.5em 1em;
+  }
+
+  th,
+  td {
+    border: var(--border-1);
+  }
+
+  tr:first-child th {
+    &:first-child {
+      border-top-left-radius: 0.5em;
+    }
+    &:last-child {
+      border-top-right-radius: 0.5em;
+    }
+  }
+
+  tr:last-child td {
+    &:first-child {
+      border-bottom-left-radius: 0.5em;
+    }
+    &:last-child {
+      border-bottom-right-radius: 0.5em;
+    }
+  }
+}
