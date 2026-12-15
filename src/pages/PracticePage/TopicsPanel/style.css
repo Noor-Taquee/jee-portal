@@ -31,6 +31,12 @@
   flex-direction: column;
   gap: 3px;
 
+  transition: opacity 300ms ease-out;
+
+  @starting-style {
+    opacity: 0;
+  }
+
   > header {
     width: 100%;
 
