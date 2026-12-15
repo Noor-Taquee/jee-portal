@@ -78,7 +78,6 @@
     bottom: 0;
 
     width: 100%;
-    padding-top: 1em;
     padding-bottom: env(safe-area-inset-bottom);
 
     border: none;
@@ -86,17 +85,31 @@
 
     transform: translateY(10rem) scale(0.9);
 
-    &::before {
-      content: "";
-      display: block;
+    > span.handle {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
 
-      width: 4rem;
+      flex-shrink: 0;
+      width: 100%;
       height: 0.4rem;
 
-      margin: 0rem auto 0.5rem;
+      padding: 1.25rem 0rem 1rem;
 
-      border-radius: 2px;
-      background: var(--bg-s-1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      &::before {
+        content: "";
+        display: block;
+
+        width: 4rem;
+        height: 0.4rem;
+
+        border-radius: 2px;
+        background: var(--bg-s-1);
+      }
     }
   }
 
