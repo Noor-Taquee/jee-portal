@@ -1,10 +1,9 @@
 import "./style.css";
 
-import { useState } from "react";
-
+import { useRef, useState } from "react";
 import type { Topic, Topics } from "@hooks/useTopicsMap";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 import type { ReviewQuestion, SetQuestion } from "../../../index";
-
 import SubjectTopics from "./SubjectTopics";
 
 interface Props {
@@ -18,6 +17,11 @@ export default function TopicPickerPopover({
   question,
   setQuestion,
 }: Props) {
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
+
   const [selectedTopics, setSelectedTopics] = useState(question.topics);
 
   const physicsTopics: Topic[] = [];
@@ -42,10 +46,16 @@ export default function TopicPickerPopover({
 
   return (
     <div
+      ref={cardRef}
+      popover="auto"
+      className="popover-card left bottom"
       id="review-topic-picker-popover"
       style={{ positionAnchor: "--review-topic-picker-popover-anchor" }}
-      popover="auto"
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div id="subject-container-wrapper">
         <SubjectTopics
           subjectName="Physics"
