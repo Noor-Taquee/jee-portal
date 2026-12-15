@@ -1,5 +1,10 @@
 #review-topic-picker-popover {
-  padding-inline: 0.25rem;
+  @media (orientation: landscape) {
+    top: 2rem;
+    transform-origin: right center;
+  }
+
+  padding: 0.5rem;
 
   #subject-container-wrapper {
     width: 100%;
