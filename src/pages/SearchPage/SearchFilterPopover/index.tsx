@@ -1,8 +1,14 @@
+import { useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { BookSearchIcon, CheckIcon, UserSearchIcon } from "lucide-react";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 
 export default function SearchFilterPopover() {
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
   useAutoClosePopover("search-filter-popover");
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,12 +23,17 @@ export default function SearchFilterPopover() {
 
   return (
     <div
+      ref={cardRef}
       popover="auto"
       role="menu"
       id="search-filter-popover"
       className="popover-card down left-level"
       style={{ positionAnchor: "--search-filter-popover-anchor" }}
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div className="vertical-container">
         <button
           aria-label="Question"

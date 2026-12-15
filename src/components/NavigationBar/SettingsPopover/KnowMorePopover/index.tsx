@@ -1,25 +1,34 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
-
 import {
   ExternalLinkIcon,
   HistoryIcon,
   InfoIcon,
   ScaleIcon,
   ShieldCheckIcon,
-} from "lucide-react";
+} from "lucide-react";import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 
 export default function KnowMorePopover() {
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
   useAutoClosePopover("know-more-popover");
 
   return (
     <div
+      ref={cardRef}
       role="menu"
       popover="auto"
       id="know-more-popover"
       className="popover-card bottom right up-level"
       style={{ positionAnchor: "--know-more-popover-anschor" }}
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div className="vertical-container">
         <Link
           aria-label="Terms of Service"
