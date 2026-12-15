@@ -55,10 +55,24 @@ export function usePopoverDismiss(
       // hand control back to the stylesheet
       cardEl.style.transition = "";
 
+      let shouldClose = false;
       if (dy > cardEl.offsetHeight * 0.3 || velocity > 0.6) {
+        shouldClose = true;
+      }
+
+      if (velocity < 0) {
+        shouldClose = false;
+      }
+
+      if (dy > cardEl.offsetHeight * 0.8) {
+        shouldClose = true;
+      }
+
+      if (shouldClose) {
         // existing exit transition continues from here
         cardEl.hidePopover();
       }
+
       // snaps back if it didn't close
       cardEl.style.transform = "";
     };
