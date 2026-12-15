@@ -48,7 +48,7 @@ export default function TopicPickerPopover({
     <div
       ref={cardRef}
       popover="auto"
-      className="popover-card left bottom"
+      className="popover-card left"
       id="review-topic-picker-popover"
       style={{ positionAnchor: "--review-topic-picker-popover-anchor" }}
     >
