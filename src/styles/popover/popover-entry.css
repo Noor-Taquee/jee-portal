@@ -17,9 +17,6 @@
     @media (orientation: portrait) {
       min-height: 3rem;
       padding: 0.5em 1em;
-      span {
-        font: var(--text-1);
-      }
     }
   }
 
