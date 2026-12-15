@@ -1,3 +1,14 @@
+@keyframes topic-appear {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 .topic-card {
   cursor: pointer;
   touch-action: manipulation;
@@ -20,6 +31,11 @@
   transition:
     border-radius 150ms ease-out,
     background-color 100ms ease-out;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: topic-appear 200ms ease-out both;
+    animation-delay: min(calc((sibling-index() - 1) * 40ms), 750ms);
+  }
 
   span {
     color: var(--color-1);
