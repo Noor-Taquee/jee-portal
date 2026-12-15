@@ -1,6 +1,8 @@
-import type { ReviewQuestion, SetQuestion } from "../../index";
-import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import { useRef } from "react";
 import { CheckIcon } from "lucide-react";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import type { ReviewQuestion, SetQuestion } from "../../index";
 
 interface Props {
   question: ReviewQuestion;
@@ -11,16 +13,25 @@ export default function ReviewQuestionTypePopover({
   question,
   setQuestion,
 }: Props) {
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
   useAutoClosePopover("review-question-type-popover");
 
   return (
     <div
+      ref={cardRef}
       popover="auto"
       role="menu"
       id="review-question-type-popover"
       className="popover-card down left-level"
       style={{ positionAnchor: "--review-question-popover-anchor" }}
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div className="vertical-container">
         <button
           aria-label="MCQ (Single Correct Answer)"

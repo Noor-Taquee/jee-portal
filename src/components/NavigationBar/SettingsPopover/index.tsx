@@ -1,5 +1,6 @@
 import "./style.css";
 
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ChevronRight,
@@ -10,20 +11,30 @@ import {
 } from "lucide-react";
 import { useUser } from "@hooks/useUser";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 
 export default function SettingsPopover() {
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
   useAutoClosePopover("settings-popover");
 
   const { user, logout } = useUser();
 
   return (
     <div
+      ref={cardRef}
       role="menu"
       popover="auto"
       id="settings-popover"
       className="popover-card up right-level"
       style={{ positionAnchor: "--settings-popover-anchor" }}
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div className="vertical-container">
         <Link
           aria-label="Profile"

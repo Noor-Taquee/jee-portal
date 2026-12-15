@@ -1,19 +1,31 @@
+import { useRef } from "react";
 import { CheckIcon } from "lucide-react";
 import { useSettings } from "@hooks/useSettings";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 
 const SettingsThemePopover = () => {
-  const settings = useSettings();
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
   useAutoClosePopover("settings-theme-popover");
+
+  const settings = useSettings();
 
   return (
     <div
+      ref={cardRef}
       role="menu"
       id="settings-theme-popover"
       popover="auto"
       className="popover-card down left-level"
       style={{ positionAnchor: "--settings-theme-popover-anchor" }}
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div className="vertical-container">
         <button
           aria-label="system"

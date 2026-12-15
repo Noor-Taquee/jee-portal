@@ -7,32 +7,32 @@
   flex-direction: column;
 
   .popover-entry {
-    padding: 0.5em 0.75em;
+    padding: 0.5em 1em;
+    gap: 1em;
 
-    p,
     span {
-      margin-right: 28px;
+      margin-right: 1.75em;
       text-align: start;
     }
 
     @media (orientation: portrait) {
       min-height: 3rem;
       padding: 0.5em 1em;
-      span {
-        font: var(--text-1);
-      }
     }
   }
 
   .lucide {
     &.next {
-      --size: 16px;
+      --size: 1rem;
       stroke: var(--color-2);
       margin-left: auto;
+      @media (orientation: portrait) {
+        --size: 1.25rem;
+      }
     }
     &.check {
       stroke: var(--accent-1);
-      stroke-width: 2px;
+      stroke-width: 0.125rem;
       margin-left: auto;
     }
   }
@@ -65,7 +65,6 @@
     flex-direction: column;
     justify-content: center;
 
-    p,
     span {
       text-align: center;
     }
@@ -77,8 +76,8 @@
   touch-action: manipulation;
   user-select: none;
 
-  height: fit-content;
   width: 100%;
+  height: fit-content;
 
   border: none;
   border-radius: 0.75em;
@@ -91,7 +90,6 @@
     background-color 100ms ease-out,
     transform 100ms ease-out;
 
-  p,
   span {
     font: var(--text-2);
   }
@@ -102,7 +100,6 @@
   }
 
   &:focus-visible {
-    outline: none;
     background-color: var(--bg-s-1);
   }
 
@@ -132,6 +129,17 @@
       &.danger {
         background-color: var(--inc-color-2);
       }
+    }
+  }
+
+  @media (orientation: portrait) {
+    span {
+      font: var(--text-1);
+    }
+
+    .lucide {
+      --size: 1.5rem;
+      stroke: var(--color-1);
     }
   }
 }
