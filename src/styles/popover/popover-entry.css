@@ -25,6 +25,9 @@
       --size: 1rem;
       stroke: var(--color-2);
       margin-left: auto;
+      @media (orientation: portrait) {
+        --size: 1.25rem;
+      }
     }
     &.check {
       stroke: var(--accent-1);
