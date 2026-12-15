@@ -6,7 +6,6 @@
   --margin: 6px;
 
   position: fixed;
-  padding-bottom: env(safe-area-inset-bottom);
 
   flex-direction: column;
 
@@ -80,6 +79,7 @@
 
     width: 100%;
     padding-top: 1em;
+    padding-bottom: env(safe-area-inset-bottom);
 
     border: none;
     border-radius: 1.5rem 1.5rem 0em 0em;
