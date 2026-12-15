@@ -25,13 +25,13 @@
 
   .lucide {
     &.next {
-      --size: 16px;
+      --size: 1rem;
       stroke: var(--color-2);
       margin-left: auto;
     }
     &.check {
       stroke: var(--accent-1);
-      stroke-width: 2px;
+      stroke-width: 0.125rem;
       margin-left: auto;
     }
   }
