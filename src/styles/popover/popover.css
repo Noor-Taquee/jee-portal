@@ -85,6 +85,19 @@
     border-radius: 1.5rem 1.5rem 0em 0em;
 
     transform: translateY(10rem) scale(0.9);
+
+    &::before {
+      content: "";
+      display: block;
+
+      width: 4rem;
+      height: 0.4rem;
+
+      margin: 0rem auto 0.5rem;
+
+      border-radius: 2px;
+      background: var(--bg-s-1);
+    }
   }
 
   opacity: 0;
