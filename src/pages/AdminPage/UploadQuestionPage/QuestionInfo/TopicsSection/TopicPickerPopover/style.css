@@ -1,46 +1,5 @@
-#review-topic-picker-popover:popover-open {
-  top: anchor(bottom);
-  left: auto;
-  right: anchor(right);
-  bottom: auto;
-
-  margin: 4px 0px;
-  padding: 6px;
-
-  border: var(--border-1);
-  border-radius: 12px;
-
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-
-  background-color: var(--bg-h-1);
-
-  transition:
-    transform 200ms ease-out,
-    opacity 200ms ease-out;
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-
-  @media (orientation: portrait) {
-    top: auto;
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-
-    margin: 0em;
-
-    border: none;
-    border-radius: 1em 1em 0em 0em;
-
-    @starting-style {
-      transform: translateY(200px);
-    }
-  }
+#review-topic-picker-popover {
+  padding-inline: 0.25rem;
 
   #subject-container-wrapper {
     width: 100%;
@@ -48,6 +7,8 @@
 
     overflow-x: hidden;
     overflow-y: auto;
+
+    margin: 0.5rem 0;
 
     display: flex;
     justify-content: space-between;
@@ -133,6 +94,4 @@
       margin-left: auto;
     }
   }
-
-  box-shadow: 0px 0px 10px var(--shadow);
 }
