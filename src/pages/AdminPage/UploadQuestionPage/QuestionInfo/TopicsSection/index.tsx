@@ -1,11 +1,10 @@
 import "./style.css";
 
+import { PlusIcon } from "lucide-react";
 import { useTopicsMap } from "@hooks/useTopicsMap";
-
+import TopicPickerPopover from "./TopicPickerPopover";
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-import { PlusIcon } from "lucide-react";
-import TopicPickerPopover from "./TopicPickerPopover";
 
 interface Props {
   question: ReviewQuestion;
@@ -31,6 +30,7 @@ export default function TopicsSection({ question, setQuestion }: Props) {
             <p className="topic-pill loading"></p>
           </>
         )}
+
         {!loading &&
           question.topics.map((topic, index) => (
             <p
@@ -40,6 +40,7 @@ export default function TopicsSection({ question, setQuestion }: Props) {
               {topics?.get(topic)?.name || "unknown"}
             </p>
           ))}
+
         {!loading && (
           <button
             id="add-topic-button"
@@ -49,6 +50,7 @@ export default function TopicsSection({ question, setQuestion }: Props) {
             <PlusIcon />
           </button>
         )}
+
         <TopicPickerPopover
           topics={topics}
           question={question}
