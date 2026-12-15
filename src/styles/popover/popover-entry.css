@@ -9,7 +9,6 @@
   .popover-entry {
     padding: 0.5em 0.75em;
 
-    p,
     span {
       margin-right: 28px;
       text-align: start;
@@ -65,7 +64,6 @@
     flex-direction: column;
     justify-content: center;
 
-    p,
     span {
       text-align: center;
     }
@@ -91,7 +89,6 @@
     background-color 100ms ease-out,
     transform 100ms ease-out;
 
-  p,
   span {
     font: var(--text-2);
   }
