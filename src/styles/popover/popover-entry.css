@@ -100,7 +100,6 @@
   }
 
   &:focus-visible {
-    outline: none;
     background-color: var(--bg-s-1);
   }
 
