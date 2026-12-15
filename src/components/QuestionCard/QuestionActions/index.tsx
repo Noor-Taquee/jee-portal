@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import {
   BugIcon,
   SigmaIcon,
@@ -6,6 +7,7 @@ import {
   BookmarkPlusIcon,
 } from "lucide-react";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 import type { SearchQuestion } from "..";
 
 interface Props {
@@ -15,6 +17,10 @@ interface Props {
 }
 
 const QuestionActions = ({ question, rawText, setRawText }: Props) => {
+  const handleRef = useRef<HTMLSpanElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  usePopoverDismiss(cardRef, handleRef);
   useAutoClosePopover(`--question-${question.id}-actions-popover`);
 
   const shareData: ShareData = {
@@ -25,6 +31,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
 
   return (
     <div
+      ref={cardRef}
       popover="auto"
       className="popover-card left down"
       id={`--question-${question.id}-actions-popover`}
@@ -32,6 +39,10 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
         positionAnchor: `--question-${question.id}-actions-popover-anchor`,
       }}
     >
+      <span
+        ref={handleRef}
+        className="handle"
+      ></span>
       <div className="horizontal-container">
         <button
           aria-label="Share"
