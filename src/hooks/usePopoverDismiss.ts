@@ -1,5 +1,11 @@
 import { useEffect, type RefObject } from "react";
 
+/**
+ * Enables downward drag-to-dismiss gesture support on a popover element via a
+ * dedicated drag handle using pointer events and velocity tracking.
+ * @param card - Ref to the popover container (`HTMLDivElement`) being dragged and dismissed.
+ * @param handle - Ref to the drag handle (`HTMLSpanElement`) that captures pointer gestures.
+ */
 export function usePopoverDismiss(
   card: RefObject<HTMLDivElement | null>,
   handle: RefObject<HTMLSpanElement | null>
