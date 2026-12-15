@@ -8,6 +8,7 @@
 
   .popover-entry {
     padding: 0.5em 1em;
+    gap: 1em;
 
     span {
       margin-right: 1.75em;
