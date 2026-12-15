@@ -5,7 +5,6 @@ import { useTopicsMap } from "@hooks/useTopicsMap";
 import TopicPickerPopover from "./TopicPickerPopover";
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-
 interface Props {
   question: ReviewQuestion;
   setQuestion: SetQuestion;
