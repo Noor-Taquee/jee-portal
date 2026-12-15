@@ -6,7 +6,8 @@ import {
   InfoIcon,
   ScaleIcon,
   ShieldCheckIcon,
-} from "lucide-react";import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
+} from "lucide-react";
+import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 
 export default function KnowMorePopover() {
