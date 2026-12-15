@@ -131,4 +131,15 @@
       }
     }
   }
+
+  @media (orientation: portrait) {
+    span {
+      font: var(--text-1);
+    }
+
+    .lucide {
+      --size: 1.5rem;
+      stroke: var(--color-1);
+    }
+  }
 }
