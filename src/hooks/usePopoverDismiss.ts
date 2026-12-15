@@ -1,8 +1,8 @@
 import { useEffect, type RefObject } from "react";
 
 export function usePopoverDismiss(
-  card: RefObject<HTMLElement | null>,
-  handle: RefObject<HTMLElement | null>,
+  card: RefObject<HTMLDivElement | null>,
+  handle: RefObject<HTMLSpanElement | null>
 ) {
   useEffect(() => {
     const cardEl = card.current;
