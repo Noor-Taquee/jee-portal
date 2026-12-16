@@ -3,19 +3,8 @@
 
   scroll-timeline-name: --topic-panel-scroll;
   scroll-timeline-axis: y;
-
-  /* Allows descendants outside the direct parent chain to see --topic-panel-scroll */
   timeline-scope: --topic-panel-scroll;
   scroll-margin-top: 30rem;
-}
-
-@keyframes fade {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.15;
-  }
 }
 
 .question-list {
