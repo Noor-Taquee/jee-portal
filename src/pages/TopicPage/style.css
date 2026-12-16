@@ -1,44 +1,28 @@
-.topic-header {
-  --height: 62px;
-  --pad: 6px;
-  height: var(--height);
-  width: fit-content;
+#topic-questions-page {
+  padding: 0rem 0rem 2rem;
 
-  padding: var(--pad);
+  scroll-timeline-name: --topic-panel-scroll;
+  scroll-timeline-axis: y;
 
-  border: none;
-  border-radius: calc(var(--height) / 2);
+  /* Allows descendants outside the direct parent chain to see --topic-panel-scroll */
+  timeline-scope: --topic-panel-scroll;
+  scroll-margin-top: 30rem;
+}
 
-  display: flex;
-  align-items: center;
-  gap: 4px;
-
-  background-color: var(--color-2);
-
-  > div {
-    margin: 0px 16px 0px 8px;
+@keyframes fade {
+  from {
+    opacity: 1;
   }
-
-  p {
-    font: var(--header-2);
-    color: var(--bg-s-1);
-  }
-
-  small {
-    font: var(--text-3);
-    color: var(--bg-s-1);
-  }
-
-  .lucide {
-    --size: calc(var(--height) - 2 * var(--pad));
-    stroke: var(--bg-p-1);
+  to {
+    opacity: 0.15;
   }
 }
 
 .question-list {
+  padding: 1rem 0.5rem 2rem;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
 
   row-rule: 1px solid var(--bg-s-3);
 }
