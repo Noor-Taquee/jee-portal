@@ -1,7 +1,7 @@
 import "./style.css";
 
-import type { OptionId, QuestionOption } from "@utils/parseQuestion";
 import TextRenderer from "@components/TextRenderer";
+import type { OptionId, QuestionOption } from "@utils/parseQuestion";
 import type { OptionsSettings } from "..";
 
 interface Props {
