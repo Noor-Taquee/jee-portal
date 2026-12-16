@@ -1,0 +1,100 @@
+@keyframes topic-header-anim {
+  to {
+    padding-top: 1rem;
+    padding-left: 1rem;
+
+    --bg: var(--bg-p-2);
+  }
+}
+
+@property --bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+.topic-header {
+  --bg: var(--bg-p-1);
+  --icon-sz: 3rem;
+
+  position: sticky;
+  z-index: 1;
+  top: 0;
+
+  width: 100%;
+
+  padding-top: 3rem;
+  padding-right: 2rem;
+  padding-bottom: 2rem;
+  padding-left: calc(var(--icon-sz) + 1rem + 1rem);
+
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  background: linear-gradient(
+    to bottom,
+    var(--bg) 90%,
+    color-mix(in srgb, var(--bg), transparent)
+  );
+
+  animation: topic-header-anim ease-out forwards;
+  animation-timeline: --topic-panel-scroll;
+  animation-range: 0.25rem 20rem;
+}
+
+@keyframes topic-icon-anim {
+  to {
+    transform: translate(calc(var(--icon-sz) / -2), calc(var(--icon-sz) / -2))
+      scale(3);
+    opacity: 0.05;
+  }
+}
+
+.topic-icon {
+  position: absolute;
+  left: 1rem;
+
+  --size: var(--icon-sz);
+  stroke: var(--color-1);
+
+  animation: topic-icon-anim ease-out forwards;
+  animation-timeline: --topic-panel-scroll;
+  animation-range: 0.25rem 20rem;
+}
+
+.topic-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+p.topic-title {
+  z-index: 1;
+  font: var(--header-2);
+  font-weight: 600;
+  color: var(--color-1);
+}
+
+.topic-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  a {
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  span {
+    font: var(--text-2);
+  }
+
+  .lucide {
+    --size: 1rem;
+    stroke: var(--color-2);
+  }
+}
