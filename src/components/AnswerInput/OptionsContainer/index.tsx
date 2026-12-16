@@ -3,14 +3,32 @@ import "./style.css";
 import type { OptionId, QuestionOptions } from "@utils/parseQuestion";
 import OptionDiv from "./OptionDiv";
 
+export type OptionsSettings = {
+  /**
+   * Blocks any type of input.
+   * @default false
+   */
+  disable: boolean;
+
+  /**
+   * Whether to show answer using visual styles.
+   * @default false
+   */
+  showAnswer: boolean;
+
+  /**
+   * Stops user from unselecting an option.
+   *
+   * **NOTE**: It doesn't stop users from choosing another option.
+   * @default true
+   */
+  allowUnselection: boolean;
+};
+
 const defaultSettings: OptionsSettings = {
   disable: false,
   showAnswer: false,
-};
-
-type OptionsSettings = {
-  disable: boolean;
-  showAnswer: boolean;
+  allowUnselection: true,
 };
 
 interface Props {
@@ -51,6 +69,7 @@ const OptionsContainer = ({
           option={option}
           setSelectedOption={setSelectedOption}
           correct={settings.showAnswer && option.id === correctAnswer}
+          settings={settings}
           key={option.id}
         />
       ))}
