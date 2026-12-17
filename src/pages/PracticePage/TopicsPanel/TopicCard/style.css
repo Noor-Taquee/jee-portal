@@ -38,6 +38,11 @@
   }
 
   span {
+    height: fit-content;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
     color: var(--color-1);
     opacity: 0.8;
   }
@@ -50,6 +55,10 @@
 
   &:last-child {
     border-radius: 5px 5px 1.25em 1.25em;
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
   }
 
   &:is(:active, :focus-visible) {
