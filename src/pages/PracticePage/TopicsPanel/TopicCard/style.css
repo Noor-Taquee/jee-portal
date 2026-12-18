@@ -10,11 +10,15 @@
 }
 
 .topic-card {
-  cursor: pointer;
+  --height: 2.5rem;
+  cursor: pointer;@media (pointer: coarse) or (pointer: none) {
+    --height: 3rem;
+  }
+
   touch-action: manipulation;
   user-select: none;
 
-  height: 2.5em;
+  height: var(--height);
   width: 100%;
 
   padding: 0px 0.5em 0px 0.75em;
@@ -62,7 +66,7 @@
   }
 
   &:is(:active, :focus-visible) {
-    border-radius: 1.25em;
+    border-radius: calc(var(--height) / 2);
 
     background-color: var(--bg-s-3);
 
@@ -78,7 +82,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      border-radius: 1.25em;
+      border-radius: calc(var(--height) / 2);
 
       background-color: var(--bg-s-3);
 
