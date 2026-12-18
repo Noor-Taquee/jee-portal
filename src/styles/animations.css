@@ -1,3 +1,9 @@
+:root {
+  --ease-out-1: cubic-bezier(0, 0, 0.3, 1);
+  --ease-out-os-1: cubic-bezier(0, 0, 0.55, 1.5);
+  --ease-out-os-2: cubic-bezier(0, 0, 0.2, 1.4);
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
