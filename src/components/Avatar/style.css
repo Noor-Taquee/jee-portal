@@ -16,7 +16,7 @@
 
   > span {
     color: var(--color-1);
-    font: var(--text-2);
     font: 600 10px "Inter";
+    text-transform: uppercase;
   }
 }
