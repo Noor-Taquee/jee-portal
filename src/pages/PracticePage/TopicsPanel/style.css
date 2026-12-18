@@ -109,7 +109,8 @@
     color: var(--bg-p-1);
   }
 
-    background-color: var(--color-3);
+  .unit-section::scroll-marker:target-current:active {
+    transform: scale(1);
   }
 }
 
