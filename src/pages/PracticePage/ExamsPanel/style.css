@@ -1,0 +1,16 @@
+.exam-list {
+  padding: 0rem 1rem;
+
+  @media (orientation: landscape) {
+    display: grid;
+    grid-auto-columns: minmax(20rem, 30rem);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  @media (orientation: portrait) {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+  }
+}
