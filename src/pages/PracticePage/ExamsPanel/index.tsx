@@ -8,7 +8,7 @@ export type SearchExam = {
   id: number;
   name: string;
   date: string;
-  type: string;
+  exam_type: string;
 }
 
 const ExamsPanel = () => {
