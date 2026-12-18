@@ -68,27 +68,28 @@
       content: "";
       cursor: pointer;
 
-      height: 0.5rem;
-      width: 0.5rem;
+      height: 1rem;
+      width: 1rem;
+      overflow: hidden;
 
-      border-radius: 0.25rem;
+      border-radius: 0.5rem;
 
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--bg-s-1);
+      background-color: var(--color-3);
 
       interpolate-size: allow-keywords;
       transition:
-        width 200ms ease-out,
-        height 200ms ease-out,
+        width 300ms var(--ease-out-os-2),
+        height 200ms var(--ease-out-os-2),
+        transform 200ms var(--ease-out-1),
         background-color 120ms ease-out;
     }
   }
 
   .unit-section::scroll-marker:active {
-    background-color: var(--bg-s-2);
-    transform: scale(1.9);
+    transform: scale(1.5);
   }
 
   .unit-section::scroll-marker:target-current {
@@ -96,6 +97,7 @@
     z-index: 1;
 
     width: fit-content;
+    width: calc-size(fit-content);
     height: 1.25rem;
 
     padding: 0rem 0.5rem;
@@ -105,8 +107,10 @@
     white-space: nowrap;
     text-decoration: none;
     color: var(--bg-p-1);
+  }
 
-    background-color: var(--color-3);
+  .unit-section::scroll-marker:target-current:active {
+    transform: scale(1);
   }
 }
 
