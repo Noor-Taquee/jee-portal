@@ -6,14 +6,11 @@
   width: fit-content;
   height: fit-content;
   min-height: 2.5rem;
-  @media (pointer: coarse) or (pointer: none) {
-    min-height: 2.75rem;
-  }
 
-  padding: 10px 12px;
+  padding: 0.5rem 0.75rem;
 
   border: none;
-  border-radius: 10px;
+  border-radius: 0.7rem;
 
   transition:
     background-color 100ms ease-out,
@@ -22,14 +19,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 0.5rem;
 
   span {
-    font: var(--text-2);
+    font: var(--text-1);
   }
 
   .lucide {
-    --size: 16px;
+    --size: 1rem;
   }
 
   &.fill {
@@ -38,6 +35,12 @@
 
   &:active {
     transform: scale(0.97);
+  }
+}
+
+@media (pointer: coarse) or (pointer: none) {
+  .cta {
+    min-height: 2.75rem;
   }
 }
 
