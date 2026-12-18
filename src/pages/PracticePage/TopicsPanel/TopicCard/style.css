@@ -11,7 +11,8 @@
 
 .topic-card {
   --height: 2.5rem;
-  cursor: pointer;@media (pointer: coarse) or (pointer: none) {
+  cursor: pointer;
+  @media (pointer: coarse) or (pointer: none) {
     --height: 3rem;
   }
 
