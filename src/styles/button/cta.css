@@ -3,8 +3,11 @@
   touch-action: manipulation;
   user-select: none;
 
-  height: fit-content;
   width: fit-content;
+  height: fit-content;
+  @media (pointer: coarse) or (pointer: none) {
+    min-height: 2.75rem;
+  }
 
   padding: 10px 12px;
 
