@@ -1,8 +1,8 @@
 import "./style.css";
 
 import { Link } from "react-router-dom";
+import { CalendarIcon, HourglassIcon } from "lucide-react";
 import type { SearchExam } from "..";
-import { CalendarIcon, FlagIcon, HourglassIcon } from "lucide-react";
 
 interface Props {
   exam: SearchExam;
@@ -10,13 +10,16 @@ interface Props {
 
 const ExamCard = ({ exam }: Props) => {
   return (
-    <article
-      className="exam-card"
-    >
+    <article className="exam-card">
       <h2>{exam.name}</h2>
       <div className="exam-info">
         <div className="info-box">
-          <FlagIcon className="info-icon" />
+          <img
+            src="/images/nta_logo.png"
+            alt="NTA Logo"
+            loading="lazy"
+            className="institution-logo"
+          />
           <span>{exam.exam_type}</span>
         </div>
         <div className="info-box">
