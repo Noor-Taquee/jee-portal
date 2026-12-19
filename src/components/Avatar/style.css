@@ -2,7 +2,7 @@
   flex-shrink: 0;
 
   aspect-ratio: 1 / 1;
-  width: 28px;
+  width: 1.75rem;
 
   overflow: hidden;
 
@@ -16,7 +16,7 @@
 
   > span {
     color: var(--color-1);
-    font: var(--text-2);
     font: 600 10px "Inter";
+    text-transform: uppercase;
   }
 }

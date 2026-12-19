@@ -92,9 +92,18 @@ p.topic-title {
   gap: 0.3rem;
 
   a {
+    padding: 0.2rem 0.5rem;
+    border-radius: 1rem;
+
     @media (hover: hover) and (pointer: fine) {
       &:hover {
         text-decoration: underline;
+      }
+    }
+
+    @media (pointer: coarse) or (pointer: none) {
+      &:active {
+        background-color: var(--bg-s-1);
       }
     }
   }
