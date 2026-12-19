@@ -9,7 +9,7 @@ export type SearchExam = {
   name: string;
   date: string;
   exam_type: string;
-}
+};
 
 const ExamsPanel = () => {
   const { loading, result } = useFetch<{
@@ -17,9 +17,9 @@ const ExamsPanel = () => {
     exams: SearchExam[];
   }>(`/api/jee/search/exam/byType?examType=${"JEE Main"}`);
 
-  if (loading) return <PageLoader />
+  if (loading) return <PageLoader />;
 
-  if (!result || !result.exams) return <p>Error!</p>
+  if (!result || !result.exams) return <p>Error!</p>;
 
   return (
     <div>
