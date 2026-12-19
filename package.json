@@ -45,7 +45,7 @@
     "@libsql/client": "^0.18.0",
     "framer-motion": "^14.14.0",
     "idb": "^8.0.4",
-    "katex": "0.16.47",
+    "katex": "0.19.1",
     "lucide-react": "^1.75.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
