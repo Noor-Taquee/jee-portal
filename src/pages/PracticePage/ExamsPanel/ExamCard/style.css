@@ -32,11 +32,21 @@
   align-items: center;
 
   .info-box {
+    height: 1.5rem;
+
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+
     display: flex;
     align-items: center;
     gap: 0.25rem;
 
-    background-color: var(--bg-p-1);
+    background-color: var(--bg-s-1);
+
+    .institution-logo {
+      aspect-ratio: 1 / 1;
+      width: 1rem;
+    }
 
     .info-icon {
       --size: 0.75rem;
