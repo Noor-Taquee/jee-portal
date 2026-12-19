@@ -40,7 +40,12 @@
 
   animation: topic-header-anim ease-out forwards;
   animation-timeline: --topic-panel-scroll;
-  animation-range: 0.25rem 20rem;
+  @media (prefers-reduced-motion: no-preference) {
+    animation-range: 0.25rem 20rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation-range: 0.25rem 0.25rem;
+  }
 }
 
 @keyframes topic-icon-anim {
@@ -60,7 +65,12 @@
 
   animation: topic-icon-anim ease-out forwards;
   animation-timeline: --topic-panel-scroll;
-  animation-range: 0.25rem 20rem;
+  @media (prefers-reduced-motion: no-preference) {
+    animation-range: 0.25rem 20rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation-range: 0.25rem 0.25rem;
+  }
 }
 
 .topic-header > div {
