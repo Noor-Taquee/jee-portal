@@ -1,35 +1,24 @@
 import "./style.css";
 
-import { useParams } from "react-router-dom";
+import { Outlet, useParams } from "react-router-dom";
 import { useFetch } from "@/hooks/useFetch";
 import PageLoader from "@components/PageLoader";
 import ConditionalComponent from "@components/ConditionalComponent";
-import QuestionCard from "@components/QuestionCard";
 import ExamHeader from "./ExamHeader";
 
-type ExamSearchQuestion = {
+export type ExamData = {
   id: number;
-  type: number;
-  question_text: string;
-  attempts_count: number;
-};
-
-type Result = {
-  exam: {
-    id: number;
-    name: string;
-    exam_type: string;
-    date: string;
-  };
-  questions: ExamSearchQuestion[];
+  name: string;
+  exam_type: string;
+  date: string;
 };
 
 const ExamPage = () => {
   const { examId } = useParams();
 
-  const { loading, result, error, retry } = useFetch<Result>(
-    `/api/jee/search/question/byTopic?topicId=${examId}`
-  );
+  const { loading, result, error, retry } = useFetch<{
+    exam: ExamData;
+  }>(`/api/jee/search/exam/byId?examId=${examId}`);
 
   return (
     <div
@@ -44,17 +33,7 @@ const ExamPage = () => {
           fallback={<ErrorPage retry={retry} />}
         >
           <ExamHeader exam={result.exam} />
-          <div className="question-list">
-            {result.questions.map((question) => (
-              <QuestionCard
-                question={{
-                  ...question,
-                  exams: [result.exam],
-                }}
-                key={question.id}
-              />
-            ))}
-          </div>
+          <Outlet  />
         </ConditionalComponent>
       )}
     </div>
