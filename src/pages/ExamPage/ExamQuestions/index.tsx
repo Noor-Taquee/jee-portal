@@ -1,11 +1,11 @@
 import "./style.css";
 
-import { useParams } from "react-router-dom";
+import { useOutletContext, useParams } from "react-router-dom";
 import { useFetch } from "@hooks/useFetch";
 import QuestionCard from "@components/QuestionCard";
 import PageLoader from "@components/PageLoader";
 
-import type { ExamData } from "..";
+import type { ExamOutletContext } from "..";
 
 type ExamSearchQuestion = {
   id: number;
@@ -15,14 +15,14 @@ type ExamSearchQuestion = {
 };
 
 type Result = {
-  exam: ExamData;
   questions: ExamSearchQuestion[];
 };
 
 const ExamQuestions = () => {
   const { examId } = useParams();
+  const { exam } = useOutletContext<ExamOutletContext>();
 
-  const { loading, result, error, retry } = useFetch<Result>(
+  const { loading, result } = useFetch<Result>(
     `/api/jee/search/question/byExam?examId=${examId}`
   );
 
@@ -31,18 +31,17 @@ const ExamQuestions = () => {
   if (!result) return <p>Error</p>;
 
   return (
-    <li className="question-list">
-      {result.questions.map((question, i) => (
+    <ul className="question-list">
+      {result.questions.map((question) => (
         <QuestionCard
           question={{
             ...question,
-            id: i + 1,
-            exams: [result.exam],
+            exams: [exam],
           }}
           key={question.id}
         />
       ))}
-    </li>
+    </ul>
   );
 };
 
