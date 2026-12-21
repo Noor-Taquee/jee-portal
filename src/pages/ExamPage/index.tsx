@@ -22,7 +22,7 @@ const ExamPage = () => {
 
   return (
     <div
-      id="topic-questions-page"
+      id="exam-page"
       className="app-panel"
     >
       {loading || !result ? (
