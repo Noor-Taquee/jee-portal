@@ -68,28 +68,12 @@ export const onRequestGet: PagesFunction<TursoEnv> = async (context) => {
   } catch (error: unknown) {
     console.error(error);
 
-        const err = error as {
-          name?: string;
-          message?: string;
-          code?: string;
-          cause?: unknown;
-        };
-
-        return Response.json(
-          {
-            success: false,
-            error: "Internal server error",
-            extra: {
-              name: err?.name,
-              code: err?.code,
-              message: err?.message,
-              cause:
-                err?.cause instanceof Error
-                  ? { name: err.cause.name, message: err.cause.message }
-                  : err?.cause,
-            },
-          },
-          { status: 500 }
-        );
+    return Response.json(
+      {
+        success: false,
+        error: "Internal server error",
+      },
+      { status: 500 }
+    );
   }
 };
