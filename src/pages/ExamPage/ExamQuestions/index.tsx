@@ -3,6 +3,7 @@ import "./style.css";
 import { useParams } from "react-router-dom";
 import { useFetch } from "@hooks/useFetch";
 import QuestionCard from "@components/QuestionCard";
+import PageLoader from "@components/PageLoader";
 
 import type { ExamData } from "..";
 
@@ -24,6 +25,8 @@ const ExamQuestions = () => {
   const { loading, result, error, retry } = useFetch<Result>(
     `/api/jee/search/question/byExam?examId=${examId}`
   );
+
+  if (loading) return <PageLoader />;
 
   if (!result) return <p>Error</p>;
 
