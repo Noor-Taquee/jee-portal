@@ -1,9 +1,16 @@
 #exam-panel-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  left: 0;
+
   padding: 2rem;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
+
+  background-color: var(--bg-p-1);
 
   > div {
     display: flex;
