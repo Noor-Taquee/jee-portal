@@ -1,34 +1,18 @@
 import "./style.css";
 
-import { useParams } from "react-router-dom";
-import { useFetch } from "@hooks/useFetch";
 import PercentileChart from "./PercentileChart";
-import type { ExamData } from "..";
+import ContestantsChart from "./ContestantsChart";
 
 const ExamInfo = () => {
-  const { examId } = useParams();
-
-  const { loading, result, error, retry } = useFetch<{
-    exam: ExamData;
-  }>(`/api/jee/search/exam/byId?examId=${examId}`);
-
-  if (!result) return <p>Error</p>;
-
-  const exam = result.exam;
-
   return (
     <div id="exam-page-info">
-      <section id="contestants">
-        <div className="key">
-          <p>Contestants</p>
-        </div>
-        <div className="value">
-          <p>1645387</p>
-        </div>
-      </section>
-      <section>
-        <PercentileChart percentileData={[]} />
-      </section>
+      <ContestantsChart
+        contestants={{
+          registrations: 2,
+          attempts: 1,
+        }}
+      />
+      <PercentileChart percentileData={[]} />
     </div>
   );
 };
