@@ -1,3 +1,8 @@
 #exam-page {
   padding: 0;
+
+  scroll-timeline-name: --exam-panel-scroll;
+  scroll-timeline-axis: y;
+  timeline-scope: --exam-panel-scroll;
+  scroll-margin-top: 30rem;
 }
