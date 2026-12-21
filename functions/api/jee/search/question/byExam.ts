@@ -1,79 +1,95 @@
-import { verifyRequest } from "../../../../lib/auth";
-import { D1Env } from "../../../../lib/d1";
 import { getTursoClient, TursoEnv } from "../../../../lib/turso";
 
-interface Env extends TursoEnv, D1Env {}
-
-const MAX_RESULTS = 15;
-
-export const onRequestGet: PagesFunction<Env> = async (context) => {
-  const res = await verifyRequest(context.request, context.env.DB);
-
-  if (
-    !res ||
-    !res.user ||
-    (res.user.role !== "admin" && res.user.role !== "maintainer")
-  ) {
-    return Response.json(
-      {
-        success: false,
-        error: "Unauthorized",
-      },
-      { status: 401 }
-    );
-  }
-
-  const search = new URL(context.request.url).searchParams
-    .get("search")
-    ?.trim();
-
-  if (!search) {
-    return Response.json({ success: true, exams: [] });
-  }
+export const onRequestGet: PagesFunction<TursoEnv> = async (context) => {
+  const searchParams = new URL(context.request.url).searchParams;
+  const examIdValue = searchParams.get("examId") ?? searchParams.get("exam_id");
+  const limitValue = searchParams.get("limit");
 
   try {
+    const examId = Number(examIdValue);
+
+    if (!examIdValue || !Number.isFinite(examId) || !Number.isSafeInteger(examId)) {
+      return Response.json(
+        {
+          success: false,
+          result: { questions: [] },
+          error: "Invalid exam id",
+        },
+        { status: 400 }
+      );
+    }
+
+    const parsedLimit = limitValue ? Number(limitValue) : 75;
+    const limit =
+      Number.isFinite(parsedLimit) && Number.isSafeInteger(parsedLimit) && parsedLimit > 0
+        ? Math.min(parsedLimit, 75)
+        : 75;
+
     const turso = getTursoClient(context.env);
-    const pattern = `%${search}%`;
+
     const result = await turso.execute({
       sql: `
-        JOIN exams INTO questions ON exams.question_id = questions.id
-        SELECT id, question_text, options, correct_answer, correct_count, attempts
+      WITH matched_questions AS (
+        SELECT
+          questions.id,
+          questions.type,
+          questions.question_text,
+          questions.options,
+          questions.correct_answer,
+          questions.attempts_count,
+          questions.correct_attempts_count
         FROM questions
-        WHERE exams. LIKE ? OR exam_type LIKE ? OR date LIKE ?
-        ORDER BY
-          CASE
-            WHEN name = ? THEN 0
-            WHEN name LIKE ? THEN 1
-            WHEN name LIKE ? THEN 2
-            ELSE 3
-          END,
-          date DESC,
-          name ASC
+        INNER JOIN question_r_exams
+          ON question_r_exams.question_id = questions.id
+        WHERE question_r_exams.exam_id = ?
+        ORDER BY questions.id DESC
         LIMIT ?
+      )
+      SELECT
+        id,
+        type,
+        question_text,
+        options,
+        correct_answer,
+        attempts_count,
+        correct_attempts_count
+      FROM matched_questions
+      ORDER BY id DESC
       `,
-      args: [
-        pattern,
-        pattern,
-        pattern,
-        search,
-        `${search}%`,
-        pattern,
-        MAX_RESULTS,
-      ],
+      args: [examId, limit],
     });
 
     return Response.json({
       success: true,
-      exams: result.rows,
-    });
-  } catch (error: any) {
-    return Response.json(
-      {
-        success: false,
-        error: error.message,
-        stack: error.stack,
+      result: {
+        questions: result.rows,
       },
-      { status: 500 }
-    );
+    });
+  } catch (error: unknown) {
+    console.error(error);
+
+        const err = error as {
+          name?: string;
+          message?: string;
+          code?: string;
+          cause?: unknown;
+        };
+
+        return Response.json(
+          {
+            success: false,
+            error: "Internal server error",
+            extra: {
+              name: err?.name,
+              code: err?.code,
+              message: err?.message,
+              cause:
+                err?.cause instanceof Error
+                  ? { name: err.cause.name, message: err.cause.message }
+                  : err?.cause,
+            },
+          },
+          { status: 500 }
+        );
   }
 };
