@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { Outlet, useParams } from "react-router-dom";
-import { useFetch } from "@/hooks/useFetch";
+import { useFetch } from "@hooks/useFetch";
 import PageLoader from "@components/PageLoader";
 import ConditionalComponent from "@components/ConditionalComponent";
 import ExamHeader from "./ExamHeader";
@@ -11,6 +11,10 @@ export type ExamData = {
   name: string;
   exam_type: string;
   date: string;
+};
+
+export type ExamOutletContext = {
+  exam: ExamData;
 };
 
 const ExamPage = () => {
@@ -33,7 +37,7 @@ const ExamPage = () => {
           fallback={<ErrorPage retry={retry} />}
         >
           <ExamHeader exam={result.exam} />
-          <Outlet />
+            <Outlet context={{ exam: result.exam } satisfies ExamOutletContext} />
         </ConditionalComponent>
       )}
     </div>
