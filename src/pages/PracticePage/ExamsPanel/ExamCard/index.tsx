@@ -33,14 +33,14 @@ const ExamCard = ({ exam }: Props) => {
       </div>
       <div className="button-div">
         <Link
-          className="cta cta-1"
-          to={`/exam/${String(exam.id)}`}
+          className="cta cta-2"
+          to={`/exam/${String(exam.id)}/info`}
         >
-          <span>Questions</span>
+          <span>Info</span>
         </Link>
         <Link
-          className="cta cta-2"
-          to={`/exam/${String(exam.id)}`}
+          className="cta cta-1"
+          to={`/exam/${String(exam.id)}/questions`}
         >
           <span>Questions</span>
         </Link>

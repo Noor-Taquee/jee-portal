@@ -32,10 +32,11 @@ const ExamQuestions = () => {
 
   return (
     <li className="question-list">
-      {result.questions.map((question) => (
+      {result.questions.map((question, i) => (
         <QuestionCard
           question={{
             ...question,
+            id: i + 1,
             exams: [result.exam],
           }}
           key={question.id}

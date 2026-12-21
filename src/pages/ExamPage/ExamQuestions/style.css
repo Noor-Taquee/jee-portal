@@ -1,0 +1,8 @@
+li.question-list {
+  padding: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  row-rule: 1px solid var(--bg-s-1);
+}

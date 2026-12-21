@@ -18,19 +18,16 @@ const ExamInfo = () => {
 
   return (
     <div id="exam-page-info">
-      <p>Exam ID: {exam.id}</p>
       <section id="contestants">
         <div className="key">
           <p>Contestants</p>
         </div>
         <div className="value">
-          <p>16,453,387</p>
+          <p>1645387</p>
         </div>
       </section>
       <section>
-        <PercentileChart
-          percentileData={[]}
-        />
+        <PercentileChart percentileData={[]} />
       </section>
     </div>
   );

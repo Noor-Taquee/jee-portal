@@ -33,7 +33,7 @@ const ExamPage = () => {
           fallback={<ErrorPage retry={retry} />}
         >
           <ExamHeader exam={result.exam} />
-          <Outlet  />
+          <Outlet />
         </ConditionalComponent>
       )}
     </div>
