@@ -1,18 +1,15 @@
 import "./style.css";
 
-import PercentileChart from "./PercentileChart";
-import ContestantsChart from "./ContestantsChart";
+import { Clock4Icon } from "lucide-react";
 
 const ExamInfo = () => {
   return (
     <div id="exam-page-info">
-      <ContestantsChart
-        contestants={{
-          registrations: 2,
-          attempts: 1,
-        }}
-      />
-      <PercentileChart percentileData={[]} />
+      <div className="state">
+        <Clock4Icon className="state-icon" />
+        <h2>Coming soon</h2>
+        <small></small>
+      </div>
     </div>
   );
 };
