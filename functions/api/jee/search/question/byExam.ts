@@ -8,7 +8,11 @@ export const onRequestGet: PagesFunction<TursoEnv> = async (context) => {
   try {
     const examId = Number(examIdValue);
 
-    if (!examIdValue || !Number.isFinite(examId) || !Number.isSafeInteger(examId)) {
+    if (
+      !examIdValue ||
+      !Number.isFinite(examId) ||
+      !Number.isSafeInteger(examId)
+    ) {
       return Response.json(
         {
           success: false,
@@ -21,7 +25,9 @@ export const onRequestGet: PagesFunction<TursoEnv> = async (context) => {
 
     const parsedLimit = limitValue ? Number(limitValue) : 75;
     const limit =
-      Number.isFinite(parsedLimit) && Number.isSafeInteger(parsedLimit) && parsedLimit > 0
+      Number.isFinite(parsedLimit) &&
+      Number.isSafeInteger(parsedLimit) &&
+      parsedLimit > 0
         ? Math.min(parsedLimit, 75)
         : 75;
 
