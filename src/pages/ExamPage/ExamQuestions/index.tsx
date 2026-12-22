@@ -1,7 +1,11 @@
 import "./style.css";
 
 import { useOutletContext, useParams } from "react-router-dom";
-import { FileExclamationPointIcon, RotateCcw, TriangleExclamationPointIcon } from "lucide-react";
+import {
+  FileExclamationPointIcon,
+  RotateCcw,
+  TriangleExclamationPointIcon,
+} from "lucide-react";
 import { useFetch } from "@hooks/useFetch";
 import QuestionCard from "@components/QuestionCard";
 import PageLoader from "@components/PageLoader";
@@ -69,7 +73,9 @@ const ErrorState = ({ error, retry }: { error: string; retry: () => any }) => {
     <div className="state error">
       <TriangleExclamationPointIcon className="state-icon" />
       <h2>Couldn’t load questions</h2>
-      <small>{error || "Something went wrong while fetching this exam's questions."}</small>
+      <small>
+        {error || "Something went wrong while fetching this exam's questions."}
+      </small>
       <button
         className="cta cta-1"
         onClick={retry}
