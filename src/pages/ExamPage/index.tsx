@@ -37,7 +37,7 @@ const ExamPage = () => {
           fallback={<ErrorPage retry={retry} />}
         >
           <ExamHeader exam={result.exam} />
-            <Outlet context={{ exam: result.exam } satisfies ExamOutletContext} />
+          <Outlet context={{ exam: result.exam } satisfies ExamOutletContext} />
         </ConditionalComponent>
       )}
     </div>
