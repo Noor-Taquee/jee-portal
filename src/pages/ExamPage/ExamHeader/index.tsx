@@ -21,10 +21,6 @@ const ExamHeader = ({ exam }: Props) => {
           </NavLink>
         </nav>
       </div>
-
-      <button className="cta cta-1">
-        <span>Start mock test</span>
-      </button>
     </header>
   );
 };
