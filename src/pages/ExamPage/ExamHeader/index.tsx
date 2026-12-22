@@ -10,7 +10,7 @@ interface Props {
 const ExamHeader = ({ exam }: Props) => {
   return (
     <header id="exam-panel-header">
-      <div>
+      <div className="panel-name-holder">
         <h1>{exam.name}</h1>
         <nav>
           <NavLink to={`/exam/${exam.id}/info`}>
