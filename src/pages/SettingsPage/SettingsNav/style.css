@@ -1,8 +1,8 @@
 nav#settings-nav {
-  min-width: 230px;
+  min-width: 15rem;
   height: 100%;
 
-  padding: 12px;
+  padding: 0.75rem;
 
   border: none;
   border-right: var(--border-1);
@@ -14,64 +14,63 @@ nav#settings-nav {
   h3 {
     font-weight: 500;
   }
-}
 
-[data-orientation="portrait"] nav#settings-nav {
-  height: fit-content;
+  @media (orientation: portrait) {
+    width: 100%;
+    height: fit-content;
 
-  h3 {
-    font-weight: 500;
-  }
+    overflow-x: auto;
 
-  #navigation-btn-div {
-    display: flex;
-    flex-direction: row;
+    #navigation-btn-div {
+      display: flex;
+      flex-direction: row;
+    }
   }
 }
 
 .panel-name-container {
   width: 100%;
 
-  margin-bottom: 16px;
+  margin-bottom: 1rem;
 
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
+
+  @media (orientation: portrait) {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
 }
 
 .back-button {
   width: 100%;
-  padding: 8px;
+  padding: 0.5rem;
 
   border: none;
-  border-radius: 8px;
+  border-radius: 0.5rem;
 
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 0.4rem;
 
   .lucide {
-    --size: 18px;
+    --size: 1.125rem;
   }
 
   p {
     font: var(--text-2);
   }
 
+  @media (orientation: portrait) {
+    width: fit-content;
+    p {
+      display: none;
+    }
+  }
+
   &:hover {
     background-color: var(--bg-s-2);
-  }
-}
-
-[data-orientation="portrait"] .panel-name-container {
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-}
-
-[data-orientation="portrait"] .back-button {
-  width: fit-content;
-  p {
-    display: none;
   }
 }

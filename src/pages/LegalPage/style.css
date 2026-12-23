@@ -79,9 +79,9 @@
 }
 
 @media (width < 50rem) {
- #docs-sidebar {
-  display: none !important;
- }
+  #docs-sidebar {
+    display: none !important;
+  }
 }
 
 .legal-article {
