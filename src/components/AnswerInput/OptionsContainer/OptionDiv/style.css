@@ -64,13 +64,13 @@
 
   font: var(--text-1);
   color: var(--color-2);
+
+  @media (orientation: portrait) {
+    --size: 2.75rem;
+  }
 }
 
 .option-div.selected .option-radio {
   background-color: var(--color-1);
   color: var(--bg-p-1);
-}
-
-[data-orientation="portrait"] .option-ratio {
-  --size: 2.75em;
 }

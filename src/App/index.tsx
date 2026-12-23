@@ -3,7 +3,6 @@ import "./app.css";
 import { matchPath, useLocation } from "react-router-dom";
 import { AnimatePresence, LazyMotion, MotionConfig, m } from "framer-motion";
 import NavVisibilityProvider from "@context/NavVisibilityContext/Provider";
-import { useOrientation } from "@hooks/useOrientation";
 import { useSettings } from "@hooks/useSettings";
 import { useUser } from "@hooks/useUser";
 import useNavVisibility from "@hooks/useNavVisibility";
@@ -22,7 +21,6 @@ const loadNavigationMotionFeatures = () =>
 export default function App() {
   const { user, loadingSession } = useUser();
   const appSettings = useSettings();
-  const orientation = useOrientation();
   const location = useLocation();
 
   const showNavigation =
@@ -34,7 +32,6 @@ export default function App() {
   return (
     <div
       id="app"
-      data-orientation={orientation}
       className={appSettings.simpleMode ? "original-ui" : ""}
     >
       <ConditionalComponent
@@ -43,7 +40,7 @@ export default function App() {
       >
         <NavVisibilityProvider
           pathname={location.pathname}
-          isMobile={orientation === "portrait"}
+          isMobile={window.innerHeight >= window.innerWidth}
         >
           <AppContent showNavigation={Boolean(showNavigation)} />
         </NavVisibilityProvider>
