@@ -1,6 +1,6 @@
 import { getTursoClient, TursoEnv } from "../../../../lib/turso";
 
-const MAX_RESULTS = 15;
+const MAX_RESULTS = 20;
 
 const EXAM_TYPE_MAP = new Map<string, string>([
   ["iit-jee", "IIT-JEE"],

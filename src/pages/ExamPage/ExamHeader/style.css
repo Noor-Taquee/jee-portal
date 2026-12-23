@@ -1,0 +1,82 @@
+@keyframes exam-header-anim {
+  to {
+    padding-top: 1rem;
+    padding-left: 1rem;
+    padding-bottom: 0.5rem;
+  }
+}
+
+#exam-panel-header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  left: 0;
+
+  padding: 2rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background-color: var(--bg-p-1);
+
+  animation: exam-header-anim ease-out forwards;
+  animation-timeline: --exam-panel-scroll;
+  @media (prefers-reduced-motion: no-preference) {
+    animation-range: 0.25rem 20rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation-range: 0.25rem 0.25rem;
+  }
+}
+
+@keyframes exam-header-text-anim {
+  to {
+    scale: 0.9;
+  }
+}
+
+#exam-panel-header .panel-name-holder {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  h1 {
+    font: var(--header-1);
+
+    transform-origin: bottom left;
+
+    animation: exam-header-text-anim ease-out forwards;
+    animation-timeline: --exam-panel-scroll;
+    @media (prefers-reduced-motion: no-preference) {
+      animation-range: 0.25rem 20rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      animation-range: 0.25rem 0.25rem;
+    }
+  }
+}
+
+#exam-panel-header nav {
+  display: flex;
+  align-items: baseline;
+
+  a {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0rem;
+
+    &.active {
+      background-color: var(--bg-s-1);
+      border-bottom: 2px solid var(--color-1);
+    }
+    &.pending {
+      background-color: red;
+      border-bottom: 2px solid var(--color-1);
+    }
+    &.transitioning {
+      background-color: red;
+      border-bottom: 2px solid var(--color-1);
+    }
+  }
+}

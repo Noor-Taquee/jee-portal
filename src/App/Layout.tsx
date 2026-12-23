@@ -17,6 +17,10 @@ const ExamsPanel = lazy(() => import("@pages/PracticePage/ExamsPanel"));
 
 const TopicPage = lazy(() => import("@pages/TopicPage"));
 
+const ExamPage = lazy(() => import("@pages/ExamPage"));
+const ExamInfo = lazy(() => import("@pages/ExamPage/ExamInfo"));
+const ExamQuestions = lazy(() => import("@pages/ExamPage/ExamQuestions"));
+
 const QuestionPage = lazy(() => import("@pages/QuestionPage"));
 
 const ChangelogPage = lazy(() => import("@pages/ChangelogPage"));
@@ -103,8 +107,26 @@ export default function Layout() {
 
           <Route
             path="exam/:examId"
-            element={<div></div>}
-          />
+            element={<ExamPage />}
+          >
+            <Route
+              index
+              element={
+                <Navigate
+                  to={"info"}
+                  replace
+                />
+              }
+            />
+            <Route
+              path="info"
+              element={<ExamInfo />}
+            />
+            <Route
+              path="questions"
+              element={<ExamQuestions />}
+            />
+          </Route>
 
           <Route
             path="/question/:questionId"
