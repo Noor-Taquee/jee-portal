@@ -1,9 +1,9 @@
 #settings-page {
   padding: 0;
-}
 
-[data-orientation="landscape"] #settings-page {
-  flex-direction: row;
+  @media (orientation: landscape) {
+    flex-direction: row;
+  }
 }
 
 #settings-container {
@@ -11,14 +11,11 @@
   overflow: hidden;
 
   h1 {
-    font-size: 28px;
+    font-size: 1.5rem;
     font-weight: 300;
-  }
-}
-
-[data-orientation="portrait"] #settings-container {
-  h1 {
-    display: none;
+    @media (orientation: portrait) {
+      display: none;
+    }
   }
 }
 
@@ -26,16 +23,16 @@
   height: 100%;
   width: 100%;
 
-  padding: 24px;
+  padding: 1.5rem;
   overflow-y: auto;
 
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
+  gap: 1rem;
 
-[data-orientation="portrait"] .settings-panel {
-  padding: 8px;
+  @media (orientation: portrait) {
+    padding: 1rem;
+  }
 }
 
 .settings-category {
@@ -46,7 +43,7 @@
   align-items: stretch;
 
   h2 {
-    margin: 12px 0px;
+    margin-block: 0.75rem;
 
     font: var(--text-1);
     font-weight: 500;
@@ -60,28 +57,29 @@
 
 .settings-section {
   width: 100%;
-  padding: 12px;
+  padding: 0.75rem;
 
   display: flex;
 
   &.content-based {
     flex-direction: column;
-    gap: 16px;
+    gap: 1rem;
   }
 
   &.value-based {
     justify-content: space-between;
     align-items: center;
   }
-}
-[data-orientation="portrait"] .settings-section {
-  padding: 8px;
+
+  @media (orientation: portrait) {
+    padding: 0.5rem;
+  }
 }
 
 .settings-property {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem;
 
   p {
     font: var(--text-1);
@@ -89,15 +87,14 @@
 
   small {
     font: var(--text-3);
-    font-size: 12px;
     color: var(--color-2);
   }
 }
 
 .settings-value-input {
-  padding: 8px 10px;
+  padding: 0.5rem;
 
-  border-radius: 10px;
+  border-radius: 0.5rem;
   border: var(--border-1);
   background-color: var(--bg-h-1);
 
@@ -114,18 +111,18 @@ button.settings-value-input {
   p {
     text-transform: capitalize;
     font: var(--text-1);
-    margin-right: 28px;
+    margin-inline-end: 1.5rem;
   }
 
   .lucide {
-    --size: 16px;
+    --size: 1rem;
   }
 }
 
 .settings-value-input {
-  padding: 8px 10px;
+  padding: 0.5rem;
 
-  border-radius: 10px;
+  border-radius: 0.5rem;
   border: var(--border-1);
   background-color: var(--bg-h-1);
 
