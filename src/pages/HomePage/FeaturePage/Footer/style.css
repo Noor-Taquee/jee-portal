@@ -3,18 +3,18 @@
   height: fit-content;
 
   margin-top: auto;
-  padding: 32px;
+  padding: 2rem;
 
   border-top: var(--border-1);
 
   display: flex;
-  gap: 24px;
+  gap: 1.5rem;
 
   background-color: var(--bg-s-2);
-}
 
-[data-orientation="portrait"] #app-footer {
-  flex-direction: column-reverse;
+  @media (orientation: portrait) {
+    flex-direction: column-reverse;
+  }
 }
 
 .copyright-div {
@@ -32,21 +32,21 @@
     color: var(--color-2);
     font-weight: 450;
   }
-}
 
-[data-orientation="landscape"] .copyright-div {
-  margin-right: auto;
+  @media (orientation: landscape) {
+    margin-right: auto;
+  }
 }
 
 #link-box-wrapper {
   display: flex;
-  gap: 26px;
+  gap: 1.5rem;
 }
 
 .link-container {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0.5rem;
 
   strong {
     font: var(--text-2);
@@ -92,5 +92,5 @@
 .link-scroll {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 1rem;
 }
