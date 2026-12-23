@@ -1,5 +1,6 @@
 import "./style.css";
 
+import { useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import {
   FileExclamationPointIcon,
@@ -7,12 +8,13 @@ import {
   TriangleExclamationPointIcon,
 } from "lucide-react";
 import { useFetch } from "@hooks/useFetch";
-import QuestionCard from "@components/QuestionCard";
 import PageLoader from "@components/PageLoader";
+import SubjectPicker from "@components/SubjectPicker";
 
 import type { ExamOutletContext } from "..";
+import QuestionList from "./QuestionList";
 
-type ExamSearchQuestion = {
+export type ExamSearchQuestion = {
   id: number;
   type: number;
   question_text: string;
@@ -27,8 +29,10 @@ const ExamQuestions = () => {
   const { examId } = useParams();
   const { exam } = useOutletContext<ExamOutletContext>();
 
+  const [filter, setFilter] = useState("Physics");
+
   const { loading, result, error, retry } = useFetch<Result>(
-    `/api/jee/search/question/byExam?examId=${examId}`
+    `/api/jee/search/question/byExam?examId=${examId}&subject=${filter}&limit=25`
   );
 
   if (loading) return <PageLoader />;
@@ -44,17 +48,16 @@ const ExamQuestions = () => {
   if (result.questions.length === 0) return <EmptyState />;
 
   return (
-    <ul className="question-list">
-      {result.questions.map((question) => (
-        <QuestionCard
-          question={{
-            ...question,
-            exams: [exam],
-          }}
-          key={question.id}
-        />
-      ))}
-    </ul>
+    <div id="exam-questions-page">
+      <SubjectPicker
+        filter={filter}
+        setFilter={(newFilter: string) => setFilter(newFilter)}
+      />
+      <QuestionList
+        exam={exam}
+        questions={result.questions}
+      />
+    </div>
   );
 };
 
