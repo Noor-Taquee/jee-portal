@@ -3,33 +3,33 @@
   max-width: 50%;
   min-width: 0;
 
-  padding: 40px;
+  padding: 2.5rem;
 
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 
   background-color: var(--accent-1);
-}
 
-[data-orientation="portrait"] #signup-side-panel {
-  display: none;
+  @media (orientation: portrait) {
+    display: none;
+  }
 }
 
 #signup-side-panel header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
 
   > .app-logo {
-    --size: 26px;
-    margin-top: -2px;
+    --size: 1.5rem;
+    margin-top: -0.25rem;
     color: var(--bg-p-1) !important;
   }
 
   h1 {
     margin-bottom: -2px;
-    font: 600 20px "Inter";
+    font: 600 1.25rem "Inter";
     color: var(--bg-p-1);
   }
 }
@@ -37,10 +37,10 @@
 #side-panel-body {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 1rem;
 
   h2 {
-    font: 600 32px "Inter";
+    font: 600 2rem "Inter";
     color: var(--bg-p-1);
   }
 
@@ -50,19 +50,19 @@
   }
 
   ul {
-    margin: 16px 0px;
+    margin-block: 1rem;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0.75rem;
   }
 
   li {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.5rem;
 
     .lucide {
-      --size: 16px;
+      --size: 1rem;
       stroke: var(--bg-p-1);
     }
 
