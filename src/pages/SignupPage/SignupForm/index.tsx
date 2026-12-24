@@ -9,15 +9,14 @@ import InputArea from "@components/InputArea";
 const MIN_USERNAME_LENGTH = 2;
 const MAX_USERNAME_LENGTH = 16;
 const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 30;
 
 export default function SignupForm() {
   const { login } = useUser();
   const navigate = useNavigate();
 
-  const [firstName, setFirstName] = useState("");
-  const [firstNameError, setFirstNameError] = useState("");
-
-  const [lastName, setLastName] = useState("");
+  const [name, setName] = useState("");
+  const [nameError, setNameError] = useState("");
 
   const [username, setUsername] = useState("");
   const [usernameError, setUsernameError] = useState<string | null>(null);
@@ -33,19 +32,12 @@ export default function SignupForm() {
 
     setLoading(true);
 
-    const cleanFirstName = firstName.trim();
-    const cleanLastName = lastName.trim();
-    if (cleanFirstName.length < 1) {
-      if (cleanLastName.length > 1) {
-        setFirstNameError("First name cannot be empty");
-      } else {
-        setFirstNameError("Please enter you name");
-      }
+    const cleanName = name.trim();
+    if (cleanName.length < 1) {
+      setNameError("Please enter you name");
       setLoading(false);
       return;
     }
-
-    const cleanName = cleanFirstName + " " + cleanLastName;
 
     const cleanUsername = username.trim();
     if (cleanUsername.length < MIN_USERNAME_LENGTH) {
@@ -134,39 +126,23 @@ export default function SignupForm() {
         Already have an account? <Link to={"/login"}>Log in</Link>
       </p>
 
-      <div className="row-input-holder">
-        <InputArea
-          label="First name"
-          error={firstNameError}
-        >
-          <input
-            type="text"
-            name="first-name"
-            autoComplete="given-name"
-            placeholder="John"
-            onChange={(val) => {
-              setFirstName(val.target.value);
-              if (firstNameError) setFirstNameError("");
-            }}
-            readOnly={loading}
-          />
-        </InputArea>
-        <InputArea
-          label="Last name"
-          error={null}
-        >
-          <input
-            type="text"
-            name="last-name"
-            autoComplete="family-name"
-            placeholder="Doe"
-            onChange={(val) => {
-              setLastName(val.target.value);
-            }}
-            readOnly={loading}
-          />
-        </InputArea>
-      </div>
+      <InputArea
+        label="First name"
+        error={nameError}
+      >
+        <input
+          type="text"
+          name="first-name"
+          autoComplete="given-name"
+          placeholder="John"
+          onChange={(val) => {
+            setName(val.target.value);
+            if (nameError) setNameError("");
+          }}
+          required={true}
+          readOnly={loading}
+        />
+      </InputArea>
 
       <InputArea
         label="Username"
@@ -181,13 +157,12 @@ export default function SignupForm() {
           onChange={(val) => {
             const value = val.target.value.trim();
 
-            if (value.length > MAX_USERNAME_LENGTH) {
-              setUsername(value.slice(0, MAX_USERNAME_LENGTH));
-            } else {
-              setUsername(value);
-            }
+            setUsername(value);
             if (usernameError) setUsernameError("");
           }}
+          minLength={MIN_USERNAME_LENGTH}
+          maxLength={MAX_USERNAME_LENGTH}
+          required={true}
           readOnly={loading}
         />
         <span className="icon-holder">
@@ -206,11 +181,14 @@ export default function SignupForm() {
           type={showPassword ? "text" : "password"}
           value={password}
           autoComplete="new-password"
-          placeholder="At least 8 characters"
+          placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
           onChange={(val) => {
             setPassword(val.target.value);
             if (passwordError) setPasswordError("");
           }}
+          minLength={MIN_PASSWORD_LENGTH}
+          maxLength={MAX_PASSWORD_LENGTH}
+          required={true}
           readOnly={loading}
         />
         <button
