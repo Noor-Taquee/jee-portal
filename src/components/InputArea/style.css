@@ -25,5 +25,6 @@
 
   &:has(.error-text, :user-invalid) .input-box {
     border-color: var(--inc-color-1);
+    border-width: 2px;
   }
 }
