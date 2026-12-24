@@ -1,5 +1,5 @@
 .input-box {
-  --innner-height: 40px;
+  --innner-height: 2.5lh;
 
   position: relative;
 
@@ -7,7 +7,7 @@
   height: var(--innner-height);
 
   border: var(--border-1);
-  border-radius: 8px;
+  border-radius: 0.5rem;
 
   display: flex;
   align-items: center;
@@ -24,14 +24,13 @@
     place-items: center;
 
     span {
-      font: var(--text-2);
-      font-size: 12px;
+      font: var(--text-3);
       letter-spacing: 1px;
       color: var(--color-2);
     }
 
     .lucide {
-      --size: 22px;
+      --size: 1.5rem;
     }
   }
 
@@ -61,7 +60,7 @@
   }
 
   > .in-input-btn {
-    --margin: 6px;
+    --margin: 0.45rem;
 
     cursor: pointer;
     touch-action: manipulation;
@@ -71,7 +70,7 @@
 
     margin: var(--margin);
 
-    border-radius: 4px;
+    border-radius: 0.25rem;
 
     display: grid;
     place-items: center;
@@ -82,13 +81,18 @@
     }
 
     .lucide {
-      --size: 18px;
+      --size: 1.25rem;
       stroke: var(--color-2);
     }
 
-    &:focus,
-    &:hover {
+    &:focus-visible {
       background-color: var(--bg-p-2);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        background-color: var(--bg-p-2);
+      }
     }
   }
 }
