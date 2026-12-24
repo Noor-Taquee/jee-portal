@@ -2,8 +2,8 @@ import "./style.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useUser } from "@hooks/useUser";
 import { EyeIcon, EyeClosedIcon, LoaderIcon } from "lucide-react";
+import { useUser } from "@hooks/useUser";
 import InputArea from "@components/InputArea";
 
 const MIN_USERNAME_LENGTH = 2;
