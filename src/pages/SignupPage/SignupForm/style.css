@@ -1,22 +1,22 @@
 #signup-form {
-  width: 400px;
-  max-width: min(400px, 90dvw);
+  width: 25rem;
+  max-width: min(25rem, 90dvw);
 
-  margin: 0px auto;
-  padding: 40px auto;
+  margin-inline: auto;
+  padding: 2.5rem auto;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 18px;
+  gap: 1rem;
 
   h1 {
     margin: 0;
-    font: 600 28px "Inter";
+    font: 600 1.75rem "Inter";
   }
 
   > p {
-    margin: -8px 0px 12px;
+    margin-block: -0.5rem 0.75rem;
     color: var(--color-2);
     font: var(--text-2);
   }
@@ -35,16 +35,5 @@
 
   .signup-btn {
     background-color: var(--accent-1);
-  }
-}
-
-.row-input-holder {
-  flex-wrap: 1;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-
-  input {
-    padding: 0 6px;
   }
 }
