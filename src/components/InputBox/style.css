@@ -90,9 +90,9 @@
     }
 
     @media (hover: hover) and (pointer: fine) {
-    	&:hover {
-       background-color: var(--bg-p-2);
-    	}
+      &:hover {
+        background-color: var(--bg-p-2);
+      }
     }
   }
 }
