@@ -30,6 +30,7 @@
 
   small {
     color: var(--color-2);
+    text-align: center;
   }
 
   .signup-btn {
