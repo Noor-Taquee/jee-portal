@@ -127,14 +127,14 @@ export default function SignupForm() {
       </p>
 
       <InputArea
-        label="First name"
+        label="Full name"
         error={nameError}
       >
         <input
           type="text"
-          name="first-name"
-          autoComplete="given-name"
-          placeholder="John"
+          name="name"
+          autoComplete="name"
+          placeholder="John Doe"
           onChange={(val) => {
             setName(val.target.value);
             if (nameError) setNameError("");
