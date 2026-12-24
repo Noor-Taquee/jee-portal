@@ -105,11 +105,13 @@ export default function LoginForm() {
           name="username"
           autoComplete="username"
           value={username}
+          minLength={2}
           onChange={(val) => {
             setUsername(val.target.value);
             if (usernameError) setUsernameError("");
           }}
           readOnly={loading}
+          required={true}
         />
       </InputArea>
 
@@ -128,6 +130,7 @@ export default function LoginForm() {
               setPasswordError("");
           }}
           readOnly={loading}
+          required={true}
         />
         <button
           type="button"
@@ -142,7 +145,10 @@ export default function LoginForm() {
 
       <button
         type="submit"
+        name="submit"
+        aria-label="Log in"
         className="cta cta-1 fill login-btn"
+        aria-busy={loading}
         disabled={loading}
       >
         {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
