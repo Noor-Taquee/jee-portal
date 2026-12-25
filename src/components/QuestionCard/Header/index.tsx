@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { EllipsisVerticalIcon } from "lucide-react";
+import { EllipsisVerticalIcon } from "@icons";
 import { parseType } from "@utils/parseQuestion";
 import type { SearchQuestion } from "..";
 import QuestionActions from "../QuestionActions";
