@@ -2,11 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
-import {
-  FileExclamationPointIcon,
-  RetryIcon,
-  WarningIcon,
-} from "@icons";
+import { FileExclamationPointIcon, RetryIcon, WarningIcon } from "@icons";
 import { useFetch } from "@hooks/useFetch";
 import PageLoader from "@components/PageLoader";
 import SubjectPicker from "@components/SubjectPicker";

@@ -73,7 +73,11 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
           className="cta cta-1"
           onClick={revokeSession}
         >
-          {loading ? <CircleLoaderIcon className="spin" /> : <span>Logout</span>}
+          {loading ? (
+            <CircleLoaderIcon className="spin" />
+          ) : (
+            <span>Logout</span>
+          )}
         </button>
       </div>
     </div>

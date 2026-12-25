@@ -151,7 +151,11 @@ export default function LoginForm() {
         aria-busy={loading}
         disabled={loading}
       >
-        {loading ? <DiscreteLoaderIcon className="spin" /> : <span>Log in</span>}
+        {loading ? (
+          <DiscreteLoaderIcon className="spin" />
+        ) : (
+          <span>Log in</span>
+        )}
       </button>
 
       <p>
