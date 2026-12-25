@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ChevronsUpDownIcon } from "lucide-react";
+import { ChevronsUpDownIcon } from "@icons";
 import SearchBar from "./SearchBar";
 import SearchFilterPopover from "./SearchFilterPopover";
 import SearchResult from "./SearchResults";
