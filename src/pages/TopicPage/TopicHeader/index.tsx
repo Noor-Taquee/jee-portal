@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { Link } from "react-router-dom";
-import { ChevronRight, GoalIcon } from "lucide-react";
+import { ChevronRightIcon, GoalIcon } from "@icons";
 
 interface Props {
   topic: {
@@ -21,7 +21,7 @@ const TopicHeader = ({ topic }: Props) => {
           <Link to={`/practice/topics?filter=${topic.subject}`}>
             <span>{topic.subject}</span>
           </Link>
-          <ChevronRight />
+          <ChevronRightIcon />
           <span>{topic.unit}</span>
         </div>
         <p className="topic-title">{topic.name}</p>
