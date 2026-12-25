@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useRef, useState } from "react";
-import { Loader2Icon } from "lucide-react";
+import { Loader2Icon } from "@icons";
 
 interface Props {
   sessionToken: string;
