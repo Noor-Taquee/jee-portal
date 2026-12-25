@@ -8,7 +8,7 @@ import {
   LogOutIcon,
   SettingsIcon,
   UserCircle2Icon,
-} from "lucide-react";
+} from "@icons";
 import { useUser } from "@hooks/useUser";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
