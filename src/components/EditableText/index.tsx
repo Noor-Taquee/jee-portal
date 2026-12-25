@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useState } from "react";
-import { PenLineIcon, SaveIcon } from "lucide-react";
+import { PenLineIcon, SaveIcon } from "@icons";
 import TextRenderer from "@components/TextRenderer";
 
 interface Props {
