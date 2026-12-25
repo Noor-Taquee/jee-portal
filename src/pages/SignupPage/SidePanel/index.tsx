@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CheckCircleIcon } from "lucide-react";
+import { CheckCircleIcon } from "@icons";
 import AppLogo from "@components/AppLogo";
 
 const SidePanel = () => {

@@ -1,4 +1,4 @@
-import { Settings2Icon, UserCog2Icon } from "lucide-react";
+import { Settings2Icon, UserCog2Icon } from "@icons";
 import { NavLink } from "react-router-dom";
 
 export default function ButtonContainer() {
