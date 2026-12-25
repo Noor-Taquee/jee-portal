@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CircleQuestionMarkIcon } from "lucide-react";
+import { CircleQuestionMarkIcon } from "@icons";
 
 interface Props {
   password: string;

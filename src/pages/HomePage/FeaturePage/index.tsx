@@ -5,9 +5,9 @@ import { Helmet } from "react-helmet-async";
 import {
   ArrowRightIcon,
   BookOpenIcon,
-  CheckCircle2,
-  Timer,
-} from "lucide-react";
+  CircleCheckIcon,
+  TimerIcon,
+} from "@icons";
 import Footer from "./Footer";
 import Header from "./Header";
 
@@ -87,11 +87,11 @@ export default function FeaturePage() {
           <span>Exam-style practice</span>
         </div>
         <div>
-          <CheckCircle2 />
+          <CircleCheckIcon />
           <span>Review as you go</span>
         </div>
         <div>
-          <Timer />
+          <TimerIcon />
           <span>Find your pace</span>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ChevronsLeftIcon, ChevronsRightIcon } from "@icons";
 import ActionBtn from "@components/ActionBtn";
 
 interface ButtonWrapperProps {
@@ -18,7 +18,7 @@ export default function ButtonWrapper({ page, setPage }: ButtonWrapperProps) {
         }}
         disabled={page === 1}
       >
-        <ChevronsLeft />
+        <ChevronsLeftIcon />
         <p>{"Previous"}</p>
       </ActionBtn>
 
@@ -31,7 +31,7 @@ export default function ButtonWrapper({ page, setPage }: ButtonWrapperProps) {
         }}
         disabled={page === 3}
       >
-        <ChevronsRight />
+        <ChevronsRightIcon />
         <p>{"Next"}</p>
       </ActionBtn>
     </div>

@@ -3,9 +3,9 @@ import {
   BugIcon,
   SigmaIcon,
   Share2Icon,
-  TextInitialIcon,
-  BookmarkPlusIcon,
-} from "lucide-react";
+  TextIcon,
+  AddBookmarkIcon,
+} from "@icons";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 import type { SearchQuestion } from "..";
@@ -85,7 +85,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
             }
           }}
         >
-          <BookmarkPlusIcon />
+          <AddBookmarkIcon />
           <span>Save</span>
         </button>
       </div>
@@ -99,7 +99,7 @@ const QuestionActions = ({ question, rawText, setRawText }: Props) => {
             setRawText((p) => !p);
           }}
         >
-          {rawText ? <SigmaIcon /> : <TextInitialIcon />}
+          {rawText ? <SigmaIcon /> : <TextIcon />}
           <span>Show {rawText ? "formatted" : "raw"} text</span>
         </button>
 

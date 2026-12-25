@@ -1,6 +1,6 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRightIcon } from "@icons";
 import { useExamSession } from "@hooks/useExamSession";
-import type { OptionID } from "@/core/question";
+import type { OptionID } from "@core/question";
 import ActionBtn from "@components/ActionBtn";
 
 interface SaveBtnProps {
@@ -41,7 +41,7 @@ export default function SaveBtn({
         setQuestionNo(questionNo + 1);
       }}
     >
-      {!lastQuestion && <ChevronRight />}
+      {!lastQuestion && <ChevronRightIcon />}
       <p>{lastQuestion ? "Save" : "Save & Next"}</p>
     </ActionBtn>
   );

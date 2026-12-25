@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useState } from "react";
-import { PenLineIcon, SaveIcon } from "lucide-react";
+import { EditIcon, SaveIcon } from "@icons";
 import TextRenderer from "@components/TextRenderer";
 
 interface Props {
@@ -36,7 +36,7 @@ export default function EditableText({ text, onSave }: Props) {
             setEditMode((p) => !p);
           }}
         >
-          {editMode ? <SaveIcon /> : <PenLineIcon />}
+          {editMode ? <SaveIcon /> : <EditIcon />}
           {editMode ? <span>Save</span> : <span>Edit</span>}
         </button>
       </div>

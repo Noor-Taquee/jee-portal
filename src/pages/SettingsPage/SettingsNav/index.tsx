@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { Link } from "react-router-dom";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "@icons";
 import ButtonContainer from "./ButtonContainer";
 
 export default function SettingsNav() {

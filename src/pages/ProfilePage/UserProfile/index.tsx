@@ -2,7 +2,7 @@ import "./style.css";
 
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeftIcon, VerifiedIcon } from "lucide-react";
+import { ArrowLeftIcon, VerifiedIcon } from "@icons";
 import UserInfo from "./UserInfo";
 
 interface Props {

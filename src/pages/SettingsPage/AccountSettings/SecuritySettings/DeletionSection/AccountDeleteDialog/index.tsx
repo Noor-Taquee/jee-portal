@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useEffect, useRef, useState } from "react";
-import { LoaderIcon } from "lucide-react";
+import { DiscreteLoaderIcon } from "@icons";
 import { USER_SESSION_TOKEN_KEY } from "@context/UserContext/Provider";
 import { useUser } from "@hooks/useUser";
 import Task from "@components/Task";
@@ -140,7 +140,7 @@ const AccountDeleteDialog = ({
             disabled={!agreement || !password}
           >
             {isDeleting ? (
-              <LoaderIcon className="spin" />
+              <DiscreteLoaderIcon className="spin" />
             ) : (
               <span>Confirm Delete</span>
             )}

@@ -1,6 +1,6 @@
 import type { ReviewQuestion, SetQuestion } from "../../index";
 
-import { ChevronsUpDownIcon } from "lucide-react";
+import { ChevronsUpDownIcon } from "@icons";
 import ReviewQuestionTypePopover from "./ReviewQuestionTypePopover";
 
 interface Props {

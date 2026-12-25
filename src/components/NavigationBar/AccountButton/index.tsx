@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import Avatar from "@components/Avatar";
 

@@ -1,4 +1,4 @@
-import { PanelLeftCloseIcon } from "lucide-react";
+import { PanelLeftCloseIcon } from "@icons";
 import useNavVisibility from "@hooks/useNavVisibility";
 
 export default function CloseButton() {

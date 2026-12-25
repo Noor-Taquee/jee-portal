@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { SearchIcon } from "lucide-react";
+import { SearchIcon } from "@icons";
 import InputBox from "@components/InputBox";
 
 export default function SearchBar() {

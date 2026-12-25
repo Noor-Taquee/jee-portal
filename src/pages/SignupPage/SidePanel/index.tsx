@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CheckCircleIcon } from "lucide-react";
+import { CircleCheck2Icon } from "@icons";
 import AppLogo from "@components/AppLogo";
 
 const SidePanel = () => {
@@ -20,15 +20,15 @@ const SidePanel = () => {
 
         <ul>
           <li>
-            <CheckCircleIcon />
+            <CircleCheck2Icon />
             <p>Topic-wise question banks</p>
           </li>
           <li>
-            <CheckCircleIcon />
+            <CircleCheck2Icon />
             <p>Timed mock test suites</p>
           </li>
           <li>
-            <CheckCircleIcon />
+            <CircleCheck2Icon />
             <p>Practice metrics for every attempt</p>
           </li>
         </ul>

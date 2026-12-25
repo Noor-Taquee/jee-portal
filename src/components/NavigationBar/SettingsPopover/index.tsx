@@ -3,12 +3,12 @@ import "./style.css";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  ChevronRight,
+  ChevronRightIcon,
   InfoIcon,
   LogOutIcon,
   SettingsIcon,
-  UserCircle2Icon,
-} from "lucide-react";
+  UserProfileIcon,
+} from "@icons";
 import { useUser } from "@hooks/useUser";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
@@ -42,7 +42,7 @@ export default function SettingsPopover() {
           className="popover-entry"
           to={`/user/${user?.username}`}
         >
-          <UserCircle2Icon />
+          <UserProfileIcon />
           <span>Profile</span>
         </Link>
         <hr className="divider" />
@@ -65,7 +65,7 @@ export default function SettingsPopover() {
         >
           <InfoIcon />
           <span>Know more</span>
-          <ChevronRight className="next" />
+          <ChevronRightIcon className="next" />
         </button>
         <hr className="divider" />
         <button

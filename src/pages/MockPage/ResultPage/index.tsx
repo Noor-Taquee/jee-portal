@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useExamSession } from "@hooks/useExamSession";
-import { getResult } from "@/core/result";
+import { getResult } from "@core/result";
 import ResultCard from "./ResultCard";
 import ResultQuestionTable from "./ResultQuestionTable";
 

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { BookSearchIcon, CheckIcon, UserSearchIcon } from "lucide-react";
+import { BookSearchIcon, CheckIcon, UserSearchIcon } from "@icons";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 

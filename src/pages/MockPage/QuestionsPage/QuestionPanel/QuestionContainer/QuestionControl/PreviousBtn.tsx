@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeftIcon } from "@icons";
 import ActionBtn from "@components/ActionBtn";
 
 interface PreviousBtnProps {
@@ -20,7 +20,7 @@ export default function PreviousBtn({
       }}
       disabled={questionNo <= 1}
     >
-      <ChevronLeft />
+      <ChevronLeftIcon />
       <p>{"Previous"}</p>
     </ActionBtn>
   );

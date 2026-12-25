@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { PlusIcon } from "lucide-react";
+import { PlusIcon } from "@icons";
 import { useTopicsMap } from "@hooks/useTopicsMap";
 import TopicPickerPopover from "./TopicPickerPopover";
 import type { ReviewQuestion, SetQuestion } from "../../index";

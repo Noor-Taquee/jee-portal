@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { DeleteIcon } from "lucide-react";
+import { BackspaceIcon } from "@icons";
 import NumpadKey from "./NumpadKey";
 
 const struc = [
@@ -62,7 +62,7 @@ export default function Numpad({ selectedAnswer, setSelectedAnswer }: Props) {
           }}
           key={"numpad-3-2"}
         >
-          <DeleteIcon />
+          <BackspaceIcon />
         </button>
       </div>
     </div>
