@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { NavLink } from "react-router-dom";
-import { HomeIcon, SearchIcon, ShieldCheckIcon } from "lucide-react";
+import { HomeIcon, SearchIcon, ShieldCheckIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 
 export default function ButtonContainer() {
