@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { LoaderIcon } from "lucide-react";
+import { LoaderIcon } from "@icons";
 
 export default function LoadingDialog() {
   return (
