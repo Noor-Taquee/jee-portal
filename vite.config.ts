@@ -13,7 +13,7 @@ export default defineConfig({
       "@utils": path.resolve(__dirname, "./src/utils"),
       "@pages": path.resolve(__dirname, "./src/pages"),
       "@styles": path.resolve(__dirname, "./src/styles"),
-      "@icons": path.resolve(__dirname, "./src/lib/icons/index.tsx"),
+      "@icons": path.resolve(__dirname, "./src/lib/icons/index.ts"),
     },
   },
   lint: {
