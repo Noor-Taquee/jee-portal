@@ -1,4 +1,4 @@
-import { LockKeyhole } from "lucide-react";
+import { LockIcon } from "@icons";
 
 interface PasswordInputProps {
   password: string;
@@ -19,7 +19,7 @@ export default function PaswwordInput({
       className="input-div"
     >
       <span className="icon-holder leading">
-        <LockKeyhole />
+        <LockIcon />
       </span>
       <input
         type="text"
