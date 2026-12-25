@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { EyeClosedIcon, EyeIcon, LoaderIcon } from "lucide-react";
+import { EyeClosedIcon, EyeIcon, LoaderIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import InputArea from "@components/InputArea";
 
