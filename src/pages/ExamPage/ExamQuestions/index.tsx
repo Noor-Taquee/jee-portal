@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import {
   FileExclamationPointIcon,
-  RotateCcw,
+  RotateCcwIcon,
   TriangleExclamationPointIcon,
 } from "@icons";
 import { useFetch } from "@hooks/useFetch";
@@ -83,7 +83,7 @@ const ErrorState = ({ error, retry }: { error: string; retry: () => any }) => {
         className="cta cta-1"
         onClick={retry}
       >
-        <RotateCcw />
+        <RotateCcwIcon />
         <span>Retry</span>
       </button>
     </div>

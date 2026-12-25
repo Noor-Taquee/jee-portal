@@ -3,7 +3,7 @@ import "./style.css";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-  ChevronRight,
+  ChevronRightIcon,
   InfoIcon,
   LogOutIcon,
   SettingsIcon,
@@ -65,7 +65,7 @@ export default function SettingsPopover() {
         >
           <InfoIcon />
           <span>Know more</span>
-          <ChevronRight className="next" />
+          <ChevronRightIcon className="next" />
         </button>
         <hr className="divider" />
         <button

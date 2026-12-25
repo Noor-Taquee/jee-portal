@@ -1,4 +1,4 @@
-import { ChevronRight } from "@icons";
+import { ChevronRightIcon } from "@icons";
 import { useExamSession } from "@hooks/useExamSession";
 import type { OptionID } from "@core/question";
 import ActionBtn from "@components/ActionBtn";
@@ -41,7 +41,7 @@ export default function SaveBtn({
         setQuestionNo(questionNo + 1);
       }}
     >
-      {!lastQuestion && <ChevronRight />}
+      {!lastQuestion && <ChevronRightIcon />}
       <p>{lastQuestion ? "Save" : "Save & Next"}</p>
     </ActionBtn>
   );

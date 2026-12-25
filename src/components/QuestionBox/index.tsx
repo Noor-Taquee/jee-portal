@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { SquareText } from "@icons";
+import { SquareTextIcon } from "@icons";
 
 interface QuestionBoxProps {
   number: number | string;
@@ -31,7 +31,7 @@ export default function QuestionBox({
       aria-hidden={ariaHidden ? "true" : "false"}
       inert={ariaHidden ?? false}
     >
-      {className === "ans-marked-for-review" && <SquareText />}
+      {className === "ans-marked-for-review" && <SquareTextIcon />}
       <span>{number}</span>
     </button>
   );
