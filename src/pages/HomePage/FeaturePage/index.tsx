@@ -7,7 +7,7 @@ import {
   BookOpenIcon,
   CheckCircle2,
   Timer,
-} from "lucide-react";
+} from "@icons";
 import Footer from "./Footer";
 import Header from "./Header";
 
