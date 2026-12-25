@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { Link } from "react-router-dom";
-import { ChevronRightIcon } from "lucide-react";
+import { ChevronRightIcon } from "@icons";
 import type { Topic } from "@hooks/useTopicsMap";
 
 interface Props {
