@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { Clock4Icon } from "lucide-react";
+import { Clock4Icon } from "@icons";
 
 const ExamInfo = () => {
   return (
