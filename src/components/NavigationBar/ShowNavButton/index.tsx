@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { PanelLeftIcon } from "lucide-react";
+import { PanelLeftIcon } from "@icons";
 import useNavVisibility from "@hooks/useNavVisibility";
 
 interface Props {
