@@ -6,7 +6,7 @@ import {
   FileExclamationPointIcon,
   RotateCcw,
   TriangleExclamationPointIcon,
-} from "lucide-react";
+} from "@icons";
 import { useFetch } from "@hooks/useFetch";
 import PageLoader from "@components/PageLoader";
 import SubjectPicker from "@components/SubjectPicker";
