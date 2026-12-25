@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CircleXIcon } from "lucide-react";
+import { CircleXIcon } from "@icons";
 
 interface Props {
   failure: { message: string; cause?: string };
