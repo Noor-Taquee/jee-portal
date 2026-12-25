@@ -34,7 +34,7 @@
       "@utils/*": ["./src/utils/*"],
       "@pages/*": ["./src/pages/*"],
       "@styles/*": ["./src/styles/*"],
-      "@icons": ["src/lib/icons/index.ts"]
+      "@icons": ["./src/lib/icons/index.ts"]
     }
   },
   "include": ["src"]
