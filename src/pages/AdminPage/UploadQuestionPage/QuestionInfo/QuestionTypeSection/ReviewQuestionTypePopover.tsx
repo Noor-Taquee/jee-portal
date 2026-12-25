@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "@icons";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import type { ReviewQuestion, SetQuestion } from "../../index";
