@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "@icons";
 
 interface Props {
   header: string;
