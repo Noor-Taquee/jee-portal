@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { EyeIcon, EyeClosedIcon, LoaderIcon } from "@icons";
+import { EyeIcon, EyeClosedIcon, DiscreteLoaderIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import InputArea from "@components/InputArea";
 
@@ -208,7 +208,7 @@ export default function SignupForm() {
         disabled={loading}
       >
         {loading ? (
-          <LoaderIcon className="spin" />
+          <DiscreteLoaderIcon className="spin" />
         ) : (
           <span>Create account</span>
         )}

@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { EyeClosedIcon, EyeIcon, LoaderIcon } from "@icons";
+import { EyeClosedIcon, EyeIcon, DiscreteLoaderIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import InputArea from "@components/InputArea";
 
@@ -151,7 +151,7 @@ export default function LoginForm() {
         aria-busy={loading}
         disabled={loading}
       >
-        {loading ? <LoaderIcon className="spin" /> : <span>Log in</span>}
+        {loading ? <DiscreteLoaderIcon className="spin" /> : <span>Log in</span>}
       </button>
 
       <p>

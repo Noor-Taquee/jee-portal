@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 import {
   ArrowRightIcon,
   BookOpenIcon,
-  CheckCircle2Icon,
+  CircleCheckIcon,
   TimerIcon,
 } from "@icons";
 import Footer from "./Footer";
@@ -87,7 +87,7 @@ export default function FeaturePage() {
           <span>Exam-style practice</span>
         </div>
         <div>
-          <CheckCircle2Icon />
+          <CircleCheckIcon />
           <span>Review as you go</span>
         </div>
         <div>

@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { DeleteIcon } from "@icons";
+import { BackspaceIcon } from "@icons";
 import NumpadKey from "./NumpadKey";
 
 const struc = [
@@ -103,7 +103,7 @@ const Numpad = ({
           }}
           key={"numpad-3-2"}
         >
-          <DeleteIcon />
+          <BackspaceIcon />
         </button>
       </div>
     </div>

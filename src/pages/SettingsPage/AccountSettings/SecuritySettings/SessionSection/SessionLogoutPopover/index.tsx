@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useRef, useState } from "react";
-import { Loader2Icon } from "@icons";
+import { CircleLoaderIcon } from "@icons";
 
 interface Props {
   sessionToken: string;
@@ -73,7 +73,7 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
           className="cta cta-1"
           onClick={revokeSession}
         >
-          {loading ? <Loader2Icon className="spin" /> : <span>Logout</span>}
+          {loading ? <CircleLoaderIcon className="spin" /> : <span>Logout</span>}
         </button>
       </div>
     </div>

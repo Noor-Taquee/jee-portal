@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import {
   FileExclamationPointIcon,
-  RotateCcwIcon,
-  TriangleExclamationPointIcon,
+  RetryIcon,
+  WarningIcon,
 } from "@icons";
 import { useFetch } from "@hooks/useFetch";
 import PageLoader from "@components/PageLoader";
@@ -74,7 +74,7 @@ const EmptyState = () => {
 const ErrorState = ({ error, retry }: { error: string; retry: () => any }) => {
   return (
     <div className="state error">
-      <TriangleExclamationPointIcon className="state-icon" />
+      <WarningIcon className="state-icon" />
       <h2>Couldn’t load questions</h2>
       <small>
         {error || "Something went wrong while fetching this exam's questions."}
@@ -83,7 +83,7 @@ const ErrorState = ({ error, retry }: { error: string; retry: () => any }) => {
         className="cta cta-1"
         onClick={retry}
       >
-        <RotateCcwIcon />
+        <RetryIcon />
         <span>Retry</span>
       </button>
     </div>
