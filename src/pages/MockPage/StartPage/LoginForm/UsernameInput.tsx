@@ -1,4 +1,4 @@
-import { UserIcon } from "lucide-react";
+import { UserIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 
 interface UsernameInputProps {
