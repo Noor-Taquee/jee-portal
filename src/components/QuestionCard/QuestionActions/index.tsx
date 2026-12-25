@@ -5,7 +5,7 @@ import {
   Share2Icon,
   TextInitialIcon,
   BookmarkPlusIcon,
-} from "lucide-react";
+} from "@icons";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
 import type { SearchQuestion } from "..";
