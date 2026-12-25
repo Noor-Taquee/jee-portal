@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight } from "@icons";
 import { useExamSession } from "@hooks/useExamSession";
 import type { OptionID } from "@core/question";
 import ActionBtn from "@components/ActionBtn";
