@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { Link } from "react-router-dom";
-import { CalendarIcon, HourglassIcon } from "lucide-react";
+import { CalendarIcon, HourglassIcon } from "@icons";
 import type { SearchExam } from "..";
 
 interface Props {
