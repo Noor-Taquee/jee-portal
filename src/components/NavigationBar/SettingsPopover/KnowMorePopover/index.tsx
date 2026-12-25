@@ -4,7 +4,7 @@ import {
   ExternalLinkIcon,
   HistoryIcon,
   InfoIcon,
-  ScaleIcon,
+  BalanceIcon,
   ShieldCheckIcon,
 } from "@icons";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
@@ -38,7 +38,7 @@ export default function KnowMorePopover() {
           to="/legal/terms-of-service"
           target="_blank"
         >
-          <ScaleIcon />
+          <BalanceIcon />
           <p>Terms of service</p>
           <ExternalLinkIcon className="next" />
         </Link>

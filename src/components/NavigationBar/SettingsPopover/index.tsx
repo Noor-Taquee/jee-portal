@@ -7,7 +7,7 @@ import {
   InfoIcon,
   LogOutIcon,
   SettingsIcon,
-  UserCircle2Icon,
+  UserProfileIcon,
 } from "@icons";
 import { useUser } from "@hooks/useUser";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
@@ -42,7 +42,7 @@ export default function SettingsPopover() {
           className="popover-entry"
           to={`/user/${user?.username}`}
         >
-          <UserCircle2Icon />
+          <UserProfileIcon />
           <span>Profile</span>
         </Link>
         <hr className="divider" />
