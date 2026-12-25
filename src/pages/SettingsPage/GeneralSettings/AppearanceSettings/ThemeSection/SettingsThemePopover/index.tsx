@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "@icons";
 import { useSettings } from "@hooks/useSettings";
 import { useAutoClosePopover } from "@hooks/useAutoClosePopover";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";

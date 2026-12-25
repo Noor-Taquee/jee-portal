@@ -1,4 +1,4 @@
-import { ChevronsUpDownIcon } from "lucide-react";
+import { ChevronsUpDownIcon } from "@icons";
 import { useSettings } from "@hooks/useSettings";
 import SettingsThemePopover from "./SettingsThemePopover";
 
