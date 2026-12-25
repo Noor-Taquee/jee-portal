@@ -2,7 +2,7 @@ import "./style.css";
 
 import type { ReviewQuestion, SetQuestion } from "../index";
 
-import { CloudUploadIcon } from "lucide-react";
+import { CloudUploadIcon } from "@icons";
 import TopicsSection from "./TopicsSection";
 import QuestionTypeSection from "./QuestionTypeSection";
 import MCQAnswerSection from "./MCQAnswerSection";
