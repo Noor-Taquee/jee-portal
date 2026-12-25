@@ -1,4 +1,4 @@
-import { CloudAlertIcon } from "lucide-react";
+import { CloudAlertIcon } from "@icons";
 
 export default function UserSearchError() {
   return (
