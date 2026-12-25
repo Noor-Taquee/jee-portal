@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { useState } from "react";
-// import { BugIcon } from "lucide-react";
+// import { BugIcon } from "@icons";
 import type { AppCompatibleQuestion } from "@utils/parseQuestion";
 import ReportDialog from "./ReportDialog";
 
