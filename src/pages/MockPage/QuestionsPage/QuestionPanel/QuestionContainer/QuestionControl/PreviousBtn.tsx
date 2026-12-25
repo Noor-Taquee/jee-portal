@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft } from "@icons";
 import ActionBtn from "@components/ActionBtn";
 
 interface PreviousBtnProps {
