@@ -1,6 +1,6 @@
 import "./style.css";
 
-import type { OptionData, OptionID } from "@/core/question";
+import type { OptionData, OptionID } from "@core/question";
 import TextRenderer from "@components/TextRenderer";
 
 interface OptionDivProps {

@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { useExamSession } from "@hooks/useExamSession";
-import type { OptionID } from "@/core/question";
+import type { OptionID } from "@core/question";
 import ActionBtn from "@components/ActionBtn";
 
 interface SaveBtnProps {

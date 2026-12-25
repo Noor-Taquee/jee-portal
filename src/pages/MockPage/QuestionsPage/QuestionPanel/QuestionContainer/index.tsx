@@ -2,7 +2,7 @@ import "./style.css";
 
 import { useState } from "react";
 import { useExamSession } from "@hooks/useExamSession";
-import type { OptionID, QuestionData } from "@/core/question";
+import type { OptionID, QuestionData } from "@core/question";
 import Numpad from "@components/Numpad";
 import QuestionCard from "./QuestionCard";
 import OptionsContainer from "./OptionsContainer";
