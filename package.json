@@ -46,7 +46,7 @@
     "framer-motion": "^14.14.0",
     "idb": "^8.0.4",
     "katex": "0.16.47",
-    "lucide-react": "^1.75.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-error-boundary": "^6.1.7",
