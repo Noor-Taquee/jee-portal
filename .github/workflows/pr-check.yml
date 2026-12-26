@@ -14,6 +14,7 @@ on:
       - .github/SECURITY.md
       - .github/SUPPORT.md
       - .vscode/**
+      - .zed/**
       - LICENSE
       - README.md
 
