@@ -3,8 +3,8 @@ name: Pull Request Check
 on:
   pull_request:
     paths-ignore:
-      - .github/DISCUSSION_TEMPLATE/*
-      - .github/ISSUE_TEMPLATE/*
+      - .github/DISCUSSION_TEMPLATE/**
+      - .github/ISSUE_TEMPLATE/**
       - .github/CODE_OF_CONDUCT.md
       - .github/CODEOWNERS
       - .github/CONTRIBUTING.md
@@ -13,12 +13,17 @@ on:
       - .github/pull_request_template.md
       - .github/SECURITY.md
       - .github/SUPPORT.md
-      - .vscode/*
+      - .vscode/**
+      - .zed/**
       - LICENSE
       - README.md
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check-pr:
@@ -34,12 +39,14 @@ jobs:
           bun-version: latest
 
       - name: Install Project Dependencies
+        id: install
         run: bun install --frozen-lockfile
 
       - name: Format check
         run: bun run fmt:c
 
       - name: Lint check
+        if: steps.install.outcome == 'success'
         run: bun run lnt
 
       - name: Build check
