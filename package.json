@@ -43,7 +43,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
-    "framer-motion": "^14.14.0",
+    "framer-motion": "^15.0.3",
     "idb": "^8.0.4",
     "katex": "0.16.47",
     "lucide-react": "^1.75.0",
