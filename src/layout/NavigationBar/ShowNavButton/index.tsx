@@ -3,14 +3,8 @@ import "./style.css";
 import { PanelLeftIcon } from "@icons";
 import { useNavVisibility } from "@context/NavVisibility";
 
-interface Props {
-  enabled: boolean;
-}
-
-export default function ShowNavButton({ enabled }: Props) {
+const ShowNavButton = () => {
   const { visible, setVisible } = useNavVisibility();
-
-  if (!enabled || visible) return null;
 
   return (
     <button
@@ -19,8 +13,12 @@ export default function ShowNavButton({ enabled }: Props) {
       aria-label="Show navigation"
       title="Show navigation"
       onClick={() => setVisible((p) => !p)}
+      disabled={visible}
     >
       <PanelLeftIcon />
     </button>
   );
 }
+
+
+export default ShowNavButton;
