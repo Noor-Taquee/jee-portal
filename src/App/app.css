@@ -53,8 +53,6 @@ header.panel-header {
   min-height: 2.6rem;
   padding: 0.5rem;
 
-  border-bottom: var(--border-1);
-
   display: flex;
   justify-content: space-between;
   align-items: center;
