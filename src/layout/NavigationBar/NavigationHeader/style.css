@@ -18,13 +18,13 @@
     gap: 0.5rem;
 
     > .app-logo {
-      --size: 1rem;
+      --size: 0.8rem;
       margin-top: -0.125rem;
     }
 
     > .header-text {
       overflow: hidden;
-      font: 600 1rem "Inter";
+      font: 600 0.85rem "Inter";
       color: var(--color-1);
     }
   }
