@@ -22,11 +22,13 @@ main#panel-container {
 
   overflow: hidden;
 
-  padding: 0.5rem;
-
   display: flex;
 
   background-color: var(--bg-p-2);
+
+  @media (orientation: landscape) {
+    padding: 0.5rem;
+  }
 }
 
 .app-panel {
@@ -37,7 +39,6 @@ main#panel-container {
   width: 100%;
 
   border: none;
-  border-radius: 12px;
 
   overflow: auto;
   scroll-behavior: smooth;
@@ -47,6 +48,10 @@ main#panel-container {
   flex-direction: column;
 
   background-color: var(--bg-p-1);
+
+  @media (orientation: landscape) {
+    border-radius: 12px;
+  }
 }
 
 header.panel-header {
