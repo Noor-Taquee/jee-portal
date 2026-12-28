@@ -15,15 +15,6 @@
   }
 }
 
-#app-main-content {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-
-  display: none;
-}
-
 main#panel-container {
   flex: 1;
   min-height: 0;
@@ -31,9 +22,12 @@ main#panel-container {
 
   overflow: hidden;
 
+  padding-inline: 0.25rem 0.5rem;
+  padding-block: 0.5rem;
+
   display: flex;
 
-  background-color: var(--bg-p-1);
+  background-color: var(--bg-p-2);
 }
 
 .app-panel {
@@ -43,11 +37,12 @@ main#panel-container {
   height: 100%;
   width: 100%;
 
+  border: none;
+  border-radius: 12px;
+
   overflow: auto;
   scroll-behavior: smooth;
   overscroll-behavior-y: contain;
-
-  padding: 0.75rem 1rem 1.5rem;
 
   display: flex;
   flex-direction: column;
@@ -64,7 +59,7 @@ header.panel-header {
   gap: 1rem;
 
   h1 {
-    font: var(--header-2);
+    font: var(--text-1);
   }
 
   @media (orientation: portrait) {
@@ -72,8 +67,8 @@ header.panel-header {
   }
 }
 
-.panel-name {
+.panel-name-box {
   display: flex;
   align-items: center;
-  gap: 0.75em;
+  gap: 0.1rem;
 }
