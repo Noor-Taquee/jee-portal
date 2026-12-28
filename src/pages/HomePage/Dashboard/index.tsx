@@ -5,7 +5,7 @@ import { Helmet } from "react-helmet-async";
 import { useUser } from "@hooks/useUser";
 import { ShowNavButton } from "@layout/NavigationBar";
 
-import AnalyticsPanel from "../HomeContent/AnalyticsPanel";
+import AnalyticsPanel from "./AnalyticsPanel";
 
 const Dashboard = () => {
   const { user } = useUser();
