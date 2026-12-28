@@ -9,6 +9,10 @@
   display: flex;
 
   background-color: var(--bg-p-1);
+
+  @media (orientation: portrait) {
+    flex-direction: column;
+  }
 }
 
 #app-main-content {
@@ -17,11 +21,7 @@
   min-height: 0;
   overflow: hidden;
 
-  display: flex;
-
-  @media (orientation: portrait) {
-    flex-direction: column;
-  }
+  display: none;
 }
 
 main#panel-container {

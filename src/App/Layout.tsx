@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { Outlet } from "react-router-dom";
+import { useNavVisibility } from "@context/NavVisibility";
 import PageLoader from "@components/PageLoader";
 import NavigationBar from "@layout/NavigationBar";
-import { useNavVisibility } from "@context/NavVisibility";
 
 /** Layout component for the main application structure */
 const Layout = () => {
