@@ -50,7 +50,7 @@ main#panel-container {
 }
 
 header.panel-header {
-  padding: 0.75rem 1.5rem;
+  padding: 0.5rem;
 
   display: flex;
   justify-content: space-between;
