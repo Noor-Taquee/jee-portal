@@ -237,6 +237,6 @@ const AppRouter = () => {
       </Route>
     </Routes>
   );
-}
+};
 
 export default AppRouter;
