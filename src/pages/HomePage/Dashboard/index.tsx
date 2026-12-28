@@ -3,10 +3,11 @@ import "./style.css";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useUser } from "@hooks/useUser";
-import ExamCountdown from "@components/ExamCountdown";
-import AnalyticsPanel from "./AnalyticsPanel";
+import { ShowNavButton } from "@layout/NavigationBar";
 
-export default function HomeContent() {
+import AnalyticsPanel from "../HomeContent/AnalyticsPanel";
+
+const Dashboard = () => {
   const { user } = useUser();
 
   if (!user) return <div />;
@@ -21,14 +22,18 @@ export default function HomeContent() {
       </Helmet>
 
       <header className="panel-header">
-        <div id="welcome-box">
-          <p id="welcome-message">Welcome back, {user.name}</p>
-          <p id="welcome-text">
-            Track performance and attempt daily practice tests.
-          </p>
+        <div className="panel-name-box">
+          <ShowNavButton />
+          <h1>Home</h1>
         </div>
-        <ExamCountdown />
       </header>
+
+      <div id="welcome-box">
+        <p id="welcome-message">Welcome back, {user.name}</p>
+        <p id="welcome-text">
+          Track performance and attempt daily practice tests.
+        </p>
+      </div>
       <AnalyticsPanel />
       <div>
         <Link
@@ -41,3 +46,5 @@ export default function HomeContent() {
     </div>
   );
 }
+
+export default Dashboard;
