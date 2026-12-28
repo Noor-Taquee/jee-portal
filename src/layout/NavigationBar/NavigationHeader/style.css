@@ -24,7 +24,7 @@
 
     > .header-text {
       overflow: hidden;
-      font: 600 0.85rem "Inter";
+      font: 600 0.9rem "Inter";
       color: var(--color-1);
     }
   }
