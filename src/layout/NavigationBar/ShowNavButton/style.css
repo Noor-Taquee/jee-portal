@@ -1,9 +1,11 @@
 .show-nav-button {
   cursor: pointer;
-  margin: 8px;
+
   flex-shrink: 0;
-  height: 35px;
-  width: 35px;
+  height: 2rem;
+  width: 2rem;
+
+  margin: 0.5rem;
 
   border: none;
   border-radius: 50%;
@@ -14,7 +16,7 @@
   background-color: transparent;
 
   .lucide {
-    --size: 18px;
+    --size: 1rem;
     stroke: var(--color-2);
   }
 

@@ -1,7 +1,7 @@
 #navigation-bar {
   flex-shrink: 0;
   height: 100%;
-  width: 230px;
+  width: 14rem;
 
   padding: 0.75rem;
   border-right: var(--border-1);

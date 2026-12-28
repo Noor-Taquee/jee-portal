@@ -1,6 +1,5 @@
 import "./style.css";
 
-import { m } from "framer-motion";
 import { useUser } from "@hooks/useUser";
 import ButtonContainer from "./ButtonContainer";
 import NavigationHeader from "./NavigationHeader";
@@ -14,13 +13,7 @@ export default function NavigationBar() {
   if (!user) return null;
 
   return (
-    <m.nav
-      id="navigation-bar"
-      initial={{ x: "-100%", opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
-      exit={{ x: "-100%", opacity: 0 }}
-      transition={{ duration: 0.18, ease: "easeOut" }}
-    >
+    <nav id="navigation-bar">
       <NavigationHeader />
       <ButtonContainer />
 
@@ -28,6 +21,6 @@ export default function NavigationBar() {
       <KnowMorePopover />
 
       <AccountButton />
-    </m.nav>
+    </nav>
   );
 }

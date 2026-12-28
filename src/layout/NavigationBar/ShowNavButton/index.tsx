@@ -1,7 +1,7 @@
 import "./style.css";
 
 import { PanelLeftIcon } from "@icons";
-import useNavVisibility from "@hooks/useNavVisibility";
+import { useNavVisibility } from "@context/NavVisibility";
 
 interface Props {
   enabled: boolean;
