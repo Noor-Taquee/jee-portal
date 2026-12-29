@@ -14,7 +14,8 @@
   background-color: transparent;
 
   .lucide {
-    --size: 0.8rem;
+    --size: 1rem;
+    margin-top: -0.175rem;
     stroke: var(--color-2);
   }
 
