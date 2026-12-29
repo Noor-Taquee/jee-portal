@@ -99,6 +99,6 @@ const FeaturePage = () => {
       <Footer />
     </div>
   );
-}
+};
 
 export default FeaturePage;
