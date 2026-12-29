@@ -71,8 +71,7 @@
         stroke: var(--color-2);
       }
 
-      transition:
-        background-color 0ms ease-out;
+      transition: background-color 0ms ease-out;
     }
   }
 }
