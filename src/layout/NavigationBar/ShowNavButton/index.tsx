@@ -14,7 +14,7 @@ const ShowNavButton = () => {
       className="show-nav-button"
       aria-label="Show navigation"
       title="Show navigation"
-      onClick={() => setVisible(false)}
+      onClick={() => setVisible(true)}
       disabled={visible}
     >
       <PanelLeftIcon />
