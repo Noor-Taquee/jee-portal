@@ -1,5 +1,5 @@
 import { PanelLeftCloseIcon } from "@icons";
-import useNavVisibility from "@hooks/useNavVisibility";
+import { useNavVisibility } from "@context/NavVisibility";
 
 export default function CloseButton() {
   const { setVisible } = useNavVisibility();

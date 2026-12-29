@@ -1,9 +1,13 @@
 import { createContext } from "react";
-import type { Dispatch, SetStateAction } from "react";
 
 export type NavVisibilityContextValue = {
+  enabled: boolean;
+
+  /** Whether the nav  is visible or not */
   visible: boolean;
-  setVisible: Dispatch<SetStateAction<boolean>>;
+
+  /** Control the visibility of nav */
+  setVisible: (action: boolean) => void;
 };
 
 const NavVisibilityContext = createContext<NavVisibilityContextValue | null>(

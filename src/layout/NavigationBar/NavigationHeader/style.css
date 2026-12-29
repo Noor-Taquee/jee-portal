@@ -11,28 +11,32 @@
     min-width: 0;
     overflow: hidden;
 
-    padding: 8px;
+    padding: 0.5rem;
 
     display: flex;
-    align-items: baseline;
-    gap: 8px;
+    align-items: center;
+    gap: 0.5rem;
 
     > .app-logo {
-      --size: 16px;
+      --size: 0.8rem;
+      margin-top: -0.125rem;
     }
 
     > .header-text {
       overflow: hidden;
-      font: 600 18px "Inter";
+      font: 600 0.9rem "Inter";
       color: var(--color-1);
     }
   }
 
   .toggle-button {
-    cursor: pointer;
+    cursor: default;
+    touch-action: manipulation;
 
-    height: 35px;
-    width: 35px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    width: fit-content;
+    min-width: 2rem;
 
     border: none;
     border-radius: 50%;
@@ -40,8 +44,9 @@
     background-color: transparent;
 
     .lucide {
-      --size: 18px;
+      --size: 1rem;
       stroke: var(--color-2);
+      stroke-width: 0.085rem;
     }
 
     &:hover {

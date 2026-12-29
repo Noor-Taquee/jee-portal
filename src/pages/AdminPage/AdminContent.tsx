@@ -1,8 +1,11 @@
+import "./style.css";
+
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { PlusIcon } from "@icons";
+import { ShowNavButton } from "@layout/NavigationBar";
 
-export default function AdminContent() {
+const AdminContent = () => {
   return (
     <div
       id="admin-page"
@@ -17,7 +20,10 @@ export default function AdminContent() {
       </Helmet>
 
       <header className="panel-header">
-        <h1>Admin</h1>
+        <div className="panel-name-box">
+          <ShowNavButton />
+          <h1>Admin</h1>
+        </div>
       </header>
 
       <Link
@@ -29,4 +35,6 @@ export default function AdminContent() {
       </Link>
     </div>
   );
-}
+};
+
+export default AdminContent;

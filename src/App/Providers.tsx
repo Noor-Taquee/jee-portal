@@ -3,6 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import SettingsProvider from "@context/SettingsContext/SettingsProvider";
 import UserProvider from "@context/UserContext/Provider";
+import NavVisibilityProvider from "@context/NavVisibility/Provider";
 
 const AppProvider = ({ children }: PropsWithChildren) => {
   return (
@@ -11,7 +12,9 @@ const AppProvider = ({ children }: PropsWithChildren) => {
     >
       <HelmetProvider>
         <SettingsProvider>
-          <UserProvider>{children}</UserProvider>
+          <UserProvider>
+            <NavVisibilityProvider>{children}</NavVisibilityProvider>
+          </UserProvider>
         </SettingsProvider>
       </HelmetProvider>
     </BrowserRouter>

@@ -1,10 +1,18 @@
+import { lazy, Suspense } from "react";
 import { useUser } from "@hooks/useUser";
+import PageLoader from "@components/PageLoader";
 
-import NoUserContent from "./FeaturePage";
-import Content from "./HomeContent";
+const FeaturePage = lazy(() => import("./FeaturePage"));
+const Dashboard = lazy(() => import("./Dashboard"));
 
-export default function HomePage() {
+const HomePage = () => {
   const { user } = useUser();
 
-  return user ? <Content /> : <NoUserContent />;
-}
+  return (
+    <Suspense fallback={<PageLoader />}>
+      {user ? <Dashboard /> : <FeaturePage />}
+    </Suspense>
+  );
+};
+
+export default HomePage;

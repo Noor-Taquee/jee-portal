@@ -1,3 +1,8 @@
+#home-page {
+  padding-inline: 0.5rem;
+  padding-block: 0 0.5rem;
+}
+
 #welcome-message {
   margin: 4px 0;
   font: 400 32px "Inter";
