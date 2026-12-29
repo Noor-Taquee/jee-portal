@@ -4,7 +4,9 @@ import { PanelLeftIcon } from "@icons";
 import { useNavVisibility } from "@context/NavVisibility";
 
 const ShowNavButton = () => {
-  const { visible, setVisible } = useNavVisibility();
+  const { enabled, visible, setVisible } = useNavVisibility();
+
+  if (!enabled) return null;
 
   return (
     <button
@@ -12,13 +14,12 @@ const ShowNavButton = () => {
       className="show-nav-button"
       aria-label="Show navigation"
       title="Show navigation"
-      onClick={() => setVisible((p) => !p)}
+      onClick={() => setVisible(false)}
       disabled={visible}
     >
       <PanelLeftIcon />
     </button>
   );
-}
-
+};
 
 export default ShowNavButton;
