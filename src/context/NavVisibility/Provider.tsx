@@ -46,8 +46,8 @@ export default function NavVisibilityProvider({ children }: PropsWithChildren) {
   );
 
   const value = useMemo(
-    () => ({ visible, setVisible: toggleNav }),
-    [visible, toggleNav]
+    () => ({ enabled, visible, setVisible: toggleNav }),
+    [enabled, visible, toggleNav]
   );
 
   return (
