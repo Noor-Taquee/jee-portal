@@ -24,7 +24,7 @@ const Dashboard = () => {
       <header className="panel-header">
         <div className="panel-name-box">
           <ShowNavButton />
-          <h1>Home</h1>
+          <h1>Dashboard</h1>
         </div>
       </header>
 
@@ -45,6 +45,6 @@ const Dashboard = () => {
       </div>
     </div>
   );
-}
+};
 
 export default Dashboard;
