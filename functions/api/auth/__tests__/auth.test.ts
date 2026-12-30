@@ -1,10 +1,10 @@
 import { expect, test, vi } from "vite-plus/test";
 
-import { hashPassword } from "../../lib/crypto";
-import { onRequestPost as login } from "./login";
-import { onRequestPost as logout } from "./logout";
-import { onRequestPost as register } from "./register";
-import { onRequestGet as getSession } from "./session";
+import { hashPassword } from "../../../lib/crypto";
+import { onRequestPost as login } from "../login";
+import { onRequestPost as logout } from "../logout";
+import { onRequestPost as register } from "../register";
+import { onRequestGet as getSession } from "../session";
 
 type DatabaseOptions = {
   firstResult?: unknown;
