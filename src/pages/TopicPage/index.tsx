@@ -98,8 +98,6 @@ const getQuestions = async (topicId: string, signal: AbortSignal) => {
     error?: string;
   } = await response.json();
 
-  console.log(data);
-
   if (!response.ok || !data.success || !data.result) {
     throw new Error("Unable to load questions");
   }
