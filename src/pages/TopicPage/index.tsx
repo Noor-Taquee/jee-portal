@@ -38,7 +38,6 @@ const TopicPage = () => {
     queryKey: ["question", `topic-${topicId}`],
     queryFn: ({ signal }) => getQuestions(topicId ?? "0", signal),
     enabled: Boolean(topicId),
-    retry: false,
   });
 
   if (isPending) return <PageLoader />;

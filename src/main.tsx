@@ -10,7 +10,16 @@ import AppProvider from "./App/Providers";
 const root = document.getElementById("root");
 if (!root) throw new ReferenceError("Root not found!");
 
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false,
+    },
+    mutations: {
+      retry: false,
+    },
+  },
+});
 
 createRoot(root).render(
   <StrictMode>

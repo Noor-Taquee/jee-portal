@@ -31,7 +31,6 @@ const QuestionPage = () => {
   const { data, isPending, isError, refetch, isRefetching } = useQuery({
     queryKey: ["question", questionId],
     queryFn: ({ signal }) => getQuestion(questionId ?? "0", signal),
-    retry: false,
     enabled: Boolean(questionId),
   });
 
