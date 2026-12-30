@@ -1,33 +1,14 @@
 import "./app.css";
 
-import { matchPath, useLocation } from "react-router-dom";
-import { AnimatePresence, LazyMotion, MotionConfig, m } from "framer-motion";
-import NavVisibilityProvider from "@context/NavVisibilityContext/Provider";
 import { useSettings } from "@hooks/useSettings";
 import { useUser } from "@hooks/useUser";
-import useNavVisibility from "@hooks/useNavVisibility";
-import { NavRoutes } from "@components/NavigationBar/routes";
-import NavigationBar from "@components/NavigationBar/index";
-import ShowNavButton from "@components/NavigationBar/ShowNavButton";
 import ConditionalComponent from "@components/ConditionalComponent";
 import PageLoader from "@components/PageLoader";
-import Layout from "./Layout";
+import AppRouter from "./Routes";
 
-const loadNavigationMotionFeatures = () =>
-  import("@components/NavigationBar/motionFeatures").then(
-    (module) => module.default
-  );
-
-export default function App() {
-  const { user, loadingSession } = useUser();
+const App = () => {
+  const { loadingSession } = useUser();
   const appSettings = useSettings();
-  const location = useLocation();
-
-  const showNavigation =
-    user &&
-    NavRoutes.some((pattern) => {
-      return matchPath({ path: pattern, end: true }, location.pathname);
-    });
 
   return (
     <div
@@ -38,37 +19,10 @@ export default function App() {
         show={!loadingSession}
         fallback={<PageLoader />}
       >
-        <NavVisibilityProvider
-          pathname={location.pathname}
-          isMobile={window.innerHeight >= window.innerWidth}
-        >
-          <AppContent showNavigation={Boolean(showNavigation)} />
-        </NavVisibilityProvider>
+        <AppRouter />
       </ConditionalComponent>
     </div>
   );
-}
+};
 
-function AppContent({ showNavigation }: { showNavigation: boolean }) {
-  const { visible } = useNavVisibility();
-
-  return (
-    <LazyMotion features={loadNavigationMotionFeatures}>
-      <MotionConfig reducedMotion="user">
-        <>
-          <AnimatePresence initial={false}>
-            {showNavigation && visible && <NavigationBar key="navigation" />}
-          </AnimatePresence>
-          <m.div
-            id="app-main-content"
-            layout
-            transition={{ duration: 0.18, ease: "easeOut" }}
-          >
-            <ShowNavButton enabled={showNavigation} />
-            <Layout />
-          </m.div>
-        </>
-      </MotionConfig>
-    </LazyMotion>
-  );
-}
+export default App;

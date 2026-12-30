@@ -4,6 +4,7 @@ import { ChevronsUpDownIcon } from "@icons";
 import SearchBar from "./SearchBar";
 import SearchFilterPopover from "./SearchFilterPopover";
 import SearchResult from "./SearchResults";
+import { ShowNavButton } from "@layout/NavigationBar";
 
 export default function SearchPage() {
   const [searchParams] = useSearchParams();
@@ -20,7 +21,10 @@ export default function SearchPage() {
       </Helmet>
 
       <header className="panel-header">
-        <h1>Search</h1>
+        <div className="panel-name-box">
+          <ShowNavButton />
+          <h1>Search</h1>
+        </div>
         <button
           className="select-button"
           popoverTarget="search-filter-popover"

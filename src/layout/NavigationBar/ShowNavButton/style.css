@@ -1,9 +1,9 @@
 .show-nav-button {
-  cursor: pointer;
-  margin: 8px;
+  cursor: default;
+
+  aspect-ratio: 1 / 1;
   flex-shrink: 0;
-  height: 35px;
-  width: 35px;
+  width: 1.5rem;
 
   border: none;
   border-radius: 50%;
@@ -14,15 +14,18 @@
   background-color: transparent;
 
   .lucide {
-    --size: 18px;
+    --size: 1rem;
+    margin-top: -0.175rem;
     stroke: var(--color-2);
   }
 
   &:hover {
-    background-color: var(--bg-s-2);
-
     .lucide {
       stroke: var(--color-1);
     }
+  }
+
+  &:disabled {
+    display: none;
   }
 }

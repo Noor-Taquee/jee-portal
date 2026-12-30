@@ -31,7 +31,7 @@ export default function ButtonContainer() {
           }
         >
           {icon()}
-          <p>{label}</p>
+          <span>{label}</span>
         </NavLink>
       ))}
     </div>

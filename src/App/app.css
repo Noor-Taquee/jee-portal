@@ -9,15 +9,6 @@
   display: flex;
 
   background-color: var(--bg-p-1);
-}
-
-#app-main-content {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-
-  display: flex;
 
   @media (orientation: portrait) {
     flex-direction: column;
@@ -33,7 +24,11 @@ main#panel-container {
 
   display: flex;
 
-  background-color: var(--bg-p-1);
+  background-color: var(--bg-p-2);
+
+  @media (orientation: landscape) {
+    padding: 0.5rem;
+  }
 }
 
 .app-panel {
@@ -43,20 +38,25 @@ main#panel-container {
   height: 100%;
   width: 100%;
 
+  border: none;
+
   overflow: auto;
   scroll-behavior: smooth;
   overscroll-behavior-y: contain;
-
-  padding: 0.75rem 1rem 1.5rem;
 
   display: flex;
   flex-direction: column;
 
   background-color: var(--bg-p-1);
+
+  @media (orientation: landscape) {
+    border-radius: 12px;
+  }
 }
 
 header.panel-header {
-  padding-block: 0.75rem 1.5rem;
+  min-height: 2.6rem;
+  padding: 0.5rem;
 
   display: flex;
   justify-content: space-between;
@@ -64,7 +64,7 @@ header.panel-header {
   gap: 1rem;
 
   h1 {
-    font: var(--header-2);
+    font: var(--text-1);
   }
 
   @media (orientation: portrait) {
@@ -72,8 +72,8 @@ header.panel-header {
   }
 }
 
-.panel-name {
+.panel-name-box {
   display: flex;
   align-items: center;
-  gap: 0.75em;
+  gap: 0.5rem;
 }

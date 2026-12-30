@@ -11,7 +11,7 @@ import {
 import Footer from "./Footer";
 import Header from "./Header";
 
-export default function FeaturePage() {
+const FeaturePage = () => {
   return (
     <div
       id="feature-page"
@@ -99,4 +99,6 @@ export default function FeaturePage() {
       <Footer />
     </div>
   );
-}
+};
+
+export default FeaturePage;
