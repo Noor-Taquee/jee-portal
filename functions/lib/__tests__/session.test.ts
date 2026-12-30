@@ -4,7 +4,7 @@ import {
   SESSION_ABSOLUTE_TTL,
   SESSION_IDLE_TTL,
   validateAndRefreshSession,
-} from "./session";
+} from "../session";
 
 const WINDOWS_CHROME_UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0 Safari/537.36";
