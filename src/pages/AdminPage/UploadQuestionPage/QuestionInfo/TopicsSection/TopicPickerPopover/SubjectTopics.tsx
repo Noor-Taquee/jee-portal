@@ -1,4 +1,4 @@
-import type { Topic } from "@hooks/useTopicsMap";
+import type { Topic } from "@lib/queryOptions/topicsQueryOptions";
 
 interface Props {
   subjectName: string;

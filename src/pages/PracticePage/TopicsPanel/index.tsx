@@ -6,7 +6,7 @@ import {
   useTopicsMap,
   type TopicSubject,
   type TopicUnit,
-} from "@hooks/useTopicsMap";
+} from "@lib/queryOptions/topicsQueryOptions";
 import { TopicCard } from "@components/TopicCard";
 import ConditionalComponent from "@components/ConditionalComponent";
 
