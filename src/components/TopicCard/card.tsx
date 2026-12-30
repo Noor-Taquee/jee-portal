@@ -8,7 +8,7 @@ interface Props {
   topic: Topic;
 }
 
-export default function TopicCard({ topic }: Props) {
+const TopicCard = ({ topic }: Props) => {
   return (
     <Link
       role="listitem"
@@ -20,3 +20,5 @@ export default function TopicCard({ topic }: Props) {
     </Link>
   );
 }
+
+export default TopicCard;
