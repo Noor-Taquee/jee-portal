@@ -2,8 +2,8 @@ import "./style.css";
 
 import { useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { FileExclamationPointIcon, RetryIcon, WarningIcon } from "@icons";
-import { useFetch } from "@hooks/useFetch";
 import PageLoader from "@components/PageLoader";
 import SubjectPicker from "@components/SubjectPicker";
 
@@ -27,21 +27,23 @@ const ExamQuestions = () => {
 
   const [filter, setFilter] = useState("Physics");
 
-  const { loading, result, error, retry } = useFetch<Result>(
-    `/api/jee/search/question/byExam?examId=${examId}&subject=${filter}&limit=25`
-  );
+  const { data, isPending, isError, refetch, isRefetching } = useQuery({
+    queryKey: ["questions", `exam-${examId}`],
+    queryFn: ({ signal }) => getQuestions(examId ?? "0", filter, signal),
+    enabled: Boolean(examId),
+  });
 
-  if (loading) return <PageLoader />;
+  if (isPending) return <PageLoader />;
 
-  if (!result)
+  if (isError || !data)
     return (
       <ErrorState
-        error={error}
-        retry={retry}
+        retry={refetch}
+        isRetrying={isRefetching}
       />
     );
 
-  if (result.questions.length === 0) return <EmptyState />;
+  if (data.questions.length === 0) return <EmptyState />;
 
   return (
     <div id="exam-questions-page">
@@ -51,7 +53,7 @@ const ExamQuestions = () => {
       />
       <QuestionList
         exam={exam}
-        questions={result.questions}
+        questions={data.questions}
       />
     </div>
   );
@@ -67,7 +69,15 @@ const EmptyState = () => {
   );
 };
 
-const ErrorState = ({ error, retry }: { error: string; retry: () => any }) => {
+const ErrorState = ({
+  error,
+  retry,
+  isRetrying,
+}: {
+  error?: string;
+  retry: () => any;
+  isRetrying: boolean;
+}) => {
   return (
     <div className="state error">
       <WarningIcon className="state-icon" />
@@ -78,12 +88,37 @@ const ErrorState = ({ error, retry }: { error: string; retry: () => any }) => {
       <button
         className="cta cta-1"
         onClick={retry}
+        disabled={isRetrying}
       >
         <RetryIcon />
         <span>Retry</span>
       </button>
     </div>
   );
+};
+
+const getQuestions = async (
+  examId: string,
+  filter: string,
+  signal: AbortSignal
+) => {
+  const response = await fetch(
+    `/api/jee/search/question/byExam?examId=${examId}&subject=${filter}&limit=25`,
+    {
+      signal: signal,
+    }
+  );
+  const data: {
+    success?: boolean;
+    result?: Result;
+    error?: string;
+  } = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error("Couldn't load questions");
+  }
+
+  return data.result;
 };
 
 export default ExamQuestions;

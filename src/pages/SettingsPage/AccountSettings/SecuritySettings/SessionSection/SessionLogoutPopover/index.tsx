@@ -1,6 +1,7 @@
 import "./style.css";
 
 import { useRef, useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CircleLoaderIcon } from "@icons";
 
 interface Props {
@@ -8,46 +9,22 @@ interface Props {
 }
 
 const SessionLogoutPopover = ({ sessionToken }: Props) => {
-  const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("Logout this session ?");
+  const queryClient = useQueryClient();
 
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  async function revokeSession() {
-    try {
-      setLoading(true);
-      setMessage("Logout this session ?");
-
-      const response = await fetch("/api/auth/logout", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${sessionToken}`,
-        },
-      });
-      const data = (await response.json()) as unknown as {
-        success?: boolean;
-        error?: string;
-      };
-
-      if (!response.ok || !data || !data.success) {
-        throw new Error(data.error ?? "Unable to logout the session");
-      }
-
-      if (
-        popoverRef.current &&
-        typeof popoverRef.current.hidePopover === "function"
-      ) {
-        popoverRef.current.hidePopover();
-      }
-    } catch (err) {
-      if (err instanceof Error) {
-        setMessage(err.message);
-      }
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => revokeSession(sessionToken),
+    onMutate: () => {},
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["user-sessions"] });
+      popoverRef.current?.hidePopover?.();
+    },
+    onError: () => {
       setMessage("Unable to logout the session");
-    } finally {
-      setLoading(false);
-    }
-  }
+    },
+  });
 
   return (
     <div
@@ -61,7 +38,7 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
       <div>
         <button
           aria-label="Cancel"
-          disabled={loading}
+          disabled={isPending}
           popoverTarget="session-logout-popover"
           popoverTargetAction="hide"
           className="select-button"
@@ -71,9 +48,10 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
         <button
           aria-label="Logout"
           className="cta cta-1"
-          onClick={revokeSession}
+          onClick={() => mutate()}
+          disabled={isPending}
         >
-          {loading ? (
+          {isPending ? (
             <CircleLoaderIcon className="spin" />
           ) : (
             <span>Logout</span>
@@ -82,6 +60,24 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
       </div>
     </div>
   );
+};
+
+const revokeSession = async (sessionToken: string) => {
+  const response = await fetch("/api/auth/logout", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${sessionToken}`,
+    },
+  });
+
+  const data = (await response.json()) as {
+    success?: boolean;
+    error?: string;
+  };
+
+  if (!response.ok || !data.success) {
+    throw new Error(data.error ?? "Unable to logout the session");
+  }
 };
 
 export default SessionLogoutPopover;

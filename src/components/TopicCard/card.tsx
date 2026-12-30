@@ -2,7 +2,7 @@ import "./style.css";
 
 import { Link } from "react-router-dom";
 import { ChevronRightIcon } from "@icons";
-import type { Topic } from "@hooks/useTopicsMap";
+import type { Topic } from "@lib/queryOptions/topicsQueryOptions";
 
 interface Props {
   topic: Topic;

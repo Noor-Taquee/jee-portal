@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import PageLoader from "@components/PageLoader";
 import QuestionSearchCard from "@components/QuestionCard";
 
@@ -21,43 +21,20 @@ interface Props {
   query: string;
 }
 
-export default function QuestionSearchResults({ query }: Props) {
-  const [questions, setQuestions] = useState<SearchQuestion[]>([]);
-  const [status, setStatus] = useState<"loading" | "error" | "success">(
-    "loading"
-  );
+const QuestionSearchResults = ({ query }: Props) => {
+  const {
+    data: questions,
+    isPending,
+    isError,
+  } = useQuery({
+    queryKey: ["search", "question", query],
+    queryFn: ({ signal }) => fetchQuestions(query, signal),
+    enabled: Boolean(query),
+  });
 
-  useEffect(() => {
-    const controller = new AbortController();
+  if (isPending) return <PageLoader />;
 
-    const fetchQuestions = async () => {
-      try {
-        const response = await fetch(
-          `/api/jee/searchQuestion/byText?search=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
-        );
-        const data = (await response.json()) as {
-          success: boolean;
-          questions?: SearchQuestion[];
-        };
-
-        if (!response.ok || !data.success) {
-          throw new Error("Unable to search questions");
-        }
-
-        setQuestions(data.questions ?? []);
-        setStatus("success");
-      } catch {
-        if (!controller.signal.aborted) setStatus("error");
-      }
-    };
-
-    void fetchQuestions();
-    return () => controller.abort();
-  }, [query]);
-
-  if (status === "loading") return <PageLoader />;
-  if (status === "error") {
+  if (isError || !questions) {
     return <p>Unable to search questions. Please try again.</p>;
   }
 
@@ -75,7 +52,7 @@ export default function QuestionSearchResults({ query }: Props) {
       ))}
     </div>
   );
-}
+};
 
 function NoQuestion({ query }: { query: string }) {
   return (
@@ -87,3 +64,23 @@ function NoQuestion({ query }: { query: string }) {
     </div>
   );
 }
+
+const fetchQuestions = async (query: string, signal: AbortSignal) => {
+  const response = await fetch(
+    `/api/jee/searchQuestion/byText?search=${encodeURIComponent(query)}`,
+    { signal: signal }
+  );
+
+  const data: {
+    success: boolean;
+    questions?: SearchQuestion[];
+  } = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error("Unable to search questions");
+  }
+
+  return data.questions ?? [];
+};
+
+export default QuestionSearchResults;

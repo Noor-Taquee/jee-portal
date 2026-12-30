@@ -2,11 +2,13 @@ import "./style.css";
 
 import { Helmet } from "react-helmet-async";
 import { useSearchParams } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import {
-  useTopicsMap,
+  topicsQueryOptions,
   type TopicSubject,
   type TopicUnit,
-} from "@hooks/useTopicsMap";
+} from "@lib/queryOptions/topicsQueryOptions";
+import { classifyTopics } from "@utils/classifyTopics";
 import { TopicCard } from "@components/TopicCard";
 import ConditionalComponent from "@components/ConditionalComponent";
 
@@ -22,7 +24,9 @@ function checkFilter(rf: string): rf is SubjectFilters {
 
 const TopicsPanel = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { topics } = useTopicsMap(true);
+  const { data, isPending } = useQuery(topicsQueryOptions());
+
+  const topics = classifyTopics(data);
 
   const f = searchParams.get("filter") ?? "Physics";
   const filter = checkFilter(f) ? f : "Physics";
@@ -63,7 +67,7 @@ const TopicsPanel = () => {
       />
 
       <ConditionalComponent
-        show={Boolean(topics)}
+        show={!isPending}
         fallback={<TopicsLoader />}
       >
         {filteredTopics?.map((subject) => (

@@ -1,8 +1,7 @@
 import "./style.css";
 
 import { useParams } from "react-router-dom";
-import { useFetch } from "@hooks/useFetch";
-import ConditionalComponent from "@components/ConditionalComponent";
+import { useQuery } from "@tanstack/react-query";
 import PageLoader from "@components/PageLoader";
 import QuestionCard from "@components/QuestionCard";
 import TopicHeader from "./TopicHeader";
@@ -21,7 +20,7 @@ type TopicSearchQuestion = {
   }[];
 };
 
-type Result = {
+type data = {
   topic: {
     id: number;
     name: string;
@@ -33,45 +32,76 @@ type Result = {
 
 const TopicPage = () => {
   const { topic } = useParams();
+  const topicId = topic?.split("-")[0];
 
-  const { loading, result, error, retry } = useFetch<Result>(
-    `/api/jee/search/question/byTopic?topicId=${topic?.split("-")[0]}`
-  );
+  const { data, isPending, isError, refetch } = useQuery<data>({
+    queryKey: ["question", `topic-${topicId}`],
+    queryFn: ({ signal }) => getQuestions(topicId ?? "0", signal),
+    enabled: Boolean(topicId),
+  });
+
+  if (isPending) return <PageLoader />;
+
+  if (isError) return <ErrorPage retry={refetch} />;
 
   return (
     <div
       id="topic-questions-page"
       className="app-panel"
     >
-      {loading || !result ? (
-        <PageLoader />
-      ) : (
-        <ConditionalComponent
-          show={!error}
-          fallback={<ErrorPage retry={retry} />}
-        >
-          <TopicHeader topic={result.topic} />
-          <div className="question-list">
-            {result.questions.map((question) => (
-              <QuestionCard
-                question={question}
-                key={question.id}
-              />
-            ))}
-          </div>
-        </ConditionalComponent>
-      )}
+      <TopicHeader topic={data.topic} />
+      <div className="question-list">
+        {data.questions.map((question) => (
+          <QuestionCard
+            question={question}
+            key={question.id}
+          />
+        ))}
+      </div>
     </div>
   );
 };
 
-function ErrorPage({ retry }: { retry: () => any }) {
+const ErrorPage = ({ retry }: { retry: () => void }) => {
   return (
     <div>
       <p>{"Couldn't load"}</p>
-      <button onClick={retry}></button>
+      <button
+        aria-label="Retry"
+        onClick={retry}
+        className="cta cta-1"
+      >
+        <span>Retry</span>
+      </button>
     </div>
   );
-}
+};
+
+const getQuestions = async (topicId: string, signal: AbortSignal) => {
+  const response = await fetch(
+    `/api/jee/search/question/byTopic?topicId=${topicId}`,
+    { signal: signal }
+  );
+
+  const data: {
+    success?: boolean;
+    result?: {
+      topic: {
+        id: number;
+        name: string;
+        subject: string;
+        unit: string;
+      };
+      questions: TopicSearchQuestion[];
+    };
+    error?: string;
+  } = await response.json();
+
+  if (!response.ok || !data.success || !data.result) {
+    throw new Error("Unable to load questions");
+  }
+
+  return data.result;
+};
 
 export default TopicPage;

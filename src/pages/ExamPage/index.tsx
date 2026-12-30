@@ -1,9 +1,9 @@
 import "./style.css";
 
 import { Outlet, useParams } from "react-router-dom";
-import { useFetch } from "@hooks/useFetch";
+import { useQuery } from "@tanstack/react-query";
 import PageLoader from "@components/PageLoader";
-import ConditionalComponent from "@components/ConditionalComponent";
+
 import ExamHeader from "./ExamHeader";
 
 export type ExamData = {
@@ -20,37 +20,69 @@ export type ExamOutletContext = {
 const ExamPage = () => {
   const { examId } = useParams();
 
-  const { loading, result, error, retry } = useFetch<{
-    exam: ExamData;
-  }>(`/api/jee/search/exam/byId?examId=${examId}`);
+  const { data, isPending, isError, refetch, isRefetching } = useQuery({
+    queryKey: ["exam", examId],
+    queryFn: ({ signal }) => getExam(examId ?? "0", signal),
+    enabled: Boolean(examId),
+  });
+
+  if (isPending) return <PageLoader />;
+
+  if (isError || !data || !data.exam) {
+    return (
+      <ErrorPage
+        retry={refetch}
+        isRetrying={isRefetching}
+      />
+    );
+  }
 
   return (
     <div
       id="exam-page"
       className="app-panel"
     >
-      {loading || !result ? (
-        <PageLoader />
-      ) : (
-        <ConditionalComponent
-          show={!error}
-          fallback={<ErrorPage retry={retry} />}
-        >
-          <ExamHeader exam={result.exam} />
-          <Outlet context={{ exam: result.exam } satisfies ExamOutletContext} />
-        </ConditionalComponent>
-      )}
+      <ExamHeader exam={data.exam} />
+      <Outlet context={{ exam: data.exam } satisfies ExamOutletContext} />
     </div>
   );
 };
 
-function ErrorPage({ retry }: { retry: () => any }) {
+const ErrorPage = ({
+  retry,
+  isRetrying,
+}: {
+  retry: () => void;
+  isRetrying: boolean;
+}) => {
   return (
     <div>
       <p>{"Couldn't load"}</p>
-      <button onClick={retry}></button>
+      <button
+        onClick={retry}
+        disabled={isRetrying}
+      >
+        <span>Retry</span>
+      </button>
     </div>
   );
-}
+};
+
+const getExam = async (examId: string, signal: AbortSignal) => {
+  const response = await fetch(`/api/jee/search/exam/byId?examId=${examId}`, {
+    signal: signal,
+  });
+  const data: {
+    success?: boolean;
+    result?: { exam?: ExamData };
+    error?: string;
+  } = await response.json();
+
+  if (!response.ok || !data.success) {
+    throw new Error("Couldn't load exam data");
+  }
+
+  return data.result;
+};
 
 export default ExamPage;

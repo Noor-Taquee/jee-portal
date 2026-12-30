@@ -1,8 +1,9 @@
 import "./style.css";
 
 import { useRef, useState } from "react";
-import type { Topic, Topics } from "@hooks/useTopicsMap";
+import type { Topic, Topics } from "@lib/queryOptions/topicsQueryOptions";
 import { usePopoverDismiss } from "@hooks/usePopoverDismiss";
+
 import type { ReviewQuestion, SetQuestion } from "../../../index";
 import SubjectTopics from "./SubjectTopics";
 

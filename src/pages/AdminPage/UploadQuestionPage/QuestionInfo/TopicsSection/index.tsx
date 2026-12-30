@@ -1,17 +1,25 @@
 import "./style.css";
 
 import { PlusIcon } from "@icons";
-import { useTopicsMap } from "@hooks/useTopicsMap";
-import TopicPickerPopover from "./TopicPickerPopover";
+import { useQuery } from "@tanstack/react-query";
+import {
+  topicsQueryOptions,
+  type Topic,
+  type Topics,
+} from "@lib/queryOptions/topicsQueryOptions";
+
 import type { ReviewQuestion, SetQuestion } from "../../index";
+import TopicPickerPopover from "./TopicPickerPopover";
 
 interface Props {
   question: ReviewQuestion;
   setQuestion: SetQuestion;
 }
 
-export default function TopicsSection({ question, setQuestion }: Props) {
-  const { topics, loading } = useTopicsMap();
+const TopicsSection = ({ question, setQuestion }: Props) => {
+  const { data, isPending: loading } = useQuery(topicsQueryOptions());
+
+  const topics = mapTopics(data);
 
   return (
     <div
@@ -31,12 +39,12 @@ export default function TopicsSection({ question, setQuestion }: Props) {
         )}
 
         {!loading &&
-          question.topics.map((topic, index) => (
+          question.topics.map((topicId, index) => (
             <p
               className="topic-pill"
-              key={`${topic}-${index}`}
+              key={`${topicId}-${index}`}
             >
-              {topics?.get(topic)?.name || "unknown"}
+              {topics?.get(topicId)?.name || "unknown"}
             </p>
           ))}
 
@@ -58,4 +66,18 @@ export default function TopicsSection({ question, setQuestion }: Props) {
       </div>
     </div>
   );
-}
+};
+
+const mapTopics = (topics?: Topic[]) => {
+  if (!topics) return;
+
+  const map: Topics = new Map();
+
+  topics.forEach((topic: Topic) => {
+    map.set(topic.id, topic);
+  });
+
+  return map;
+};
+
+export default TopicsSection;
