@@ -19,6 +19,6 @@ const TopicCard = ({ topic }: Props) => {
       <ChevronRightIcon />
     </Link>
   );
-}
+};
 
 export default TopicCard;
