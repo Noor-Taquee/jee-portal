@@ -20,7 +20,12 @@ const SessionSection = () => {
     queryFn: ({ signal }) => getSessions(signal),
   });
 
-  if (isPending) return <div><DiscreteLoaderIcon className="spin" /></div>;
+  if (isPending)
+    return (
+      <div>
+        <DiscreteLoaderIcon className="spin" />
+      </div>
+    );
 
   if (isError || !data) return <div>{"Couldn't load"}</div>;
 
@@ -58,6 +63,5 @@ const getSessions = async (signal: AbortSignal): Promise<Session[]> => {
 
   return data.result;
 };
-
 
 export default SessionSection;

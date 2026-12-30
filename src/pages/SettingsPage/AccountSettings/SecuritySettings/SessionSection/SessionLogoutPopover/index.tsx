@@ -14,7 +14,7 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
 
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  const { mutate , isPending } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: () => revokeSession(sessionToken),
     onMutate: () => {},
     onSuccess: async () => {
@@ -62,7 +62,7 @@ const SessionLogoutPopover = ({ sessionToken }: Props) => {
   );
 };
 
-const revokeSession = async(sessionToken: string) => {
+const revokeSession = async (sessionToken: string) => {
   const response = await fetch("/api/auth/logout", {
     method: "POST",
     headers: {
@@ -78,6 +78,6 @@ const revokeSession = async(sessionToken: string) => {
   if (!response.ok || !data.success) {
     throw new Error(data.error ?? "Unable to logout the session");
   }
-}
+};
 
 export default SessionLogoutPopover;
