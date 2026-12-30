@@ -35,7 +35,7 @@ const ExamQuestions = () => {
 
   if (isPending) return <PageLoader />;
 
-  if (isError ||!data)
+  if (isError || !data)
     return (
       <ErrorState
         retry={refetch}
@@ -69,7 +69,15 @@ const EmptyState = () => {
   );
 };
 
-const ErrorState = ({ error, retry, isRetrying }: { error?: string; retry: () => any; isRetrying: boolean }) => {
+const ErrorState = ({
+  error,
+  retry,
+  isRetrying,
+}: {
+  error?: string;
+  retry: () => any;
+  isRetrying: boolean;
+}) => {
   return (
     <div className="state error">
       <WarningIcon className="state-icon" />
@@ -89,10 +97,17 @@ const ErrorState = ({ error, retry, isRetrying }: { error?: string; retry: () =>
   );
 };
 
-const getQuestions = async (examId: string, filter: string, signal: AbortSignal) => {
-  const response = await fetch(`/api/jee/search/question/byExam?examId=${examId}&subject=${filter}&limit=25`, {
-    signal: signal,
-  });
+const getQuestions = async (
+  examId: string,
+  filter: string,
+  signal: AbortSignal
+) => {
+  const response = await fetch(
+    `/api/jee/search/question/byExam?examId=${examId}&subject=${filter}&limit=25`,
+    {
+      signal: signal,
+    }
+  );
   const data: {
     success?: boolean;
     result?: Result;
@@ -104,6 +119,6 @@ const getQuestions = async (examId: string, filter: string, signal: AbortSignal)
   }
 
   return data.result;
-}
+};
 
 export default ExamQuestions;

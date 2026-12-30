@@ -38,9 +38,12 @@ const ExamsPanel = () => {
 };
 
 const getExams = async (examtype: string, signal: AbortSignal) => {
-  const response = await fetch(`/api/jee/search/exam/byType?examType=${examtype}`, {
-    signal: signal,
-  });
+  const response = await fetch(
+    `/api/jee/search/exam/byType?examType=${examtype}`,
+    {
+      signal: signal,
+    }
+  );
   const data: {
     success?: boolean;
     result?: {
