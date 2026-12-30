@@ -7,8 +7,9 @@ import {
   type TopicSubject,
   type TopicUnit,
 } from "@hooks/useTopicsMap";
-import ConditionalComponent from "@components/ConditionalComponent";
 import { TopicCard } from "@components/TopicCard";
+import ConditionalComponent from "@components/ConditionalComponent";
+
 import SubjectPicker from "./SubjectPicker";
 import TopicsLoader from "./TopicsLoader";
 
