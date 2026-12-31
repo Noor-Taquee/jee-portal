@@ -2,6 +2,14 @@ import "./style.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  useForm,
+  useWatch,
+  type Control,
+  type SubmitHandler,
+} from "react-hook-form";
+import { default as zod } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeClosedIcon, DiscreteLoaderIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import InputArea from "@components/InputArea";
@@ -11,114 +19,92 @@ const MAX_USERNAME_LENGTH = 16;
 const MIN_PASSWORD_LENGTH = 8;
 const MAX_PASSWORD_LENGTH = 30;
 
-export default function SignupForm() {
+const schema = zod.object({
+  name: zod.string().min(1, "Full name is required"),
+  username: zod
+    .string()
+    .min(MIN_USERNAME_LENGTH, `At least ${MIN_USERNAME_LENGTH} characters`)
+    .max(MAX_USERNAME_LENGTH, `At most ${MAX_USERNAME_LENGTH} characters`),
+  password: zod
+    .string()
+    .min(MIN_PASSWORD_LENGTH, `At least ${MIN_PASSWORD_LENGTH} characters`)
+    .max(MAX_PASSWORD_LENGTH, `At most ${MAX_PASSWORD_LENGTH} characters`),
+});
+
+type FormFields = zod.infer<typeof schema>;
+
+const SignupForm = () => {
   const { login } = useUser();
   const navigate = useNavigate();
 
-  const [name, setName] = useState("");
-  const [nameError, setNameError] = useState("");
-
-  const [username, setUsername] = useState("");
-  const [usernameError, setUsernameError] = useState<string | null>(null);
-
-  const [password, setPassword] = useState("");
-  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
-  const [loading, setLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    setError,
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm<FormFields>({
+    resolver: zodResolver(schema),
+    mode: "onBlur",
+  });
 
-  function handleRegister(e: React.SubmitEvent) {
-    e.preventDefault();
-
-    setLoading(true);
-
-    const cleanName = name.trim();
-    if (cleanName.length < 1) {
-      setNameError("Please enter you name");
-      setLoading(false);
-      return;
-    }
-
-    const cleanUsername = username.trim();
-    if (cleanUsername.length < MIN_USERNAME_LENGTH) {
-      setUsernameError(
-        `Username is too short (minimum ${MIN_USERNAME_LENGTH} characters).`
-      );
-      setLoading(false);
-      return;
-    } else if (cleanUsername.length > MAX_USERNAME_LENGTH) {
-      setUsernameError(
-        `Username is too long (maximum ${MAX_USERNAME_LENGTH} characters).`
-      );
-      setLoading(false);
-      return;
-    }
-
-    const cleanPassword = password.trim();
-    if (cleanPassword.length < MIN_PASSWORD_LENGTH) {
-      setPasswordError(
-        `Password must be at least ${MIN_PASSWORD_LENGTH} characters long`
-      );
-      setLoading(false);
-      return;
-    }
-
-    fetch("/api/auth/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name: cleanName,
-        username: cleanUsername,
-        password: cleanPassword,
-      }),
-    })
-      .then(async (response) => {
-        const data: {
-          success?: boolean;
-          token?: string;
-          user?: {
-            name: string;
-            role: "student" | "maintainer" | "admin";
-          };
-          error?: string;
-        } = await response.json();
-
-        if (!response.ok || !data.success || !data.token || !data.user) {
-          throw new Error(data.error ?? "Unable to register");
-        }
-
-        login(
-          {
-            username: cleanUsername,
-            name: data.user.name,
-            role: data.user.role,
-          },
-          data.token
-        );
-        navigate("/");
-      })
-      .catch((error: unknown) => {
-        if (
-          error instanceof Error &&
-          error.message === "Username is already taken"
-        ) {
-          setUsernameError(error.message);
-        } else {
-          setUsernameError("Unable to register. Please try again.");
-        }
-      })
-      .finally(() => {
-        setLoading(false);
+  const onSubmit: SubmitHandler<FormFields> = async (formData) => {
+    try {
+      const response = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          username: formData.username,
+          password: formData.password,
+        }),
       });
-  }
+      const data: {
+        success?: boolean;
+        token?: string;
+        user?: {
+          name: string;
+          role: "student" | "maintainer" | "admin";
+        };
+        error?: string;
+      } = await response.json();
+
+      if (!response.ok || !data.success || !data.token || !data.user) {
+        throw new Error(data.error ?? "Unable to register");
+      }
+
+      login(
+        {
+          username: formData.username,
+          name: data.user.name,
+          role: data.user.role,
+        },
+        data.token
+      );
+      navigate("/");
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message === "Username is already taken"
+      ) {
+        setError("username", { message: error.message });
+      } else {
+        setError("root", {
+          message: "Unable to register. Please try again.",
+        });
+      }
+    }
+  };
 
   return (
     <form
       className="form-body"
       id="signup-form"
-      onSubmit={handleRegister}
+      onSubmit={handleSubmit(onSubmit)}
     >
       <h1>Create your account</h1>
 
@@ -128,68 +114,46 @@ export default function SignupForm() {
 
       <InputArea
         label="Full name"
-        error={nameError}
+        error={errors.name?.message}
       >
         <input
+          {...register("name")}
           type="text"
-          name="name"
           autoComplete="name"
           placeholder="John Doe"
-          onChange={(val) => {
-            setName(val.target.value);
-            if (nameError) setNameError("");
-          }}
-          required={true}
-          readOnly={loading}
+          readOnly={isSubmitting}
         />
       </InputArea>
 
       <InputArea
         label="Username"
-        error={usernameError}
+        error={errors.username?.message}
       >
         <input
+          {...register("username")}
           type="text"
-          name="username"
           autoComplete="off"
           placeholder="john_doe"
-          value={username}
-          onChange={(val) => {
-            const value = val.target.value.trim();
-
-            setUsername(value);
-            if (usernameError) setUsernameError("");
-          }}
-          minLength={MIN_USERNAME_LENGTH}
           maxLength={MAX_USERNAME_LENGTH}
-          required={true}
-          readOnly={loading}
+          readOnly={isSubmitting}
         />
-        <span className="icon-holder">
-          <span id="username-length">
-            {username.length}/{MAX_USERNAME_LENGTH}
-          </span>
-        </span>
+        <UsernameCounter
+          control={control}
+          maxLength={MAX_USERNAME_LENGTH}
+        />
       </InputArea>
 
       <InputArea
         label="Create Password"
-        error={passwordError}
+        error={errors.password?.message}
       >
         <input
-          name="password"
+          {...register("password")}
           type={showPassword ? "text" : "password"}
-          value={password}
           autoComplete="new-password"
           placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
-          onChange={(val) => {
-            setPassword(val.target.value);
-            if (passwordError) setPasswordError("");
-          }}
-          minLength={MIN_PASSWORD_LENGTH}
           maxLength={MAX_PASSWORD_LENGTH}
-          required={true}
-          readOnly={loading}
+          readOnly={isSubmitting}
         />
         <button
           type="button"
@@ -202,12 +166,14 @@ export default function SignupForm() {
         </button>
       </InputArea>
 
+      {errors.root && <p className="form-error">{errors.root?.message}</p>}
+
       <button
         type="submit"
         className="cta cta-1 fill signup-btn"
-        disabled={loading}
+        disabled={isSubmitting}
       >
-        {loading ? (
+        {isSubmitting ? (
           <DiscreteLoaderIcon className="spin" />
         ) : (
           <span>Create account</span>
@@ -221,4 +187,23 @@ export default function SignupForm() {
       </small>
     </form>
   );
+};
+
+interface UsernameCounterProps {
+  control: Control<FormFields>;
+  maxLength: number;
 }
+
+const UsernameCounter = ({ control, maxLength }: UsernameCounterProps) => {
+  const username = useWatch({ control, name: "username", defaultValue: "" });
+
+  return (
+    <span className="icon-holder">
+      <span id="username-length">
+        {username.length}/{maxLength}
+      </span>
+    </span>
+  );
+};
+
+export default SignupForm;
