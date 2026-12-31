@@ -2,135 +2,126 @@ import "./style.css";
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { EyeClosedIcon, EyeIcon, DiscreteLoaderIcon } from "@icons";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { default as zod } from "zod";
 import { useUser } from "@hooks/useUser";
+import { EyeClosedIcon, EyeIcon, DiscreteLoaderIcon } from "@icons";
 import InputArea from "@components/InputArea";
 
-export default function LoginForm() {
+const MIN_USERNAME_LENGTH = 2;
+const MAX_USERNAME_LENGTH = 16;
+const MIN_PASSWORD_LENGTH = 8;
+const MAX_PASSWORD_LENGTH = 30;
+
+const schema = zod.object({
+  username: zod
+    .string()
+    .min(MIN_USERNAME_LENGTH, `At least ${MIN_USERNAME_LENGTH} characters`)
+    .max(MAX_USERNAME_LENGTH, `At most ${MAX_USERNAME_LENGTH} characters`),
+  password: zod
+    .string()
+    .min(MIN_PASSWORD_LENGTH, `At least ${MIN_PASSWORD_LENGTH} characters`)
+    .max(MAX_PASSWORD_LENGTH, `At most ${MAX_PASSWORD_LENGTH} characters`),
+});
+
+type FormFields = zod.infer<typeof schema>;
+
+const LoginForm = () => {
   const { login } = useUser();
 
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState("");
-  const [usernameError, setUsernameError] = useState<string | null>(null);
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<FormFields>({
+    resolver: zodResolver(schema),
+    mode: "onBlur",
+  });
 
-  const [password, setPassword] = useState("");
-  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
-  const [loading, setLoading] = useState(false);
-
-  function handleRegister(e: React.SubmitEvent) {
-    e.preventDefault();
-    setLoading(true);
-
-    const cleanUsername = username.trim();
-    if (cleanUsername.length < 2) {
-      setUsernameError("Please enter a valid name (at least 2 characters).");
-      setLoading(false);
-      return;
-    }
-
-    const cleanPassword = password.trim();
-    if (cleanPassword.length < 2) {
-      setPasswordError("Please enter password");
-      setLoading(false);
-      return;
-    }
-
-    fetch("/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        username: cleanUsername,
-        password: cleanPassword,
-      }),
-    })
-      .then(async (response) => {
-        const data: {
-          success?: boolean;
-          token?: string;
-          user?: {
-            name: string;
-            role: "student" | "maintainer" | "admin";
-          };
-          error?: string;
-        } = await response.json();
-
-        if (!response.ok || !data.success || !data.token || !data.user) {
-          throw new Error(data.error ?? "Unable to sign in");
-        }
-
-        login(
-          {
-            username: cleanUsername,
-            name: data.user.name,
-            role: data.user.role,
-          },
-          data.token
-        );
-        void navigate("/");
-      })
-      .catch((error: unknown) => {
-        if (
-          error instanceof Error &&
-          error.message === "Invalid username or password"
-        ) {
-          setUsernameError(error.message);
-        } else {
-          setUsernameError("Unable to sign in. Please try again.");
-        }
-      })
-      .finally(() => {
-        setLoading(false);
+  const onSubmit: SubmitHandler<FormFields> = async (formData) => {
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: formData.username,
+          password: formData.password,
+        }),
       });
-  }
+      const data: {
+        success?: boolean;
+        token?: string;
+        user?: {
+          name: string;
+          role: "student" | "maintainer" | "admin";
+        };
+        error?: string;
+      } = await response.json();
+
+      if (!response.ok || !data.success || !data.token || !data.user) {
+        throw new Error(data.error ?? "Unable to sign in");
+      }
+
+      login(
+        {
+          username: formData.username,
+          name: data.user.name,
+          role: data.user.role,
+        },
+        data.token
+      );
+      void navigate("/");
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message === "Invalid username or password"
+      ) {
+        setError("root", { message: error.message });
+      } else {
+        setError("root", {
+          message: "Unable to sign in. Please try again.",
+        });
+      }
+    }
+  };
 
   return (
     <form
       id="login-form"
-      onSubmit={handleRegister}
+      onSubmit={handleSubmit(onSubmit)}
     >
       <h1>Welcome back</h1>
       <p>Sign in to pick up where you left off.</p>
 
       <InputArea
         label="Username"
-        error={usernameError}
+        error={errors.username?.message}
       >
         <input
+          {...register("username")}
           type="text"
-          name="username"
           autoComplete="username"
-          value={username}
-          minLength={2}
-          onChange={(val) => {
-            setUsername(val.target.value);
-            if (usernameError) setUsernameError("");
-          }}
-          readOnly={loading}
-          required={true}
+          readOnly={isSubmitting}
         />
       </InputArea>
 
       <InputArea
         label="Password"
-        error={passwordError}
+        error={errors.password?.message}
       >
         <input
+          {...register("password")}
           type={showPassword ? "text" : "password"}
-          name="password"
           autoComplete="current-password"
-          value={password}
-          onChange={(val) => {
-            setPassword(val.target.value);
-            if (passwordError !== null && passwordError.length > 0)
-              setPasswordError("");
-          }}
-          readOnly={loading}
-          required={true}
+          readOnly={isSubmitting}
         />
         <button
           type="button"
@@ -143,15 +134,17 @@ export default function LoginForm() {
         </button>
       </InputArea>
 
+      {errors.root && <p className="form-error">{errors.root?.message}</p>}
+
       <button
         type="submit"
         name="submit"
         aria-label="Log in"
         className="cta cta-1 fill login-btn"
-        aria-busy={loading}
-        disabled={loading}
+        aria-busy={isSubmitting}
+        disabled={isSubmitting}
       >
-        {loading ? (
+        {isSubmitting ? (
           <DiscreteLoaderIcon className="spin" />
         ) : (
           <span>Log in</span>
@@ -163,4 +156,5 @@ export default function LoginForm() {
       </p>
     </form>
   );
-}
+};
+export default LoginForm;

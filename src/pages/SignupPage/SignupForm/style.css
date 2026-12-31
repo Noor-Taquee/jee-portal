@@ -28,12 +28,18 @@
     }
   }
 
-  small {
-    color: var(--color-2);
-    text-align: center;
+  .form-error {
+    margin: 0;
+    font: var(--text-1);
+    color: var(--inc-color-1);
   }
 
   .signup-btn {
     background-color: var(--accent-1);
+  }
+
+  small {
+    color: var(--color-2);
+    text-align: center;
   }
 }

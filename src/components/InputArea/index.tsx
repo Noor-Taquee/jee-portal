@@ -7,7 +7,7 @@ interface props {
   label: string;
 
   /** Error message to display below the input box. */
-  error: string | null;
+  error: string | undefined;
 
   /** The content to display inside the input box. */
   children: React.ReactNode;
