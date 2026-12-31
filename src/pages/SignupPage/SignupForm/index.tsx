@@ -13,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeClosedIcon, DiscreteLoaderIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import InputArea from "@components/InputArea";
+import { Tooltip, tooltipParent } from "@components/Tooltip";
 
 const MIN_USERNAME_LENGTH = 2;
 const MAX_USERNAME_LENGTH = 16;
@@ -156,7 +157,9 @@ const SignupForm = () => {
           readOnly={isSubmitting}
         />
         <button
+          {...tooltipParent("signup-toggle-pass")}
           type="button"
+          aria-label={`${showPassword ? "Hide" : "Show"} password`}
           className="in-input-btn"
           onClick={() => {
             setShowPassword((p) => !p);
@@ -164,6 +167,10 @@ const SignupForm = () => {
         >
           {showPassword ? <EyeIcon /> : <EyeClosedIcon />}
         </button>
+        <Tooltip
+          id="signup-toggle-pass"
+          label={`${showPassword ? "Hide" : "Show"} password`}
+        />
       </InputArea>
 
       {errors.root && <p className="form-error">{errors.root?.message}</p>}

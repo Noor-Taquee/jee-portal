@@ -7,6 +7,7 @@ import {
   type Topic,
   type Topics,
 } from "@lib/queryOptions/topicsQueryOptions";
+import { Tooltip, tooltipParent } from "@components/Tooltip";
 
 import type { ReviewQuestion, SetQuestion } from "../../index";
 import TopicPickerPopover from "./TopicPickerPopover";
@@ -49,13 +50,19 @@ const TopicsSection = ({ question, setQuestion }: Props) => {
           ))}
 
         {!loading && (
-          <button
-            id="add-topic-button"
-            title="Add Topic"
-            popoverTarget="review-topic-picker-popover"
-          >
-            <PlusIcon />
-          </button>
+          <>
+            <button
+              {...tooltipParent("add-topic")}
+              id="add-topic-button"
+              popoverTarget="review-topic-picker-popover"
+            >
+              <PlusIcon />
+            </button>
+            <Tooltip
+              id="add-topic"
+              label="Add topic"
+            />
+          </>
         )}
 
         <TopicPickerPopover

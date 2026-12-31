@@ -8,6 +8,7 @@ import { default as zod } from "zod";
 import { useUser } from "@hooks/useUser";
 import { EyeClosedIcon, EyeIcon, DiscreteLoaderIcon } from "@icons";
 import InputArea from "@components/InputArea";
+import { Tooltip, tooltipParent } from "@components/Tooltip";
 
 const MIN_USERNAME_LENGTH = 2;
 const MAX_USERNAME_LENGTH = 16;
@@ -124,7 +125,9 @@ const LoginForm = () => {
           readOnly={isSubmitting}
         />
         <button
+          {...tooltipParent("login-toggle-pass")}
           type="button"
+          aria-label={`${showPassword ? "Hide" : "Show"} password`}
           className="in-input-btn"
           onClick={() => {
             setShowPassword((p) => !p);
@@ -132,6 +135,10 @@ const LoginForm = () => {
         >
           {showPassword ? <EyeIcon /> : <EyeClosedIcon />}
         </button>
+        <Tooltip
+          id="login-toggle-pass"
+          label={`${showPassword ? "Hide" : "Show"} password`}
+        />
       </InputArea>
 
       {errors.root && <p className="form-error">{errors.root?.message}</p>}
