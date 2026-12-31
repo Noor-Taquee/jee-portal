@@ -2,10 +2,9 @@ import { lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import Layout from "./Layout";
-
 import ProtectedRoute from "./ProtectedRoute";
 
-import PageNotFound404 from "@pages/404";
+const PageNotFound404 = lazy(() => import("@pages/404"));
 
 const SignupPage = lazy(() => import("@pages/SignupPage"));
 const LoginPage = lazy(() => import("@pages/LoginPage"));
