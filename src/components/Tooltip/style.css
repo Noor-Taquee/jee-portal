@@ -1,0 +1,58 @@
+@starting-style {
+  .tooltip {
+    opacity: 0;
+  }
+}
+
+.tooltip {
+  pointer-events: none;
+
+  position: fixed;
+  z-index: 9999;
+  position-area: block-start;
+  position-try-fallbacks: flip-block;
+
+  width: fit-content;
+  max-width: 200px;
+
+  margin: 0;
+  padding: 0.4rem;
+
+  border: 1px solid var(--bg-s-3);
+  border-radius: 0.5rem;
+
+  align-items: center;
+  justify-content: space-between;
+  &:has(.kbd-holder) {
+    gap: 0.5rem;
+  }
+
+  background-color: var(--bg-h-1);
+
+  box-shadow: 0px 0px 6px 1px var(--shadow);
+
+  transition: opacity 120ms ease-out;
+
+  span {
+    color: var(--color-2);
+    font: var(--text-2);
+  }
+
+  .kbd-holder {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  kbd {
+    font: var(--text-2);
+    background-color: var(--bg-p-1);
+    padding-inline: 0.25rem;
+
+    border: 1px solid var(--bg-s-1);
+    border-radius: 0.25rem;
+  }
+}
+
+.tooltip:popover-open {
+  display: flex;
+}
