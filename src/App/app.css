@@ -55,8 +55,11 @@ main#panel-container {
 }
 
 header.panel-header {
+  flex-shrink: 0;
+  width: 100%;
+  height: fit-content;
   min-height: 2.6rem;
-  padding: 0.5rem;
+  padding-block: 0.5rem;
 
   display: flex;
   justify-content: space-between;
@@ -65,10 +68,6 @@ header.panel-header {
 
   h1 {
     font: var(--text-1);
-  }
-
-  @media (orientation: portrait) {
-    padding-block: 0rem 0.75rem;
   }
 }
 
