@@ -1,5 +1,5 @@
 #account-button {
-  cursor: pointer;
+  cursor: default;
   touch-action: manipulation;
   user-select: none;
 
@@ -61,10 +61,10 @@
   }
 
   > .lucide {
-    --size: 18px;
-    stroke-width: 1.2px;
+    --size: 1rem;
+    stroke-width: 0.1rem;
     margin-left: auto;
-    stroke: var(--color-3);
+    stroke: var(--color-2);
   }
 
   &:active {
@@ -76,12 +76,4 @@
       background-color: var(--bg-s-2);
     }
   }
-}
-
-.collapsed #account-button {
-  width: fit-content;
-  border-radius: 50%;
-
-  margin-top: auto;
-  padding: 0px;
 }
