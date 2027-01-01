@@ -1,6 +1,6 @@
 import "./style.css";
 
-import { CheckIcon, ChevronDownIcon } from "@icons";
+import { CheckIcon, ChevronsUpDownIcon } from "@icons";
 import { useUser } from "@hooks/useUser";
 import Avatar from "@components/Avatar";
 
@@ -29,7 +29,7 @@ export default function AccountButton() {
         </div>
         <span className="role">{user?.role}</span>
       </div>
-      <ChevronDownIcon />
+      <ChevronsUpDownIcon />
     </button>
   );
 }
