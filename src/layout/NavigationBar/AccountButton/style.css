@@ -1,5 +1,5 @@
 #account-button {
-  cursor: pointer;
+  cursor: default;
   touch-action: manipulation;
   user-select: none;
 
@@ -36,24 +36,6 @@
     color: var(--color-1);
   }
 
-  div.verification-badge {
-    aspect-ratio: 1 / 1;
-    height: 14px;
-
-    border-radius: 50%;
-
-    display: grid;
-    place-items: center;
-
-    background-color: var(--color-2);
-
-    .lucide {
-      --size: 10px;
-      stroke-width: 2.8px;
-      stroke: var(--bg-s-1);
-    }
-  }
-
   span.role {
     font: var(--text-3);
     text-transform: capitalize;
@@ -61,10 +43,10 @@
   }
 
   > .lucide {
-    --size: 18px;
-    stroke-width: 1.2px;
+    --size: 1rem;
+    stroke-width: 0.1rem;
     margin-left: auto;
-    stroke: var(--color-3);
+    stroke: var(--color-2);
   }
 
   &:active {
@@ -78,10 +60,21 @@
   }
 }
 
-.collapsed #account-button {
-  width: fit-content;
+#account-button .verification-badge {
+  aspect-ratio: 1;
+  height: 0.9rem;
+
   border-radius: 50%;
 
-  margin-top: auto;
-  padding: 0px;
+  display: grid;
+  place-items: center;
+
+  background-color: var(--color-2);
+
+  .lucide {
+    --size: 0.6rem;
+    stroke-width: 0.2rem;
+    stroke: var(--bg-s-1);
+    transform: translateX(0.025rem);
+  }
 }
