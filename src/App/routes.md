@@ -1,0 +1,30 @@
+## Route Map
+
+- [`/`](src/pages/HomePage/) — _Public_ · Index route inside `Layout`
+- [`/signup`](src/pages/SignupPage/) — _Public_ · Account registration
+- [`/login`](src/pages/LoginPage/) — _Public_ · Authentication
+- [`/practice`](src/pages/PracticePage/) — _Public_ · Redirects index to `topics` (`replace`)
+  - [`/topics`](src/pages/PracticePage/TopicsPanel.tsx) — _Public_ · Topic-based practice
+  - [`/exams`](src/pages/PracticePage/ExamsPanel.tsx) — _Public_ · Exam-based practice
+- [`/topic/:topic`](src/pages/TopicPage/) — _Public_ · Single topic view
+- [`/exam/:examId`](src/pages/ExamPage/) — _Public_ · Redirects index to `info` (`replace`)
+  - [`/info`](src/pages/ExamPage/ExamInfo.tsx) — _Public_ · Exam overview
+  - [`/questions`](src/pages/ExamPage/ExamQuestions.tsx) — _Public_ · Exam question bank
+- [`/question/:questionId`](src/pages/QuestionPage/) — _Public_ · Question detail view
+- [`/changelog`](src/pages/ChangelogPage/) — _Public_ · Release notes
+- [`/search`](src/pages/SearchPage/) — _Public_ · Global search
+- [`/user/:username`](src/pages/ProfilePage/) — _Public_ · Public user profile
+- [`/mock/:ExamId`](src/pages/MockPage/) — _Auth_ · Guarded by `<ProtectedRoute />`
+  - [`/start`](src/pages/MockPage/StartPage.tsx) — _Auth_ · Mock exam lobby/start
+  - [`/questions`](src/pages/MockPage/QuestionsPage.tsx) — _Auth_ · Active mock test
+  - [`/result`](src/pages/MockPage/ResultPage.tsx) — _Auth_ · Mock score & breakdown
+- [`/admin`](src/pages/AdminPage/) — _Admin_ · Guarded by `requiredRole="admin"`; index renders `AdminContent`
+  - [`/new/question`](src/pages/AdminPage/UploadQuestionPage.tsx) — _Admin_ · Question upload form
+- [`/settings`](src/pages/SettingsPage/) — _Auth_ · Redirects index to `general` (`replace`)
+  - [`/general`](src/pages/SettingsPage/GeneralSettings.tsx) — _Auth_ · App preferences
+  - [`/account`](src/pages/SettingsPage/AccountSettings.tsx) — _Auth_ · Account management
+- [`/legal`](src/pages/LegalPage/) — _Public_ · Parent layout (no index redirect defined)
+  - [`/disclaimer`](src/pages/LegalPage/DisclaimerPage.tsx) — _Public_ · Disclaimer
+  - [`/terms-of-service`](src/pages/LegalPage/TermsOfServicePage.tsx) — _Public_ · Terms of Service
+  - [`/privacy-policy`](src/pages/LegalPage/PrivacyPolicyPage.tsx) — _Public_ · Privacy Policy
+- [`*`](src/pages/404.tsx) — _Public_ · 404 fallback

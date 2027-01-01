@@ -1,3 +1,4 @@
+import { Tooltip, tooltipParent } from "@components/Tooltip";
 import "./style.css";
 
 import { CircleQuestionMarkIcon } from "@icons";
@@ -19,13 +20,17 @@ const PasswordBox = ({ password, setPassword, setError }: Props) => {
           Enter your account password:
         </label>
         <button
-          className="help-button leftt right"
+          {...tooltipParent("dlt-pass-hlp")}
+          className="help-button"
           type="button"
           aria-label={stmt}
-          data-tooltip={stmt}
         >
           <CircleQuestionMarkIcon />
         </button>
+        <Tooltip
+          id="dlt-pass-hlp"
+          label={stmt}
+        />
       </div>
       <input
         id="deletion-pass-input"
