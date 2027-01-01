@@ -36,24 +36,6 @@
     color: var(--color-1);
   }
 
-  div.verification-badge {
-    aspect-ratio: 1 / 1;
-    height: 14px;
-
-    border-radius: 50%;
-
-    display: grid;
-    place-items: center;
-
-    background-color: var(--color-2);
-
-    .lucide {
-      --size: 10px;
-      stroke-width: 2.8px;
-      stroke: var(--bg-s-1);
-    }
-  }
-
   span.role {
     font: var(--text-3);
     text-transform: capitalize;
@@ -75,5 +57,24 @@
     &:hover {
       background-color: var(--bg-s-2);
     }
+  }
+}
+
+#account-button .verification-badge {
+  aspect-ratio: 1;
+  height: 0.9rem;
+
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+
+  background-color: var(--color-2);
+
+  .lucide {
+    --size: 0.6rem;
+    stroke-width: 0.2rem;
+    stroke: var(--bg-s-1);
+    transform: translateX(0.025rem);
   }
 }
